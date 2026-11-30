@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NU Meet</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:"Noto Sans Thai",sans-serif}
+body{margin:0;background:#0B0E11;color:#F3F4F6}
+main{max-width:520px;margin:0 auto;padding:20px 16px 96px;display:flex;flex-direction:column;gap:14px}
+h2{margin:6px 0 0;font-size:24px;color:#fff}h3{margin:10px 0 0;color:#fff;font-size:17px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#9CA3AF}
+.i{height:46px;border:1.5px solid #2A3038;border-radius:12px;padding:0 12px;font-size:15px;background:#161B20;color:#F3F4F6}
+.i:focus{outline:none;border-color:#258562}
+textarea.i{height:auto;padding:12px 14px;resize:vertical;min-height:76px}
+.b{border:0;border-radius:12px;background:#1F6B4F;color:#fff;font-size:15px;font-weight:600;min-height:46px;padding:0 18px;cursor:pointer}
+.b:hover{background:#258562}
+.b:disabled{opacity:0.6;cursor:not-allowed}
+.g{border:1px solid #2A3038;border-radius:12px;background:#1E242B;color:#F3F4F6;font-size:14px;font-weight:600;min-height:42px;padding:0 14px;cursor:pointer}
+.g:hover{background:#2A313A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.c{border:1px solid #2A3038;background:#161B20;color:#D1D5DB;border-radius:22px;padding:9px 15px;font-size:14px;min-height:40px;cursor:pointer}
+.c.on{background:#1F6B4F;border-color:#1F6B4F;color:#fff}
+.mut{color:#9CA3AF;font-size:13px;margin:0}
+.av-box{display:flex;align-items:center;gap:16px;margin:4px 0}
+.av-img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#1E242B;border:2px solid #2A3038}
+.av-sm{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#1E242B;flex-shrink:0}
+.card{background:#14181D;border:1px solid #232931;border-radius:20px;overflow:hidden}
+.ph{height:280px;background:#1E242B center/cover no-repeat;display:flex;align-items:flex-end;padding:14px}
+.badge{background:#1F6B4F;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px}
+.cb{padding:16px;display:flex;flex-direction:column;gap:10px}
+.nm{font-size:20px;font-weight:700;color:#fff}.nm small{font-size:13px;font-weight:400;color:#9CA3AF}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.t{background:#1B2B25;color:#6EE7B7;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600}
+.t.blue{background:#172536;color:#7DD3FC}
+.acts{display:flex;justify-content:center;gap:28px;margin-top:6px}
+.r{width:62px;height:62px;border-radius:31px;border:1px solid #2A3038;background:#161B20;font-size:24px;color:#9CA3AF;cursor:pointer}
+.r.ok{background:#1F6B4F;border-color:#1F6B4F;color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0B0E11;border-top:1px solid #232931;z-index:20}
+nav[hidden]{display:none}
+nav button{flex:1;border:0;background:none;min-height:56px;font-size:12px;font-weight:600;color:#9CA3AF;cursor:pointer;padding:0 2px}
+nav button.on{color:#34D399}
+.row{background:#14181D;border:1px solid #232931;border-radius:14px;padding:14px;text-align:left;font-size:15px;font-weight:600;color:#F3F4F6;cursor:pointer}
+.line{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.msgs{display:flex;flex-direction:column;gap:8px;min-height:50vh}
+.m{max-width:80%;padding:10px 14px;border-radius:16px;background:#1E242B;color:#F3F4F6;align-self:flex-start;overflow-wrap:anywhere}
+.m.me{background:#1F6B4F;color:#fff;align-self:flex-end}
+.send{display:flex;gap:8px}.send .i{flex:1;min-width:0}
+.post-img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;display:block;background:#1E242B}
+
+/* ---------- สไตล์หน้าโปรไฟล์แบบ IG ---------- */
+.ig-head{display:flex;align-items:center;gap:22px;padding:6px 0}
+.ig-av{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#1E242B;border:2px solid #2A3038;flex-shrink:0}
+.ig-info{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.ig-name{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.ig-stats{display:flex;gap:16px;font-size:14px;color:#D1D5DB}
+.ig-stats b{color:#fff;font-weight:700}
+.ig-bio{font-size:13px;color:#E5E7EB;line-height:1.45;margin:2px 0 0}
+.ig-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.ig-btn{border:0;border-radius:10px;background:#262B32;color:#fff;font-size:14px;font-weight:600;height:38px;cursor:pointer}
+.ig-btn:hover{background:#323842}
+.hl-row{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}
+.hl-row::-webkit-scrollbar{display:none}
+.hl-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;cursor:default}
+.hl-ring{width:62px;height:62px;border-radius:50%;border:2px solid #2E353E;background:#161B20;display:flex;align-items:center;justify-content:center;font-size:26px}
+.hl-lbl{font-size:11px;color:#D1D5DB;text-align:center;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-tabbar{display:flex;justify-content:center;border-top:1px solid #232931;margin-top:4px}
+.ig-tab{padding:10px 24px;border-top:2px solid #fff;font-size:13px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ig-tile{aspect-ratio:4/5;background:#161B20;position:relative;overflow:hidden;cursor:pointer}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.ig-tile:hover img{transform:scale(1.03)}
+.ig-tile-txt{width:100%;height:100%;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#D1D5DB;background:#1A2027}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-box{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#14181D;border:1px solid #2A3038;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+
+/* ---------- สไตล์หน้าตารางเรียน ---------- */
+.sched-box{border:1.5px dashed #2E3640;border-radius:14px;padding:14px;text-align:center;background:#12161B}
+.peer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #232931}
+.peer-row:first-child{border-top:0;padding-top:0}
+.day-pill{display:inline-block;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:600;background:#1E242B;color:#9CA3AF}
+.day-pill.free{background:#1B2B25;color:#6EE7B7}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" hidden>
+  <button data-v="swipe" onclick="go('swipe')">ค้นหา</button>
+  <button data-v="schedule" onclick="go('schedule')">ตารางเรียน</button>
+  <button data-v="feed" onclick="go('feed')">ฟีด</button>
+  <button data-v="chats" onclick="go('chats')">แชท</button>
+  <button data-v="profile" onclick="go('profile')">โปรไฟล์</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = 'https://xwbheuysaqyriljjrhvt.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_5dA3JNJM11HI_xNKF8ovTg_H2F2GOh3';
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me = null, email = '', deck = [], chan = null, mnames = [], uid = null, myPostsCache = [];
+
+const NU_FACULTIES = [
+  'คณะวิศวกรรมศาสตร์', 'คณะวิทยาศาสตร์', 'คณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร',
+  'คณะมนุษยศาสตร์', 'คณะสังคมศาสตร์', 'คณะนิติศาสตร์', 'คณะศึกษาศาสตร์',
+  'คณะเกษตรศาสตร์ฯ', 'คณะสถาปัตยกรรมศาสตร์ฯ', 'คณะแพทยศาสตร์',
+  'คณะทันตแพทยศาสตร์', 'คณะเภสัชศาสตร์', 'คณะพยาบาลศาสตร์',
+  'คณะสหเวชศาสตร์', 'คณะสาธารณสุขศาสตร์', 'คณะวิทยาศาสตร์การแพทย์'
+];
+
+const DAYS_TH = ['', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์', 'อาทิตย์'];
+
+async function go(v) {
+  if (chan) { sb.removeChannel(chan); chan = null; }
+  $('#nav').hidden = v === 'auth';
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  ({auth: authView, profile: () => profileView(false), swipe: swipeView, schedule: scheduleView, feed: feedView, chats: chatsView})[v]();
+}
+
+/* ---------- ล็อกอินด้วย OTP (@nu.ac.th) ---------- */
+function authView(step = 1, msg = '') {
+  app.innerHTML = `<div style="height:10vh"></div>
+  <div style="font-size:40px;font-weight:700;color:#34D399">NU Meet</div>
+  <p style="font-size:18px;margin:0 0 10px;color:#D1D5DB">เจอเพื่อนที่ใช่ ในที่ที่คุณชอบ</p>` +
+  (step == 1
+    ? `<label>อีเมลมหาวิทยาลัย<input id="em" class="i" type="email" placeholder="name@nu.ac.th" value="${esc(email)}"></label>
+       <button class="b" onclick="sendCode()">ส่งรหัสยืนยัน</button>`
+    : `<p class="mut">ส่งรหัสไปที่ ${esc(email)} แล้ว</p>
+       <label>รหัสยืนยัน<input id="cd" class="i" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+       <button class="b" onclick="verify()">เข้าสู่ระบบ</button>
+       <button class="g" onclick="authView(1)">เปลี่ยนอีเมล</button>`) +
+  `<p class="mut" id="msg">${esc(msg)}</p><p class="mut">สำหรับนิสิตมหาวิทยาลัยนเรศวรเท่านั้น</p>`;
+}
+async function sendCode() {
+  email = $('#em').value.trim().toLowerCase();
+  if (!/^[^@\s]+@nu\.ac\.th$/.test(email)) return authView(1, 'ใช้ได้เฉพาะอีเมล @nu.ac.th');
+  const { error } = await sb.auth.signInWithOtp({ email });
+  error ? authView(1, 'ส่งรหัสไม่สำเร็จ: ' + error.message) : authView(2);
+}
+async function verify() {
+  const token = $('#cd').value.trim();
+  let { error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+  if (error) ({ error } = await sb.auth.verifyOtp({ email, token, type: 'signup' }));
+  if (error) $('#msg').textContent = 'รหัสไม่ถูกต้องหรือหมดอายุ: ' + error.message;
+}
+
+/* ---------- แท็บตารางเรียน & เช็กเพื่อนร่วมคลาส ---------- */
+async function scheduleView() {
+  app.innerHTML = '<h2>ตารางเรียน & เพื่อนร่วมคลาส</h2><p class="mut">กำลังตรวจสอบตารางเรียน...</p>';
+
+  const [rProf, rEnr, rCls] = await Promise.all([
+    sb.from('profiles').select('schedule_url').eq('id', me.id).maybeSingle(),
+    sb.from('enrollments').select('*').eq('user_id', me.id).order('course_code'),
+    sb.rpc('get_classmates')
+  ]);
+
+  const schedUrl = rProf.data?.schedule_url || '';
+  const myCourses = rEnr.data || [];
+  const classmates = rCls.data || [];
+
+  // จัดกลุ่มเพื่อนร่วมคลาสตามรหัสวิชา
+  const byCourse = {};
+  for (const c of classmates) {
+    if (!byCourse[c.course_code]) byCourse[c.course_code] = [];
+    byCourse[c.course_code].push(c);
+  }
+  const uniquePeers = new Set(classmates.map(c => c.peer_id));
+
+  // คำนวณวันว่าง (จันทร์ - ศุกร์) จากรายวิชาที่ระบุวันเรียน
+  const busyDays = new Set(myCourses.filter(x => x.day_of_week).map(x => x.day_of_week));
+  const hasDayData = busyDays.size > 0;
+
+  app.innerHTML = `
+  <h2>ตารางเรียนของฉัน</h2>
+  <p class="mut">อัปโหลดตารางเรียนเพื่อเช็กว่าใครเรียนวิชาเดียวกับคุณ (คนอื่นไม่เห็นตารางทั้งหมดของคุณ)</p>
+
+  <!-- 1) ส่วนอัปโหลดรูปตารางเรียน -->
+  <div class="card">
+    <div class="cb">
+      <div class="line">
+        <h3 style="margin:0">📸 รูปตารางเรียน (จาก Reg มน.)</h3>
+        <label class="g" style="display:inline-flex;align-items:center;cursor:pointer;margin:0;min-height:36px;padding:0 12px;font-size:13px">
+          ${schedUrl ? 'เปลี่ยนรูป' : '+ อัปโหลดรูป'}
+          <input type="file" accept="image/*" hidden onchange="uploadScheduleImg(this)">
+        </label>
+      </div>
+      <p class="mut" id="sched-status">เก็บไว้ดูส่วนตัวบนแอป ไม่แสดงต่อสาธารณะ</p>
+      ${schedUrl
+        ? `<img src="${esc(schedUrl)}" alt="ตารางเรียน" style="width:100%;border-radius:12px;border:1px solid #2A3038;cursor:pointer" onclick="window.open('${esc(schedUrl)}','_blank')">`
+        : `<div class="sched-box"><p class="mut">ยังไม่ได้อัปโหลดรูปตารางเรียน กดปุ่ม "+ อัปโหลดรูป" ด้านบนได้เลย</p></div>`}
+    </div>
+  </div>
+
+  <!-- 2) ส่วนเพิ่มรายวิชา / นำเข้าจาก Reg NU -->
+  <div class="card">
+    <div class="cb">
+      <h3 style="margin:0">📘 รายวิชาที่ลงทะเบียน (${myCourses.length} วิชา)</h3>
+
+      ${myCourses.length ? myCourses.map(e => {
+        const dayStr = e.day_of_week ? ` • วัน${DAYS_TH[e.day_of_week]}` : '';
+        const timeStr = (e.start_time && e.end_time) ? ` (${e.start_time.slice(0,5)}-${e.end_time.slice(0,5)})` : '';
+        return `
+        <div class="line" style="background:#1A2027;padding:10px 12px;border-radius:12px">
+          <div>
+            <div style="font-weight:700;color:#fff;font-size:15px">${esc(e.course_code)} <span class="t" style="margin-left:4px">เซค ${esc(e.section)}</span></div>
+            ${dayStr ? `<div class="mut" style="font-size:12px;margin-top:2px">${dayStr}${timeStr}</div>` : ''}
+          </div>
+          <button class="g" style="min-height:32px;padding:0 10px;font-size:12px;color:#F87171" onclick="delScheduleCourse(${e.id})">ลบ</button>
+        </div>`;
+      }).join('') : '<p class="mut">ยังไม่มีรายวิชา เพิ่มรหัสวิชาด้านล่างเพื่อให้ระบบจับคู่เพื่อนร่วมคลาส</p>'}
+
+      ${hasDayData ? `
+        <div style="margin-top:4px">
+          <div class="mut" style="font-size:12px;margin-bottom:6px">สรุปวันเรียน/วันว่าง (จ.-ศ.):</div>
+          <div class="chips">
+            ${[1,2,3,4,5].map(d => busyDays.has(d)
+              ? `<span class="day-pill">📚 ${DAYS_TH[d]}</span>`
+              : `<span class="day-pill free">✨ ว่างวัน${DAYS_TH[d]}</span>`
+            ).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <!-- เพิ่มทีละวิชา -->
+      <div style="border-top:1px solid #232931;padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px">
+        <div class="mut" style="font-weight:600;color:#D1D5DB">เพิ่มรายวิชา</div>
+        <div class="send">
+          <input id="sc-code" class="i" placeholder="รหัสวิชา เช่น 261101" maxlength="10">
+          <input id="sc-sec" class="i" style="max-width:78px" placeholder="เซค 1" maxlength="5">
+        </div>
+        <div class="send">
+          <select id="sc-day" class="i" style="font-size:13px">
+            <option value="">วันเรียน (ไม่บังคับ)</option>
+            <option value="1">วันจันทร์</option>
+            <option value="2">วันอังคาร</option>
+            <option value="3">วันพุธ</option>
+            <option value="4">วันพฤหัสบดี</option>
+            <option value="5">วันศุกร์</option>
+            <option value="6">วันเสาร์</option>
+            <option value="7">วันอาทิตย์</option>
+          </select>
+          <input id="sc-start" class="i" type="time" title="เวลาเริ่ม" style="max-width:110px;font-size:13px">
+          <input id="sc-end" class="i" type="time" title="เวลาเลิก" style="max-width:110px;font-size:13px">
+        </div>
+        <button class="b" style="min-height:42px" onclick="addScheduleCourse()">+ เพิ่มรายวิชา</button>
+      </div>
+
+      <!-- นำเข้าหลายวิชาจากข้อความ Reg NU -->
+      <details style="margin-top:4px">
+        <summary class="mut" style="cursor:pointer;color:#6EE7B7;font-weight:600">⚡ นำเข้าหลายวิชาพร้อมกัน (วางข้อความจาก Reg มน.)</summary>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <textarea id="reg-paste" class="i" placeholder="ก๊อปปี้ข้อความตารางเรียนจากเว็บ reg.nu.ac.th มาวางที่นี่ ระบบจะดึงรหัสวิชา 6 หลักให้อัตโนมัติ..."></textarea>
+          <button class="g" onclick="importFromRegText()">ดึงรหัสวิชาอัตโนมัติ</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 3) ส่วนแสดงผล: ตารางตรงกับใครบ้าง / ใครเรียนกับเราบ้าง -->
+  <div class="line" style="margin-top:6px">
+    <h3 style="margin:0">👥 เพื่อนที่เรียนวิชาเดียวกับคุณ</h3>
+    <span class="badge">${uniquePeers.size} คน</span>
+  </div>
+
+  ${rCls.error ? `<p class="mut" style="color:#F87171">กรุณารัน SQL ฟังก์ชัน get_classmates() ใน Supabase ก่อน: ${esc(rCls.error.message)}</p>` : ''}
+
+  ${myCourses.length === 0
+    ? `<div class="card"><div class="cb"><p class="mut">เพิ่มรหัสวิชาด้านบนก่อน แล้วระบบจะแสดงรายชื่อนิสิตที่เรียนตรงกับคุณที่นี่ทันที</p></div></div>`
+    : Object.keys(byCourse).length === 0
+      ? `<div class="card"><div class="cb"><p class="mut">ตอนนี้ยังไม่พบคนอื่นที่ลงรหัสวิชาตรงกับคุณ (ลองชวนเพื่อนในเซคมาลงตารางในแอปดูสิ!)</p></div></div>`
+      : Object.entries(byCourse).map(([code, peers]) => `
+        <div class="card">
+          <div class="cb">
+            <div class="line">
+              <span style="font-weight:700;color:#fff;font-size:16px">📘 วิชา ${esc(code)}</span>
+              <span class="mut">ตรงกัน ${peers.length} คน</span>
+            </div>
+            <div>
+              ${peers.map(pr => `
+                <div class="peer-row">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                    <img class="av-sm" src="${esc(pr.avatar_url || '')}" alt="" style="${pr.avatar_url ? '' : 'opacity:0.4'}">
+                    <div style="min-width:0">
+                      <div style="font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                        ${esc(pr.display_name)}
+                      </div>
+                      <div class="mut" style="font-size:12px">${esc(pr.faculty || '')} ${pr.study_year ? 'ปี ' + pr.study_year : ''}</div>
+                      <div style="margin-top:4px">
+                        ${pr.same_section
+                          ? `<span class="t">✅ เรียนเซคเดียวกัน (เซค ${esc(pr.their_section)})</span>`
+                          : `<span class="t blue">เรียนวิชาเดียวกัน (เซค ${esc(pr.their_section)})</span>`}
+                      </div>
+                    </div>
+                  </div>
+                  <div style="flex-shrink:0">
+                    ${pr.is_matched
+                      ? `<button class="b" style="min-height:36px;padding:0 12px;font-size:13px" onclick="openChatWithPeer('${pr.peer_id}','${esc(pr.display_name)}')">💬 แชทเลย</button>`
+                      : pr.i_liked
+                        ? `<button class="g" disabled style="min-height:36px;padding:0 10px;font-size:12px">♥ ถูกใจแล้ว</button>`
+                        : `<button class="g" style="min-height:36px;padding:0 12px;font-size:13px;border-color:#1F6B4F;color:#6EE7B7" onclick="likeFromSchedule('${pr.peer_id}')">👋 ทัก/ถูกใจ</button>`}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('')}`;
+}
+
+async function uploadScheduleImg(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    $('#sched-status').textContent = 'ไฟล์ใหญ่เกิน 5MB กรุณาเลือกรูปอื่น';
+    return;
+  }
+  $('#sched-status').textContent = 'กำลังอัปโหลดรูปตารางเรียน...';
+  const ext = file.name.split('.').pop();
+  const path = `${me.id}/schedule.${ext}`;
+  const { error: upErr } = await sb.storage.from('avatars').upload(path, file, { upsert: true });
+  if (upErr) {
+    $('#sched-status').textContent = 'อัปโหลดไม่สำเร็จ: ' + upErr.message;
+    return;
+  }
+  const { data } = sb.storage.from('avatars').getPublicUrl(path);
+  const publicUrl = data.publicUrl + '?t=' + Date.now();
+  await sb.from('profiles').update({ schedule_url: publicUrl }).eq('id', me.id);
+  scheduleView();
+}
+
+async function addScheduleCourse() {
+  const code = $('#sc-code').value.trim().toUpperCase();
+  if (!code) return alert('กรุณากรอกรหัสวิชา');
+  const sec = $('#sc-sec').value.trim() || '1';
+  const day = $('#sc-day').value ? +$('#sc-day').value : null;
+  const start = $('#sc-start').value || null;
+  const end = $('#sc-end').value || null;
+
+  await sb.from('enrollments').insert({
+    user_id: me.id, course_code: code, section: sec,
+    day_of_week: day, start_time: start, end_time: end
+  });
+  deck = [];
+  scheduleView();
+}
+
+async function delScheduleCourse(id) {
+  await sb.from('enrollments').delete().eq('id', id);
+  deck = [];
+  scheduleView();
+}
+
+async function importFromRegText() {
+  const raw = $('#reg-paste').value;
+  if (!raw.trim()) return alert('กรุณาวางข้อความตารางเรียนก่อน');
+
+  // จับรหัสวิชา 6 หลักของ มน. พร้อมเลขเซคชัน (ถ้ามี)
+  const regex = /\b(\d{6})\b(?:[^\d\n]{0,40}?(?:เซค|กลุ่ม|sec|section|[-/])\s*(\d{1,3}))?/gi;
+  const found = new Map();
+  let m;
+  while ((m = regex.exec(raw)) !== null) {
+    const code = m[1];
+    const sec = m[2] || '1';
+    if (!found.has(code)) found.set(code, sec);
+  }
+
+  if (found.size === 0) {
+    return alert('ไม่พบรหัสวิชา 6 หลักในข้อความ (ลองพิมพ์เช่น 261101-1, 254271-2)');
+  }
+
+  const { data: existing } = await sb.from('enrollments').select('course_code').eq('user_id', me.id);
+  const existSet = new Set((existing || []).map(x => x.course_code.toUpperCase()));
+
+  const toInsert = [];
+  for (const [code, sec] of found.entries()) {
+    if (!existSet.has(code)) {
+      toInsert.push({ user_id: me.id, course_code: code, section: sec });
+    }
+  }
+
+  if (toInsert.length === 0) {
+    return alert('รหัสวิชาทั้งหมดมีอยู่ในตารางของคุณแล้ว');
+  }
+
+  await sb.from('enrollments').insert(toInsert);
+  deck = [];
+  alert(`นำเข้าสำเร็จ ${toInsert.length} วิชา!`);
+  scheduleView();
+}
+
+async function likeFromSchedule(peerId) {
+  await sb.from('swipes').upsert({ swiper_id: me.id, target_id: peerId, liked: true });
+  const [a, b] = [me.id, peerId].sort();
+  const { data } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b);
+  if (data && data.length) {
+    alert('แมตช์แล้ว! ไปคุยเรื่องเรียนกันที่แท็บแชทได้เลย');
+  }
+  deck = [];
+  scheduleView();
+}
+
+async function openChatWithPeer(peerId, peerName) {
+  const [a, b] = [me.id, peerId].sort();
+  const { data } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b).maybeSingle();
+  if (!data) return go('chats');
+  mnames = [peerName];
+  document.querySelectorAll('#nav button').forEach(btn => btn.classList.toggle('on', btn.dataset.v === 'chats'));
+  openChat(data.id, 0);
+}
+
+/* ---------- ฟีดโพสต์รูป + ปักหมุดสถานที่ ---------- */
+async function feedView() {
+  app.innerHTML = '<h2>ฟีดชาว มน.</h2><p class="mut">กำลังโหลดโพสต์...</p>';
+  const [{ data: posts, error }, { data: pl }] = await Promise.all([
+    sb.from('posts').select('*, profiles(display_name, faculty, avatar_url)').order('created_at', { ascending: false }).limit(30),
+    sb.from('places').select('name, icon').order('id')
+  ]);
+
+  if (error) {
+    app.innerHTML = `<h2>ฟีดชาว มน.</h2><p class="mut" style="color:#F87171">${esc(error.message)}</p>`;
+    return;
+  }
+
+  const placeOpts = (pl || []).map(x => `<option value="${esc(x.icon + ' ' + x.name)}">${esc(x.icon)} ${esc(x.name)}</option>`).join('');
+
+  app.innerHTML = `
+  <h2>ฟีดชาว มน.</h2>
+
+  <div class="card">
+    <div class="cb">
+      <textarea id="post-cap" class="i" maxlength="500" placeholder="แชร์บรรยากาศใน มน. หรือชวนเพื่อนทำกิจกรรม..."></textarea>
+      <img id="post-prev" class="post-img" style="display:none;max-height:220px" alt="">
+      <div class="line">
+        <label class="g" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0;min-height:40px;font-size:13px">
+          🖼️ เพิ่มรูปภาพ
+          <input type="file" id="post-file" accept="image/*" hidden onchange="previewPostImg(this)">
+        </label>
+        <select id="post-place" class="i" style="height:40px;font-size:13px;flex:1">
+          <option value="">📍 ปักหมุดสถานที่ (ไม่บังคับ)</option>
+          ${placeOpts}
+        </select>
+      </div>
+      <p class="mut" id="post-msg" style="color:#F87171;font-weight:600"></p>
+      <button class="b" id="btn-post" style="min-height:42px" onclick="createPost()">โพสต์</button>
+    </div>
+  </div>
+
+  ${(posts || []).length ? posts.map(pt => {
+    const u = pt.profiles || {};
+    const timeStr = new Date(pt.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+    return `
+    <div class="card">
+      <div class="cb">
+        <div class="line">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}">
+            <div>
+              <div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div>
+              <div class="mut" style="font-size:12px">${esc(u.faculty || '')} • ${timeStr}</div>
+            </div>
+          </div>
+          ${pt.user_id === me.id ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delPost(${pt.id}, false)">ลบ</button>` : ''}
+        </div>
+        ${pt.place_name ? `<div><span class="t">${esc(pt.place_name)}</span></div>` : ''}
+        ${pt.caption ? `<p style="margin:0;white-space:pre-wrap;line-height:1.5;font-size:14px">${esc(pt.caption)}</p>` : ''}
+        ${pt.image_url ? `<img class="post-img" src="${esc(pt.image_url)}" alt="">` : ''}
+      </div>
+    </div>`;
+  }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีโพสต์ มาประเดิมโพสต์แรกกันเลย!</p>'}`;
+}
+
+function previewPostImg(input) {
+  const file = input.files[0];
+  const img = $('#post-prev');
+  if (!file) { img.style.display = 'none'; return; }
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+}
+
+async function createPost() {
+  const caption = $('#post-cap').value.trim();
+  const place_name = $('#post-place').value;
+  const file = $('#post-file').files[0];
+
+  if (!caption && !file) {
+    $('#post-msg').textContent = 'กรุณาพิมพ์ข้อความหรือเลือกรูปภาพอย่างน้อย 1 อย่าง';
+    return;
+  }
+  if (file && file.size > 5 * 1024 * 1024) {
+    $('#post-msg').textContent = 'รูปภาพใหญ่เกิน 5MB กรุณาเลือกรูปอื่น';
+    return;
+  }
+
+  $('#post-msg').textContent = '';
+  $('#btn-post').textContent = 'กำลังโพสต์...';
+  $('#btn-post').disabled = true;
+
+  let image_url = null;
+  if (file) {
+    const ext = file.name.split('.').pop();
+    const path = `${me.id}/${Date.now()}.${ext}`;
+    const { error: upErr } = await sb.storage.from('posts').upload(path, file);
+    if (upErr) {
+      $('#post-msg').textContent = 'อัปโหลดรูปไม่สำเร็จ: ' + upErr.message;
+      $('#btn-post').textContent = 'โพสต์';
+      $('#btn-post').disabled = false;
+      return;
+    }
+    const { data } = sb.storage.from('posts').getPublicUrl(path);
+    image_url = data.publicUrl;
+  }
+
+  const { error } = await sb.from('posts').insert({
+    user_id: me.id, caption, image_url, place_name
+  });
+
+  if (error) {
+    $('#post-msg').textContent = 'โพสต์ไม่สำเร็จ: ' + error.message;
+    $('#btn-post').textContent = 'โพสต์';
+    $('#btn-post').disabled = false;
+    return;
+  }
+
+  feedView();
+}
+
+async function delPost(id, fromProfile = false) {
+  if (!confirm('ต้องการลบโพสต์นี้ใช่ไหม?')) return;
+  closePostModal();
+  await sb.from('posts').delete().eq('id', id);
+  fromProfile ? profileView(false) : feedView();
+}
+
+/* ---------- โปรไฟล์สไตล์ IG ---------- */
+async function profileView(editMode = false) {
+  app.innerHTML = '<p class="mut">กำลังโหลดโปรไฟล์...</p>';
+  try {
+    const [r1, r2, r3, r4, r5, r6] = await Promise.all([
+      sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
+      sb.from('places').select('*').order('category').order('id'),
+      sb.from('user_places').select('place_id').eq('user_id', me.id),
+      sb.from('enrollments').select('*').eq('user_id', me.id),
+      sb.from('posts').select('*').eq('user_id', me.id).order('created_at', { ascending: false }),
+      sb.from('matches').select('*', { count: 'exact', head: true })
+    ]);
+
+    if (r1.error || r2.error) {
+      throw new Error((r1.error || r2.error).message);
+    }
+
+    const p = r1.data || { display_name: me.email.split('@')[0], faculty: '', study_year: '', bio: '', avatar_url: '' };
+    const pl = r2.data || [];
+    const up = r3.data || [];
+    const en = r4.data || [];
+    myPostsCache = r5.data || [];
+    const matchCount = r6.count || 0;
+    const mine = new Set(up.map(x => x.place_id));
+
+    if (mine.size === 0) editMode = true;
+
+    if (!editMode) {
+      const myPlaces = pl.filter(x => mine.has(x.id));
+      app.innerHTML = `
+      <div class="ig-head">
+        <img class="ig-av" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}">
+        <div class="ig-info">
+          <div class="ig-name">
+            <span>${esc(p.display_name)}</span>
+          </div>
+          <div class="ig-stats">
+            <span><b>${myPostsCache.length}</b> โพสต์</span>
+            <span><b>${myPlaces.length}</b> สถานที่</span>
+            <span><b>${matchCount}</b> แมตช์</span>
+          </div>
+          <div class="ig-bio">
+            <div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>
+            ${p.bio ? `<div>${esc(p.bio)}</div>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="ig-btns">
+        <button class="ig-btn" onclick="profileView(true)">แก้ไขโปรไฟล์</button>
+        <button class="ig-btn" onclick="go('schedule')">ตารางเรียน (${en.length} วิชา)</button>
+      </div>
+
+      <div class="hl-row">
+        ${myPlaces.map(x => `
+          <div class="hl-item">
+            <div class="hl-ring">${esc(x.icon || '📍')}</div>
+            <div class="hl-lbl">${esc(x.name)}</div>
+          </div>
+        `).join('')}
+        <div class="hl-item" style="cursor:pointer" onclick="profileView(true)">
+          <div class="hl-ring" style="color:#9CA3AF;font-size:24px">+</div>
+          <div class="hl-lbl">เพิ่มสถานที่</div>
+        </div>
+      </div>
+
+      <div class="ig-tabbar">
+        <div class="ig-tab">▦ โพสต์</div>
+      </div>
+
+      ${myPostsCache.length ? `
+        <div class="ig-grid">
+          ${myPostsCache.map((pt, idx) => `
+            <div class="ig-tile" onclick="openPostModal(${idx})">
+              ${pt.image_url
+                ? `<img src="${esc(pt.image_url)}" alt="">`
+                : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}
+            </div>
+          `).join('')}
+        </div>
+      ` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์ กดแท็บ "ฟีด" เพื่อลงรูปแรกได้เลย</p>'}
+
+      <button class="g" style="margin-top:16px;color:#F87171" onclick="sb.auth.signOut()">ออกจากระบบ</button>`;
+      return;
+    }
+
+    const facultyOpts = NU_FACULTIES.map(f => 
+      `<option value="${f}" ${p.faculty === f ? 'selected' : ''}>${f}</option>`
+    ).join('');
+
+    app.innerHTML = `
+    <div class="line">
+      <h2 style="margin:0">${mine.size ? 'แก้ไขโปรไฟล์' : 'สร้างโปรไฟล์'}</h2>
+      ${mine.size ? `<button class="g" style="min-height:36px;padding:0 12px;font-size:13px" onclick="profileView(false)">ยกเลิก</button>` : ''}
+    </div>
+    <p class="mut">ตั้งค่าโปรไฟล์และสถานที่โปรด เพื่อให้ระบบจับคู่คนที่ใช่ให้คุณ</p>
+
+    <div class="av-box">
+      <img id="av-preview" class="av-img" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.4'}">
+      <div>
+        <label class="g" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0">
+          📷 เลือกรูปโปรไฟล์
+          <input type="file" id="av-file" accept="image/*" hidden onchange="uploadAvatar(this)">
+        </label>
+        <p class="mut" id="av-status" style="margin-top:6px">รองรับไฟล์ JPG, PNG (ไม่เกิน 2MB)</p>
+      </div>
+    </div>
+
+    <label>ชื่อเล่น / ชื่อที่แสดง *
+      <input id="dn" class="i" maxlength="30" placeholder="เช่น นนท์, แพรว" value="${esc(p.display_name)}">
+    </label>
+
+    <label>คณะ
+      <select id="fc" class="i">
+        <option value="">-- เลือกคณะ --</option>
+        ${facultyOpts}
+      </select>
+    </label>
+
+    <label>ชั้นปี
+      <select id="yr" class="i">
+        <option value="">-- เลือกชั้นปี --</option>
+        ${[1,2,3,4,5,6].map(y => `<option value="${y}" ${p.study_year == y ? 'selected' : ''}>ปี ${y}</option>`).join('')}
+      </select>
+    </label>
+
+    <label>แนะนำตัวสั้นๆ (สไตล์การคุย / กิจกรรมที่ชอบ)
+      <input id="bio" class="i" maxlength="140" placeholder="เช่น ชอบตีแบด หาเพื่อนกินข้าวโรงอาหารกลาง" value="${esc(p.bio)}">
+    </label>
+
+    <div class="line" style="margin-top:8px">
+      <h3 style="margin:0">สถานที่ที่ชอบไป *</h3>
+      <span class="mut" id="pl-count">เลือกแล้ว ${mine.size} ที่</span>
+    </div>
+    <div class="chips">
+      ${pl.map(x => `
+        <button type="button" class="c ${mine.has(x.id) ? 'on' : ''}" data-id="${x.id}" onclick="togglePlace(this)">
+          ${esc(x.icon || '📍')} ${esc(x.name)}
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="line" style="margin-top:8px">
+      <h3 style="margin:0">ตารางเรียน (${en.length} วิชา)</h3>
+      <button type="button" class="g" style="min-height:34px;padding:0 12px;font-size:13px" onclick="go('schedule')">จัดการตารางเรียน ›</button>
+    </div>
+    <p class="mut">ใส่รหัสวิชาเพื่อดูว่าใครเรียนเซคเดียวกับคุณ (จัดการเต็มรูปแบบได้ที่แท็บ "ตารางเรียน")</p>
+
+    <p class="mut" id="pf-msg" style="color:#F87171;font-weight:600"></p>
+    <button class="b" id="btn-save" onclick="saveProfile()">บันทึกโปรไฟล์</button>`;
+  } catch (err) {
+    app.innerHTML = `<h2>เกิดข้อผิดพลาด</h2><p class="mut" style="color:#F87171">${esc(err.message)}</p><button class="g" onclick="profileView(false)">ลองใหม่</button>`;
+  }
+}
+
+function openPostModal(idx) {
+  const pt = myPostsCache[idx];
+  if (!pt) return;
+  const timeStr = new Date(pt.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+  const m = document.createElement('div');
+  m.id = 'post-modal';
+  m.className = 'modal-bg';
+  m.onclick = e => { if (e.target === m) closePostModal(); };
+  m.innerHTML = `
+    <div class="modal-box">
+      <div class="line">
+        <span class="mut">${timeStr}</span>
+        <button class="g" style="min-height:32px;padding:0 12px" onclick="closePostModal()">✕ ปิด</button>
+      </div>
+      ${pt.place_name ? `<div><span class="t">${esc(pt.place_name)}</span></div>` : ''}
+      ${pt.image_url ? `<img class="post-img" style="max-height:60vh" src="${esc(pt.image_url)}" alt="">` : ''}
+      ${pt.caption ? `<p style="margin:0;white-space:pre-wrap;line-height:1.5;font-size:14px">${esc(pt.caption)}</p>` : ''}
+      <button class="g" style="color:#F87171" onclick="delPost(${pt.id}, true)">ลบโพสต์นี้</button>
+    </div>`;
+  document.body.appendChild(m);
+}
+function closePostModal() {
+  const m = $('#post-modal');
+  if (m) m.remove();
+}
+
+function togglePlace(btn) {
+  btn.classList.toggle('on');
+  const count = document.querySelectorAll('.chips .c.on').length;
+  $('#pl-count').textContent = `เลือกแล้ว ${count} ที่`;
+}
+
+async function uploadAvatar(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    $('#av-status').textContent = 'ไฟล์ใหญ่เกิน 2MB กรุณาเลือกรูปอื่น';
+    return;
+  }
+
+  $('#av-status').textContent = 'กำลังอัปโหลด...';
+  const ext = file.name.split('.').pop();
+  const path = `${me.id}/avatar.${ext}`;
+
+  const { error: upErr } = await sb.storage.from('avatars').upload(path, file, { upsert: true });
+  if (upErr) {
+    $('#av-status').textContent = 'อัปโหลดไม่สำเร็จ: ' + upErr.message;
+    return;
+  }
+
+  const { data } = sb.storage.from('avatars').getPublicUrl(path);
+  const publicUrl = data.publicUrl + '?t=' + Date.now();
+
+  await sb.from('profiles').update({ avatar_url: publicUrl }).eq('id', me.id);
+  $('#av-preview').src = publicUrl;
+  $('#av-preview').style.opacity = '1';
+  $('#av-status').textContent = 'อัปโหลดรูปเรียบร้อยแล้ว ✓';
+}
+
+async function saveProfile(silent) {
+  const dn = $('#dn').value.trim();
+  const ids = [...document.querySelectorAll('.chips .c.on')].map(b => +b.dataset.id);
+
+  if (!silent) {
+    if (!dn) return ($('#pf-msg').textContent = 'กรุณากรอกชื่อที่แสดง');
+    if (ids.length === 0) return ($('#pf-msg').textContent = 'กรุณาเลือกสถานที่ที่ชอบไปอย่างน้อย 1 ที่');
+    $('#pf-msg').textContent = '';
+    $('#btn-save').textContent = 'กำลังบันทึก...';
+    $('#btn-save').disabled = true;
+  }
+
+  await sb.from('profiles').update({
+    display_name: dn || 'นิสิต',
+    faculty: $('#fc').value,
+    study_year: +$('#yr').value || null,
+    bio: $('#bio').value.trim()
+  }).eq('id', me.id);
+
+  await sb.from('user_places').delete().eq('user_id', me.id);
+  if (ids.length) {
+    await sb.from('user_places').insert(ids.map(place_id => ({ user_id: me.id, place_id })));
+  }
+
+  deck = [];
+  if (!silent) profileView(false);
+}
+
+/* ---------- ปัดหาเพื่อน ---------- */
+async function swipeView() {
+  if (!deck.length) { const { data } = await sb.rpc('get_candidates', { lim: 20 }); deck = data || []; }
+  const c = deck[0];
+  if (!c) { app.innerHTML = '<h2>ค้นหา</h2><p class="mut">ยังไม่มีคนใหม่ในสำรับ กลับมาดูใหม่ภายหลังได้เลย</p>'; return; }
+  app.innerHTML = `<div class="card"><div class="ph" style="${c.avatar_url ? `background-image:url('${esc(c.avatar_url)}')` : ''}">${c.score ? `<span class="badge">คะแนนตรงกัน ${c.score}</span>` : ''}</div>
+  <div class="cb"><div class="nm">${esc(c.display_name)} <small>${esc(c.faculty || '')} ${c.study_year ? 'ปี ' + c.study_year : ''}</small></div>
+  <div class="tags">${c.shared_places.map(x => `<span class="t">ชอบ${esc(x)}เหมือนกัน</span>`).join('')}${c.shared_courses.map(x => `<span class="t blue">📘 เรียนด้วยกัน ${esc(x)}</span>`).join('')}</div>
+  <p class="mut">${esc(c.bio || '')}</p></div></div>
+  <div class="acts"><button class="r" onclick="swipe(false)" aria-label="ข้าม">✕</button><button class="r ok" onclick="swipe(true)" aria-label="ถูกใจ">♥</button></div>`;
+}
+async function swipe(liked) {
+  const c = deck.shift();
+  await sb.from('swipes').insert({ swiper_id: me.id, target_id: c.id, liked });
+  if (liked) {
+    const [a, b] = [me.id, c.id].sort();
+    const { data } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b);
+    if (data && data.length) alert('แมตช์แล้ว! ไปคุยกันที่แท็บแชทได้เลย');
+  }
+  swipeView();
+}
+
+/* ---------- แชท ---------- */
+async function chatsView() {
+  const { data } = await sb.from('matches').select('*').order('created_at', { ascending: false });
+  const ms = data || [];
+  const ids = ms.map(m => m.user_a === me.id ? m.user_b : m.user_a);
+  const { data: ps } = ids.length ? await sb.from('profiles').select('id,display_name').in('id', ids) : { data: [] };
+  const nm = Object.fromEntries((ps || []).map(p => [p.id, p.display_name]));
+  mnames = ids.map(i => nm[i]);
+  app.innerHTML = '<h2>แชท</h2>' + (ms.length
+    ? ms.map((m, i) => `<button class="row" onclick="openChat(${m.id},${i})">${esc(mnames[i])}</button>`).join('')
+    : '<p class="mut">ยังไม่มีแมตช์ ไปปัดหาเพื่อนที่แท็บค้นหาได้เลย</p>');
+}
+async function openChat(id, i) {
+  app.innerHTML = `<button class="g" onclick="go('chats')">‹ กลับ</button><h2>${esc(mnames[i])}</h2>
+  <div class="msgs" id="ms"></div>
+  <div class="send"><input id="tx" class="i" maxlength="1000" placeholder="พิมพ์ข้อความ" aria-label="พิมพ์ข้อความ" onkeydown="if(event.key==='Enter')sendMsg(${id})"><button class="b" onclick="sendMsg(${id})">ส่ง</button></div>`;
+  const add = m => {
+    const d = document.createElement('div');
+    d.className = 'm' + (m.sender_id === me.id ? ' me' : '');
+    d.textContent = m.body; $('#ms').append(d); d.scrollIntoView();
+  };
+  const { data } = await sb.from('messages').select('*').eq('match_id', id).order('created_at');
+  (data || []).forEach(add);
+  chan = sb.channel('chat' + id).on('postgres_changes',
+    { event: 'INSERT', schema: 'public', table: 'messages', filter: 'match_id=eq.' + id },
+    p => add(p.new)).subscribe();
+}
+async function sendMsg(id) {
+  const t = $('#tx'), body = t.value.trim(); if (!body) return;
+  t.value = '';
+  const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body });
+  if (error) alert('ส่งไม่สำเร็จ: ' + error.message);
+}
+
+/* ---------- เริ่มต้น ---------- */
+sb.auth.onAuthStateChange((ev, s) => {
+  setTimeout(async () => {
+    const u = s && s.user || null;
+    if ((u ? u.id : null) === uid && ev !== 'INITIAL_SESSION') return;
+    uid = u ? u.id : null; me = u;
+    if (!me) return go('auth');
+    const { count } = await sb.from('user_places').select('*', { count: 'exact', head: true }).eq('user_id', me.id);
+    go(count ? 'swipe' : 'profile');
+  }, 0);
+});
+</script>
+</body>
+</html>
