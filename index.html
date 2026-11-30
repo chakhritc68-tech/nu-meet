@@ -167,6 +167,30 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     storage: window.localStorage
   }
 });
+
+async function askNotifyPermission() {
+  if (!('Notification' in window)) {
+    alert('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน');
+    return;
+  }
+  if (Notification.permission === 'default') {
+    await Notification.requestPermission();
+  }
+  if (Notification.permission === 'granted') {
+    alert('เปิดการแจ้งเตือนเรียบร้อยแล้วครับ');
+  } else {
+    alert('ยังไม่ได้รับอนุญาตแจ้งเตือน ลองเช็กการตั้งค่าเบราว์เซอร์หรือกด Add to Home Screen บนมือถือครับ');
+  }
+}
+
+function showBrowserNotify(title, body) {
+  if (!('Notification' in window)) return;
+  if (Notification.permission === 'granted' && document.hidden) {
+    new Notification(title, { body });
+  }
+}
+  
+;
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let me = null, email = '', deck = [], chan = null, mnames = [], uid = null, myPostsCache = [], feedTab = 'photos';
