@@ -963,20 +963,32 @@ async function swipe(liked) {
   swipeView();
 }
 
+/* ---------- แชท ---------- */
 async function chatsView() {
   const { data } = await sb.from('matches').select('*').order('created_at', { ascending: false });
   const ms = data || [], ids = ms.map(m => m.user_a === me.id ? m.user_b : m.user_a);
   const { data: ps } = ids.length ? await sb.from('profiles').select('id,display_name').in('id', ids) : { data: [] };
   const nm = Object.fromEntries((ps || []).map(p => [p.id, p.display_name]));
   mnames = ids.map(i => nm[i]);
-  app.innerHTML = '<h2>แชท</h2>' + (ms.length ? ms.map((m, i) => `<button class="row" onclick="openChat(${m.id},${i})">${esc(mnames[i])}</button>`).join('') : '<p class="mut">ยังไม่มีแมตช์</p>');
+  app.innerHTML = `<div class="line"><h2 style="margin:0">แชท</h2><button class="g" style="min-height:36px;padding:0 12px;font-size:13px" onclick="askNotifyPermission()">🔔 เปิดแจ้งเตือน</button></div>` +
+    (ms.length
+      ? ms.map((m, i) => `<button class="row" onclick="openChat(${m.id},${i})">${esc(mnames[i])}</button>`).join('')
+      : '<p class="mut">ยังไม่มีแมตช์</p>');
 }
+
 async function openChat(id, i) {
   app.innerHTML = `<button class="g" onclick="go('chats')">‹ กลับ</button><h2>${esc(mnames[i])}</h2><div class="msgs" id="ms"></div><div class="send"><input id="tx" class="i" maxlength="1000" placeholder="พิมพ์ข้อความ" onkeydown="if(event.key==='Enter')sendMsg(${id})"><button class="b" onclick="sendMsg(${id})">ส่ง</button></div>`;
   const add = m => { const d = document.createElement('div'); d.className = 'm' + (m.sender_id === me.id ? ' me' : ''); d.textContent = m.body; $('#ms').append(d); d.scrollIntoView(); };
   const { data } = await sb.from('messages').select('*').eq('match_id', id).order('created_at');
   (data || []).forEach(add);
-  chan = sb.channel('chat' + id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'match_id=eq.' + id }, p => add(p.new)).subscribe();
+  chan = sb.channel('chat' + id).on('postgres_changes',
+    { event: 'INSERT', schema: 'public', table: 'messages', filter: 'match_id=eq.' + id },
+    p => {
+      add(p.new);
+      if (p.new.sender_id !== me.id) {
+        showBrowserNotify('ข้อความใหม่จาก ' + (mnames[i] || 'เพื่อน'), p.new.body);
+      }
+    }).subscribe();
 }
 async function sendMsg(id) {
   const t = $('#tx'), body = t.value.trim(); if (!body) return;
