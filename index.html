@@ -1059,28 +1059,6 @@ async function profileView(editMode = false) {
   <button class="b" id="btn-save" onclick="saveProfile()">บันทึกโปรไฟล์</button>`;
   renderProfileMusicSlot();
 }
-function openMusicPicker(onSelect) {
-  musicPickerCb = onSelect;
-  const m = document.createElement('div');
-  m.id = 'music-modal';
-  m.className = 'modal-bg';
-  m.style.zIndex = '150';
-  m.onclick = e => { if (e.target === m) closeMusicPicker(); };
-  m.innerHTML = `<div class="modal-box">
-    <div class="line"><h3 style="margin:0">🎵 เลือกเพลง (iTunes)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeMusicPicker()">✕ ปิด</button></div>
-    <div class="send">
-      <input id="mp-q" class="i" style="height:42px;font-size:14px" placeholder="พิมพ์ชื่อเพลง หรือชื่อศิลปิน..." onkeydown="if(event.key==='Enter')searchItunesMusic()">
-      <button class="b" style="min-height:42px;padding:0 14px" onclick="searchItunesMusic()">ค้นหา</button>
-    </div>
-    <div class="line">
-      <p class="mut" id="mp-status" style="flex:1">กำลังสุ่มเพลงแนะนำ...</p>
-      <button type="button" class="g" style="min-height:32px;padding:0 10px;font-size:12px" onclick="loadRandomMusic()">🎲 สุ่มใหม่</button>
-    </div>
-    <div id="mp-list" class="music-list"></div>
-  </div>`;
-  document.body.appendChild(m);
-  loadRandomMusic();
-}
 function renderProfileMusicSlot() {
   const slot = $('#pf-music-slot'); if (!slot) return;
   slot.innerHTML = pfMusic
