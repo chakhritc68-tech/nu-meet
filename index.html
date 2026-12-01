@@ -121,6 +121,17 @@ nav button.on{color:#34D399}
 .filter-box{background:#14181D;border:1px solid #232931;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .search-res{display:flex;flex-direction:column;gap:8px}
+/* ---------- ระบบเพลงสไตล์ IG ---------- */
+.music-bar{display:flex;align-items:center;gap:10px;background:#161B20;border:1px solid #2A3038;border-radius:12px;padding:8px 10px;margin-top:6px}
+.music-cov{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#232931;flex-shrink:0}
+.music-info{flex:1;min-width:0}
+.music-title{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-art{font-size:11px;color:#9CA3AF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-btn{width:34px;height:34px;border-radius:50%;border:0;background:#1F6B4F;color:#fff;font-size:13px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.music-list{display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow-y:auto}
+.music-row{display:flex;align-items:center;gap:10px;background:#1A2027;border:1px solid #232931;border-radius:12px;padding:8px 10px}
+.sv-music{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,0.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:4px 10px 4px 5px;margin:4px 14px 6px;max-width:calc(100% - 28px)}
+.sv-music img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -157,7 +168,97 @@ let storyGroups = [], svTimer = null, blockedSet = new Set();
 let globalChan = null, activeChatId = null, unreadCount = 0, myMatchMap = new Map(), myPostIds = new Set();
 let fSearch = '', fFac = '', fYear = '', fPlace = '', allPlacesCache = [], candPlacesMap = new Map();
 let camStream = null, camFacing = 'user', stImgEl = null, stScale = 1, stPosX = 0, stPosY = 0, stDrag = null;
+let bgAudio = null, playingUrl = '', stMusic = null, pfMusic = null, musicPickerCb = null;
 
+function stopMusic() {
+  if (bgAudio) { bgAudio.pause(); bgAudio.currentTime = 0; bgAudio = null; }
+  playingUrl = '';
+  document.querySelectorAll('[data-mplay]').forEach(b => b.textContent = '▶');
+}
+
+function toggleMusicPlay(url, btnEl) {
+  if (!url) return;
+  if (bgAudio && playingUrl === url && !bgAudio.paused) {
+    stopMusic();
+    return;
+  }
+  stopMusic();
+  bgAudio = new Audio(url);
+  bgAudio.loop = true;
+  playingUrl = url;
+  bgAudio.play().catch(() => {});
+  if (btnEl) btnEl.textContent = '⏸';
+}
+
+function openMusicPicker(onSelect) {
+  musicPickerCb = onSelect;
+  const m = document.createElement('div');
+  m.id = 'music-modal'; m.className = 'modal-bg'; m.style.zIndex = '95';
+  m.onclick = e => { if (e.target === m) closeMusicPicker(); };
+  m.innerHTML = `<div class="modal-box">
+    <div class="line"><h3 style="margin:0">🎵 ค้นหาเพลง (iTunes)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeMusicPicker()">✕ ปิด</button></div>
+    <div class="send">
+      <input id="mp-q" class="i" style="height:42px;font-size:14px" placeholder="พิมพ์ชื่อเพลง หรือชื่อศิลปิน..." onkeydown="if(event.key==='Enter')searchItunesMusic()">
+      <button class="b" style="min-height:42px;padding:0 14px" onclick="searchItunesMusic()">ค้นหา</button>
+    </div>
+    <p class="mut" id="mp-status">ค้นหาได้ทั้งเพลงไทยและสากล (พรีวิว 30 วินาที)</p>
+    <div id="mp-list" class="music-list"></div>
+  </div>`;
+  document.body.appendChild(m);
+  setTimeout(() => $('#mp-q')?.focus(), 50);
+}
+
+function closeMusicPicker() {
+  stopMusic();
+  const m = $('#music-modal'); if (m) m.remove();
+}
+
+async function searchItunesMusic() {
+  const q = $('#mp-q')?.value.trim();
+  if (!q) return;
+  $('#mp-status').textContent = 'กำลังค้นหาเพลง...';
+  $('#mp-list').innerHTML = '';
+  try {
+    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=12`);
+    const json = await res.json();
+    const tracks = (json.results || []).filter(t => t.previewUrl);
+    if (!tracks.length) return ($('#mp-status').textContent = 'ไม่พบเพลงที่ค้นหา ลองพิมพ์ชื่ออื่นดูครับ');
+    $('#mp-status').textContent = `พบ ${tracks.length} เพลง — กด ▶ เพื่อลองฟัง หรือกด "เลือก"`;
+    window._mpTracks = tracks;
+    $('#mp-list').innerHTML = tracks.map((t, idx) => `
+      <div class="music-row">
+        <img class="music-cov" src="${esc(t.artworkUrl100 || '')}" alt="">
+        <div class="music-info">
+          <div class="music-title">${esc(t.trackName)}</div>
+          <div class="music-art">${esc(t.artistName)}</div>
+        </div>
+        <button type="button" class="music-btn" data-mplay="1" onclick="toggleMusicPlay('${esc(t.previewUrl)}', this)">▶</button>
+        <button type="button" class="g" style="min-height:34px;padding:0 10px;font-size:12px;color:#6EE7B7;border-color:#1F6B4F" onclick="pickItunesTrack(${idx})">เลือก</button>
+      </div>`).join('');
+  } catch (err) {
+    $('#mp-status').textContent = 'ค้นหาเพลงไม่สำเร็จ: ' + err.message;
+  }
+}
+
+function pickItunesTrack(idx) {
+  const t = (window._mpTracks || [])[idx];
+  if (!t) return;
+  const track = { title: t.trackName, artist: t.artistName, preview_url: t.previewUrl, cover_url: t.artworkUrl100 || '' };
+  closeMusicPicker();
+  if (musicPickerCb) musicPickerCb(track);
+}
+
+function renderProfileMusicBar(p) {
+  if (!p?.music_preview_url) return '';
+  return `<div class="music-bar">
+    <img class="music-cov" src="${esc(p.music_cover_url || '')}" alt="">
+    <div class="music-info">
+      <div class="music-title">🎵 ${esc(p.music_title || 'เพลงประจำโปรไฟล์')}</div>
+      <div class="music-art">${esc(p.music_artist || '')}</div>
+    </div>
+    <button type="button" class="music-btn" data-mplay="1" onclick="toggleMusicPlay('${esc(p.music_preview_url)}', this)">▶</button>
+  </div>`;
+}
 const NU_FACULTIES = [
   'คณะวิศวกรรมศาสตร์','คณะวิทยาศาสตร์','คณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร',
   'คณะมนุษยศาสตร์','คณะสังคมศาสตร์','คณะนิติศาสตร์','คณะศึกษาศาสตร์',
@@ -248,6 +349,7 @@ async function refreshBlockedSet() {
 }
 
 async function go(v) {
+  stopMusic();
   if (chan) { sb.removeChannel(chan); chan = null; }
   activeChatId = null;
   if (v === 'chats') setChatBadge(0);
@@ -350,7 +452,32 @@ async function likeUserAndRefresh(targetId) {
 /* ---------- Stories ---------- */
 function stopStoryCamera() { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
 function closeStoryAddModal() { stopStoryCamera(); stImgEl = null; const m = $('#story-add-modal'); if (m) m.remove(); }
+function renderStoryMusicSlot() {
+  const slot = $('#st-music-slot'); if (!slot) return;
+  slot.innerHTML = stMusic
+    ? `<div class="music-bar" style="margin:0"><img class="music-cov" src="${esc(stMusic.cover_url)}" alt=""><div class="music-info"><div class="music-title">🎵 ${esc(stMusic.title)}</div><div class="music-art">${esc(stMusic.artist)}</div></div><button type="button" class="g" style="min-height:30px;padding:0 8px;font-size:12px;color:#F87171" onclick="stMusic=null;renderStoryMusicSlot()">ลบ</button></div>`
+    : `<button type="button" class="g" style="width:100%" onclick="openMusicPicker(t=>{stMusic=t;renderStoryMusicSlot();})">🎵 เพิ่มเพลงประกอบ Story (ไม่บังคับ)</button>`;
+}
+
 function openAddStoryModal() {
+  stImgEl = null; stScale = 1; stPosX = 0; stPosY = 0; stMusic = null;
+  const m = document.createElement('div');
+  m.id = 'story-add-modal'; m.className = 'modal-bg';
+  m.onclick = e => { if (e.target === m) closeStoryAddModal(); };
+  m.innerHTML = `<div class="modal-box">
+    <div class="line"><h3 style="margin:0">✨ ลง Story (อยู่ได้ 24 ชม.)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeStoryAddModal()">✕ ปิด</button></div>
+    <div class="send"><button type="button" class="g" style="flex:1" onclick="startStoryCamera()">📸 ถ่ายรูปสด</button><label class="g" style="flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0">🖼️ เลือกจากเครื่อง<input type="file" id="st-file" accept="image/*" hidden onchange="loadStoryFile(this)"></label></div>
+    <div class="st-stage" id="st-stage"><div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center"><div style="font-size:28px">📷</div><p class="mut">กด "ถ่ายรูปสด" หรือ "เลือกจากเครื่อง"</p></div></div>
+    <div id="cam-controls" style="display:none" class="send"><button type="button" class="g" onclick="switchStoryCamera()">🔄 สลับกล้อง</button><button type="button" class="b" style="flex:1" onclick="captureStoryPhoto()">⏺ ถ่ายภาพ</button></div>
+    <div id="crop-controls" style="display:none;flex-direction:column;gap:8px"><div class="zoom-bar"><span>ขนาด</span><input type="range" id="st-zoom" min="0.5" max="2.5" step="0.05" value="1" oninput="setStoryZoom(this.value)"><span id="st-zoom-lbl" style="min-width:42px;text-align:right;font-weight:700;color:#6EE7B7">100%</span><button type="button" class="g" style="min-height:30px;padding:0 8px;font-size:12px" onclick="resetStoryTransform()">รีเซ็ต</button></div></div>
+    <div id="st-music-slot"></div>
+    <input id="st-cap" class="i" maxlength="140" placeholder="ใส่ข้อความสั้นๆ บน Story (ไม่บังคับ)...">
+    <p class="mut" id="st-msg" style="color:#F87171;font-weight:600"></p>
+    <button class="b" id="btn-st" onclick="uploadStory()">แชร์ไปยัง Story</button>
+  </div>`;
+  document.body.appendChild(m);
+  renderStoryMusicSlot();
+}
   stImgEl = null; stScale = 1; stPosX = 0; stPosY = 0;
   const m = document.createElement('div');
   m.id = 'story-add-modal'; m.className = 'modal-bg';
@@ -366,7 +493,7 @@ function openAddStoryModal() {
     <button class="b" id="btn-st" onclick="uploadStory()">แชร์ไปยัง Story</button>
   </div>`;
   document.body.appendChild(m);
-}
+
 async function startStoryCamera() {
   stopStoryCamera(); stImgEl = null; $('#crop-controls').style.display = 'none'; $('#st-msg').textContent = '';
   if (!navigator.mediaDevices?.getUserMedia) return ($('#st-msg').textContent = 'เบราว์เซอร์ไม่รองรับกล้องสด');
@@ -422,16 +549,23 @@ async function uploadStory() {
     const { error: upErr } = await sb.storage.from('posts').upload(path, blob, { contentType: 'image/jpeg' });
     if (upErr) throw new Error(upErr.message);
     const image_url = sb.storage.from('posts').getPublicUrl(path).data.publicUrl;
-    const { error } = await sb.from('stories').insert({ user_id: me.id, image_url, caption });
+    const { error } = await sb.from('stories').insert({
+      user_id: me.id, image_url, caption,
+      music_title: stMusic?.title || null,
+      music_artist: stMusic?.artist || null,
+      music_preview_url: stMusic?.preview_url || null,
+      music_cover_url: stMusic?.cover_url || null
+    });
     if (error) throw new Error(error.message);
     closeStoryAddModal(); feedView(feedTab);
   } catch (err) { $('#st-msg').textContent = err.message; $('#btn-st').textContent = 'แชร์ไปยัง Story'; $('#btn-st').disabled = false; }
 }
 function openStoryViewer(groupIdx, itemIdx = 0) {
-  clearTimeout(svTimer);
+  clearTimeout(svTimer); stopMusic();
   const grp = storyGroups[groupIdx];
   if (!grp || !grp.items[itemIdx]) return closeStoryViewer();
   const st = grp.items[itemIdx], timeAgo = new Date(st.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+  const hasMusic = !!st.music_preview_url, dur = hasMusic ? 12 : 5;
   let viewer = $('#story-viewer');
   if (!viewer) { viewer = document.createElement('div'); viewer.id = 'story-viewer'; viewer.className = 'sv-bg'; document.body.appendChild(viewer); }
   viewer.innerHTML = `
@@ -447,12 +581,25 @@ function openStoryViewer(groupIdx, itemIdx = 0) {
           <button class="g" style="min-height:32px;padding:0 12px;font-size:14px;background:rgba(0,0,0,0.5)" onclick="closeStoryViewer()">✕</button>
         </div>
       </div>
+      ${hasMusic ? `<div class="sv-music clickable" onclick="toggleStoryMute(this)"><img src="${esc(st.music_cover_url || '')}" alt=""><div style="min-width:0"><div style="font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.music_title)}</div><div style="font-size:10px;color:#D1D5DB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.music_artist || '')}</div></div><span id="sv-vol" style="font-size:13px">🔊</span></div>` : ''}
     </div>
     <div class="sv-body"><div class="sv-tap-l" onclick="prevStory(${groupIdx}, ${itemIdx})"></div><div class="sv-tap-r" onclick="nextStory(${groupIdx}, ${itemIdx})"></div><img src="${esc(st.image_url)}" alt="">${st.caption ? `<div class="sv-cap">${esc(st.caption)}</div>` : ''}</div>
     ${grp.user_id !== me.id ? `<div class="sv-foot"><input id="sv-reply" class="i" style="flex:1;height:42px;background:rgba(22,27,32,0.9)" maxlength="300" placeholder="ตอบกลับ Story ของ ${esc(grp.display_name)}..." onfocus="pauseStoryTimer(${itemIdx})" onkeydown="if(event.key==='Enter')replyToStory('${grp.user_id}','${esc(grp.display_name)}')"><button class="b" style="min-height:42px;padding:0 14px" onclick="replyToStory('${grp.user_id}','${esc(grp.display_name)}')">ส่ง</button></div>` : ''}`;
-  requestAnimationFrame(() => { const bar = $(`#sv-f-${itemIdx}`); if (bar) { bar.style.transition = 'width 5s linear'; bar.style.width = '100%'; } });
-  svTimer = setTimeout(() => nextStory(groupIdx, itemIdx), 5000);
+  if (hasMusic) {
+    bgAudio = new Audio(st.music_preview_url);
+    bgAudio.loop = true; playingUrl = st.music_preview_url;
+    bgAudio.play().catch(() => { const v = $('#sv-vol'); if (v) v.textContent = '🔇'; });
+  }
+  requestAnimationFrame(() => { const bar = $(`#sv-f-${itemIdx}`); if (bar) { bar.style.transition = `width ${dur}s linear`; bar.style.width = '100%'; } });
+  svTimer = setTimeout(() => nextStory(groupIdx, itemIdx), dur * 1000);
 }
+function toggleStoryMute() {
+  if (!bgAudio) return;
+  const v = $('#sv-vol');
+  if (bgAudio.paused) { bgAudio.play().catch(() => {}); if (v) v.textContent = '🔊'; }
+  else { bgAudio.pause(); if (v) v.textContent = '🔇'; }
+}
+function closeStoryViewer() { clearTimeout(svTimer); stopMusic(); const v = $('#story-viewer'); if (v) v.remove(); }
 function pauseStoryTimer(itemIdx) { clearTimeout(svTimer); const bar = $(`#sv-f-${itemIdx}`); if (bar) bar.style.transition = 'none'; }
 async function replyToStory(targetId, targetName) {
   const input = $('#sv-reply'), text = input ? input.value.trim() : ''; if (!text) return;
@@ -805,6 +952,7 @@ async function profileView(editMode = false) {
   const pl = r2.data || [], up = r3.data || [], en = r4.data || [], matchCount = r6.count || 0, myStories = r7.data || [];
   myPostsCache = r5.data || [];
   const mine = new Set(up.map(x => x.place_id));
+  pfMusic = p.music_preview_url ? { title: p.music_title, artist: p.music_artist, preview_url: p.music_preview_url, cover_url: p.music_cover_url } : null;
   if (mine.size === 0) editMode = true;
 
   if (!editMode) {
@@ -833,12 +981,20 @@ async function profileView(editMode = false) {
   <label>ชื่อเล่น *<input id="dn" class="i" maxlength="30" value="${esc(p.display_name)}"></label>
   <label>คณะ<select id="fc" class="i"><option value="">-- เลือกคณะ --</option>${NU_FACULTIES.map(f => `<option value="${f}" ${p.faculty === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label>
   <label>ชั้นปี<select id="yr" class="i"><option value="">-- เลือกชั้นปี --</option>${[1,2,3,4,5,6].map(y => `<option value="${y}" ${p.study_year == y ? 'selected' : ''}>ปี ${y}</option>`).join('')}</select></label>
-  <label>แนะนำตัวสั้นๆ<input id="bio" class="i" maxlength="140" value="${esc(p.bio)}"></label>
+  <label>แนะนำตัวสั้นๆ<input id="bio" "i" maxlength="140" value="${esc(p.bio)}"></label>
+  <div style="margin-top:4px"><label style="margin-bottom:6px">🎵 เพลงประจำโปรไฟล์ (สไตล์ IG)</label><div id="pf-music-slot"></div></div>
   <div class="line" style="margin-top:8px"><h3 style="margin:0">สถานที่ที่ชอบไป *</h3><span class="mut" id="pl-count">เลือกแล้ว ${mine.size} ที่</span></div>
   <div class="chips">${pl.map(x => `<button type="button" class="c ${mine.has(x.id) ? 'on' : ''}" data-id="${x.id}" onclick="togglePlace(this)">${esc(x.icon || '📍')} ${esc(x.name)}</button>`).join('')}</div>
   <div class="line" style="margin-top:8px"><h3 style="margin:0">ตารางเรียน (${en.length} วิชา)</h3><button type="button" class="g" style="min-height:34px;padding:0 12px;font-size:13px" onclick="go('schedule')">จัดการตารางเรียน ›</button></div>
   <p class="mut" id="pf-msg" style="color:#F87171;font-weight:600"></p>
   <button class="b" id="btn-save" onclick="saveProfile()">บันทึกโปรไฟล์</button>`;
+  renderProfileMusicSlot();
+}
+function renderProfileMusicSlot() {
+  const slot = $('#pf-music-slot'); if (!slot) return;
+  slot.innerHTML = pfMusic
+    ? `<div class="music-bar" style="margin:0"><img class="music-cov" src="${esc(pfMusic.cover_url || '')}" alt=""><div class="music-info"><div class="music-title">🎵 ${esc(pfMusic.title)}</div><div class="music-art">${esc(pfMusic.artist || '')}</div></div><button type="button" class="g" style="min-height:30px;padding:0 8px;font-size:12px" onclick="openMusicPicker(t=>{pfMusic=t;renderProfileMusicSlot();})">เปลี่ยน</button><button type="button" class="g" style="min-height:30px;padding:0 8px;font-size:12px;color:#F87171" onclick="pfMusic=null;renderProfileMusicSlot()">ลบ</button></div>`
+    : `<button type="button" class="g" style="width:100%" onclick="openMusicPicker(t=>{pfMusic=t;renderProfileMusicSlot();})">🎵 เลือกเพลงประจำโปรไฟล์</button>`;
 }
 function openPostModal(idx, isOther = false) {
   const pt = (isOther ? viewPostsCache : myPostsCache)[idx]; if (!pt) return;
