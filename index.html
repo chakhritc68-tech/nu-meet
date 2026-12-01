@@ -202,6 +202,29 @@ function renderMusicResults(tracks, statusText) {
     </div>`).join('');
 }
 
+const FALLBACK_SONGS = [
+  { trackId: 90001, trackName: 'โต๊ะริม (Melt)', artistName: 'NONT TANONT', artworkUrl100: '', previewUrl: '' },
+  { trackId: 90002, trackName: 'ซูลู (Zulu)', artistName: 'Tilly Birds', artworkUrl100: '', previewUrl: '' },
+  { trackId: 90003, trackName: 'ผิงไฟ', artistName: 'BOWKYLION', artworkUrl100: '', previewUrl: '' },
+  { trackId: 90004, trackName: 'คนละชั้น', artistName: 'INK WARUNTORN', artworkUrl100: '', previewUrl: '' },
+  { trackId: 90005, trackName: 'ถ้าเธอรักฉันจริง', artistName: 'Three Man Down', artworkUrl100: '', previewUrl: '' },
+  { trackId: 90006, trackName: 'ดูแลตัวเองนะ', artistName: 'POLYCAT', artworkUrl100: '', previewUrl: '' },
+  { trackId: 90007, trackName: 'Ghosting', artistName: 'Safeplanet', artworkUrl100: '', previewUrl: '' },
+  { trackId: 90008, trackName: 'ลืมไปแล้วว่าลืมยังไง', artistName: 'Jeff Satur', artworkUrl100: '', previewUrl: '' }
+];
+
+async function fetchItunesSafe(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, mode: 'cors' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadRandomMusic() {
   stopMusic();
   $('#mp-status').textContent = '🎲 กำลังสุ่มเพลงแนะนำให้...';
@@ -209,7 +232,10 @@ async function loadRandomMusic() {
   try {
     const picks = [...MUSIC_SEEDS].sort(() => Math.random() - 0.5).slice(0, 2);
     const resList = await Promise.all(
-      picks.map(term => fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&country=TH&limit=8`).then(r => r.json()))
+      picks.map(term =>
+        fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&country=TH&limit=8`)
+          .catch(() => ({ results: [] }))
+      )
     );
     const seen = new Set();
     const tracks = resList
@@ -217,36 +243,18 @@ async function loadRandomMusic() {
       .filter(t => t.previewUrl && !seen.has(t.trackId) && seen.add(t.trackId))
       .sort(() => Math.random() - 0.5)
       .slice(0, 10);
-    if (!tracks.length) return ($('#mp-status').textContent = 'สุ่มเพลงไม่สำเร็จ ลองกดสุ่มใหม่หรือพิมพ์ค้นหาได้เลย');
+
+    if (!tracks.length) {
+      const localPick = [...FALLBACK_SONGS].sort(() => Math.random() - 0.5);
+      renderMusicResults(localPick, '⚠️ เครือข่ายมือถือจำกัดการโหลดตัวอย่างเสียง แสดงรายชื่อเพลงแนะนำแทน');
+      return;
+    }
     renderMusicResults(tracks, '✨ เพลงแนะนำสำหรับคุณ — กด ▶ ลองฟัง หรือกด "เลือก"');
   } catch (err) {
-    $('#mp-status').textContent = 'โหลดเพลงแนะนำไม่สำเร็จ: ' + err.message;
+    const localPick = [...FALLBACK_SONGS].sort(() => Math.random() - 0.5);
+    renderMusicResults(localPick, '⚠️ โหลดจาก iTunes บนมือถือไม่สำเร็จ ใช้รายชื่อเพลงสำรองแทน');
   }
 }
-
-function openMusicPicker(onSelect) {
-  musicPickerCb = onSelect;
-  const m = document.createElement('div');
-  m.id = 'music-modal'; m.className = 'modal-bg'; m.style.zIndex = '95';
-  m.onclick = e => { if (e.target === m) closeMusicPicker(); };
-  m.innerHTML = `<div class="modal-box">
-    <div class="line"><h3 style="margin:0">🎵 เลือกเพลง (iTunes)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeMusicPicker()">✕ ปิด</button></div>
-    <div class="send">
-      <input id="mp-q" class="i" style="height:42px;font-size:14px" placeholder="พิมพ์ชื่อเพลง หรือชื่อศิลปิน..." onkeydown="if(event.key==='Enter')searchItunesMusic()">
-      <button class="b" style="min-height:42px;padding:0 14px" onclick="searchItunesMusic()">ค้นหา</button>
-    </div>
-    <div class="line">
-      <p class="mut" id="mp-status" style="flex:1">กำลังสุ่มเพลงแนะนำ...</p>
-      <button type="button" class="g" style="min-height:32px;padding:0 10px;font-size:12px" onclick="loadRandomMusic()">🎲 สุ่มใหม่</button>
-    </div>
-    <div id="mp-list" class="music-list"></div>
-  </div>`;
-  document.body.appendChild(m);
-  loadRandomMusic();
-}
-
-function closeMusicPicker() { stopMusic(); const m = $('#music-modal'); if (m) m.remove(); }
-
 async function searchItunesMusic() {
   const q = $('#mp-q')?.value.trim();
   if (!q) return loadRandomMusic();
@@ -254,21 +262,13 @@ async function searchItunesMusic() {
   $('#mp-status').textContent = 'กำลังค้นหาเพลง...';
   $('#mp-list').innerHTML = '';
   try {
-    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=12`);
-    const json = await res.json();
+    const json = await fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=12`);
     const tracks = (json.results || []).filter(t => t.previewUrl);
     if (!tracks.length) return ($('#mp-status').textContent = 'ไม่พบเพลงที่ค้นหา ลองพิมพ์ชื่ออื่นดูครับ');
     renderMusicResults(tracks, `พบ ${tracks.length} เพลง — กด ▶ ลองฟัง หรือกด "เลือก"`);
   } catch (err) {
-    $('#mp-status').textContent = 'ค้นหาเพลงไม่สำเร็จ: ' + err.message;
+    $('#mp-status').textContent = 'ค้นหาบนมือถือไม่สำเร็จ ลองสลับ Wi-Fi / 4G-5G หรือกด "สุ่มใหม่" ครับ';
   }
-}
-
-function pickItunesTrack(idx) {
-  const t = (window._mpTracks || [])[idx]; if (!t) return;
-  const track = { title: t.trackName, artist: t.artistName, preview_url: t.previewUrl, cover_url: t.artworkUrl100 || '' };
-  closeMusicPicker();
-  if (musicPickerCb) musicPickerCb(track);
 }
 
 function renderProfileMusicBar(p) {
