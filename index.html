@@ -289,7 +289,7 @@ async function viewUserProfile(targetId) {
   if (!p) return (app.innerHTML = `<button class="g" onclick="go('feed')">‹ กลับ</button><p class="mut">ไม่พบโปรไฟล์นี้</p>`);
   const plMap = new Map((rPl.data || []).map(x => [x.id, x]));
   const theirPlaces = (rUp.data || []).map(x => plMap.get(x.place_id)).filter(Boolean);
-  viewPostsCache = rPosts.data || [];
+  viewPostsCache = (rPosts.data || []).filter(pt => pt.user_id === targetId);
   const matchRow = rMatch.data;
   const iLiked = rLike.data?.liked === true;
 
@@ -759,7 +759,7 @@ async function feedView(tab = 'photos') {
 
   /* --- โหมด 3: ฟีดรูปภาพ (มีไลก์ + คอมเมนต์ + กดส่องโปรไฟล์ได้) --- */
   const [{ data: posts, error }, { data: pl }] = await Promise.all([
-    sb.from('posts').select('*, profiles(display_name, faculty, avatar_url), post_likes(user_id), post_comments(id, user_id, body, created_at, profiles(display_name))').order('created_at', { ascending: false }).limit(30),
+    sb.from('posts').select('*, profiles!user_id(display_name, faculty, avatar_url), post_likes(user_id), post_comments(id, user_id, body, created_at, profiles!user_id(display_name))').order('created_at', { ascending: false }).limit(30),
     sb.from('places').select('name, icon').order('id')
   ]);
   const filtered = (posts || []).filter(p => !blockedSet.has(p.user_id));
