@@ -477,7 +477,7 @@ function renderStoryMusicSlot() {
   const slot = $('#st-music-slot'); if (!slot) return;
   slot.innerHTML = stMusic
     ? `<div class="music-bar" style="margin:0"><img class="music-cov" src="${esc(stMusic.cover_url)}" alt=""><div class="music-info"><div class="music-title">🎵 ${esc(stMusic.title)}</div><div class="music-art">${esc(stMusic.artist)}</div></div><button type="button" class="g" style="min-height:30px;padding:0 8px;font-size:12px;color:#F87171" onclick="stMusic=null;renderStoryMusicSlot()">ลบ</button></div>`
-    : `<button type="button" class="g" style="width:100%" onclick="openMusicPicker(t=>{stMusic=t;renderStoryMusicSlot();})">🎵 เพิ่มเพลงประกอบ Story (ไม่บังคับ)</button>`;
+    : `<button type="button" class="g" style="width:100%" onclick="stopStoryCamera();if($('#cam-controls'))$('#cam-controls').style.display='none';openMusicPicker(t=>{stMusic=t;renderStoryMusicSlot();})">🎵 เพิ่มเพลงประกอบ Story (ไม่บังคับ)</button>`;
 }
 function openAddStoryModal() {
   stImgEl = null; stScale = 1; stPosX = 0; stPosY = 0; stMusic = null;
@@ -991,6 +991,28 @@ async function profileView(editMode = false) {
   <p class="mut" id="pf-msg" style="color:#F87171;font-weight:600"></p>
   <button class="b" id="btn-save" onclick="saveProfile()">บันทึกโปรไฟล์</button>`;
   renderProfileMusicSlot();
+}
+function openMusicPicker(onSelect) {
+  musicPickerCb = onSelect;
+  const m = document.createElement('div');
+  m.id = 'music-modal';
+  m.className = 'modal-bg';
+  m.style.zIndex = '150';
+  m.onclick = e => { if (e.target === m) closeMusicPicker(); };
+  m.innerHTML = `<div class="modal-box">
+    <div class="line"><h3 style="margin:0">🎵 เลือกเพลง (iTunes)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeMusicPicker()">✕ ปิด</button></div>
+    <div class="send">
+      <input id="mp-q" class="i" style="height:42px;font-size:14px" placeholder="พิมพ์ชื่อเพลง หรือชื่อศิลปิน..." onkeydown="if(event.key==='Enter')searchItunesMusic()">
+      <button class="b" style="min-height:42px;padding:0 14px" onclick="searchItunesMusic()">ค้นหา</button>
+    </div>
+    <div class="line">
+      <p class="mut" id="mp-status" style="flex:1">กำลังสุ่มเพลงแนะนำ...</p>
+      <button type="button" class="g" style="min-height:32px;padding:0 10px;font-size:12px" onclick="loadRandomMusic()">🎲 สุ่มใหม่</button>
+    </div>
+    <div id="mp-list" class="music-list"></div>
+  </div>`;
+  document.body.appendChild(m);
+  loadRandomMusic();
 }
 function renderProfileMusicSlot() {
   const slot = $('#pf-music-slot'); if (!slot) return;
