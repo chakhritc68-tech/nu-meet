@@ -20,8 +20,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;
 .i:focus{outline:none;border-color:#258562}
 textarea.i{height:auto;padding:12px 14px;resize:vertical;min-height:76px;font-size:16px}
 .b{border:0;border-radius:12px;background:#1F6B4F;color:#fff;font-size:15px;font-weight:600;min-height:46px;padding:0 18px;cursor:pointer}
-.b:hover{background:#258562}
-.b:disabled{opacity:0.6;cursor:not-allowed}
+.b:hover{background:#258562}.b:disabled{opacity:0.6;cursor:not-allowed}
 .g{border:1px solid #2A3038;border-radius:12px;background:#1E242B;color:#F3F4F6;font-size:14px;font-weight:600;min-height:42px;padding:0 14px;cursor:pointer}
 .g:hover{background:#2A313A}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -31,8 +30,7 @@ textarea.i{height:auto;padding:12px 14px;resize:vertical;min-height:76px;font-si
 .av-box{display:flex;align-items:center;gap:16px;margin:4px 0}
 .av-img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#1E242B;border:2px solid #2A3038}
 .av-sm{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#1E242B;flex-shrink:0}
-.clickable{cursor:pointer}
-.clickable:hover{opacity:0.85}
+.clickable{cursor:pointer}.clickable:hover{opacity:0.85}
 .card{background:#14181D;border:1px solid #232931;border-radius:20px;overflow:hidden}
 .ph{height:280px;background:#1E242B center/cover no-repeat;display:flex;align-items:flex-end;padding:14px}
 .badge{background:#1F6B4F;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px}
@@ -40,15 +38,13 @@ textarea.i{height:auto;padding:12px 14px;resize:vertical;min-height:76px;font-si
 .nm{font-size:20px;font-weight:700;color:#fff}.nm small{font-size:13px;font-weight:400;color:#9CA3AF}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .t{background:#1B2B25;color:#6EE7B7;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600}
-.t.blue{background:#172536;color:#7DD3FC}
-.t.warn{background:#2D2215;color:#FBBF24}
-.t.pink{background:#2F1A24;color:#F9A8D4}
+.t.blue{background:#172536;color:#7DD3FC}.t.warn{background:#2D2215;color:#FBBF24}.t.pink{background:#2F1A24;color:#F9A8D4}
 .acts{display:flex;justify-content:center;gap:28px;margin-top:6px}
 .r{width:62px;height:62px;border-radius:31px;border:1px solid #2A3038;background:#161B20;font-size:24px;color:#9CA3AF;cursor:pointer}
 .r.ok{background:#1F6B4F;border-color:#1F6B4F;color:#fff}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0B0E11;border-top:1px solid #232931;padding-bottom:env(safe-area-inset-bottom);z-index:20}
 nav[hidden]{display:none}
-nav button{flex:1;border:0;background:none;min-height:56px;font-size:12px;font-weight:600;color:#9CA3AF;cursor:pointer;padding:0 2px}
+nav button{flex:1;border:0;background:none;min-height:56px;font-size:12px;font-weight:600;color:#9CA3AF;cursor:pointer;padding:0 2px;position:relative}
 nav button.on{color:#34D399}
 .row{background:#14181D;border:1px solid #232931;border-radius:14px;padding:14px;text-align:left;font-size:15px;font-weight:600;color:#F3F4F6;cursor:pointer}
 .line{display:flex;gap:10px;align-items:center;justify-content:space-between}
@@ -57,30 +53,21 @@ nav button.on{color:#34D399}
 .m.me{background:#1F6B4F;color:#fff;align-self:flex-end}
 .send{display:flex;gap:8px}.send .i{flex:1;min-width:0}
 .post-img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;display:block;background:#1E242B}
-
-/* ---------- ไลก์ & คอมเมนต์โพสต์ ---------- */
 .post-acts{display:flex;gap:10px;border-top:1px solid #232931;padding-top:10px;margin-top:2px}
 .act-btn{border:1px solid #2A3038;background:#1A2027;color:#D1D5DB;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .act-btn.liked{background:#2F1A24;border-color:#BE185D;color:#F472B6}
 .cmt-box{display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid #232931}
 .cmt-row{background:#1A2027;border-radius:10px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-
-/* ---------- Icebreaker ในแชท ---------- */
-.ice-row{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
-.ice-row::-webkit-scrollbar{display:none}
+.ice-row{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.ice-row::-webkit-scrollbar{display:none}
 .ice-chip{border:1px solid #2A3038;background:#161B20;color:#6EE7B7;border-radius:18px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
 .ice-chip:hover{background:#1B2B25}
-
-/* ---------- แถบ Stories & Story Viewer เต็มจอ ---------- */
-.st-bar{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
-.st-bar::-webkit-scrollbar{display:none}
+.st-bar{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}.st-bar::-webkit-scrollbar{display:none}
 .st-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:68px;cursor:pointer;position:relative}
 .st-ring{width:66px;height:66px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#34D399,#10B981,#059669);display:flex;align-items:center;justify-content:center}
 .st-ring.add{background:#232931;border:1.5px dashed #34D399}
 .st-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #0B0E11;background:#1E242B}
 .st-plus{position:absolute;right:2px;bottom:20px;width:22px;height:22px;border-radius:50%;background:#1F6B4F;color:#fff;border:2px solid #0B0E11;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .st-name{font-size:11px;color:#E5E7EB;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-
 .sv-bg{position:fixed;inset:0;background:#000;z-index:80;display:flex;flex-direction:column;justify-content:space-between;max-width:520px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .sv-bars{display:flex;gap:4px;padding:12px 12px 6px}
 .sv-bar{flex:1;height:3px;background:rgba(255,255,255,0.3);border-radius:2px;overflow:hidden}
@@ -88,41 +75,30 @@ nav button.on{color:#34D399}
 .sv-head{display:flex;align-items:center;justify-content:space-between;padding:4px 14px}
 .sv-body{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sv-body img{width:100%;height:100%;object-fit:cover}
-.sv-tap-l,.sv-tap-r{position:absolute;top:0;bottom:0;width:35%;z-index:2}
-.sv-tap-l{left:0}.sv-tap-r{right:0}
+.sv-tap-l,.sv-tap-r{position:absolute;top:0;bottom:0;width:35%;z-index:2}.sv-tap-l{left:0}.sv-tap-r{right:0}
 .sv-cap{position:absolute;bottom:20px;left:16px;right:16px;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);padding:12px 16px;border-radius:14px;color:#fff;font-size:15px;text-align:center;z-index:3}
 .sv-foot{padding:10px 14px 14px;background:rgba(0,0,0,0.75);display:flex;gap:8px;z-index:4}
-
-/* ---------- กล้องสด & กรอบปรับขนาด Story ---------- */
 .st-stage{position:relative;width:100%;aspect-ratio:9/14;max-height:380px;background:#090B0E;border-radius:14px;overflow:hidden;border:1px solid #2A3038;touch-action:none;user-select:none}
 .st-stage video,.st-stage img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .st-stage img.editable{position:absolute;top:50%;left:50%;width:100%;height:auto;max-height:none;object-fit:contain;transform-origin:center center;cursor:grab}
 .st-stage img.editable:active{cursor:grabbing}
 .zoom-bar{display:flex;align-items:center;gap:10px;background:#1A2027;padding:8px 12px;border-radius:12px;font-size:13px;color:#D1D5DB}
 .zoom-bar input[type=range]{flex:1;accent-color:#34D399;cursor:pointer}
-
-/* ---------- สลับโหมดฟีด / กระทู้ / เช็กอิน ---------- */
 .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#14181D;border:1px solid #232931;border-radius:14px;padding:4px}
 .seg button{border:0;border-radius:10px;background:transparent;color:#9CA3AF;font-size:13px;font-weight:600;height:38px;cursor:pointer;padding:0 4px}
 .seg button.on{background:#1F6B4F;color:#fff}
-.thread-card{cursor:pointer;transition:border-color .15s}
-.thread-card:hover{border-color:#2E3844}
+.thread-card{cursor:pointer;transition:border-color .15s}.thread-card:hover{border-color:#2E3844}
 .reply-item{background:#1A2027;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-
-/* ---------- สไตล์หน้าโปรไฟล์แบบ IG ---------- */
 .ig-head{display:flex;align-items:center;gap:22px;padding:6px 0}
 .ig-av{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#1E242B;border:2px solid #2A3038;flex-shrink:0}
 .ig-av.has-st{padding:3px;border:0;background:linear-gradient(135deg,#34D399,#059669);cursor:pointer}
 .ig-info{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
 .ig-name{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
-.ig-stats{display:flex;gap:16px;font-size:14px;color:#D1D5DB}
-.ig-stats b{color:#fff;font-weight:700}
+.ig-stats{display:flex;gap:16px;font-size:14px;color:#D1D5DB}.ig-stats b{color:#fff;font-weight:700}
 .ig-bio{font-size:13px;color:#E5E7EB;line-height:1.45;margin:2px 0 0}
 .ig-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.ig-btn{border:0;border-radius:10px;background:#262B32;color:#fff;font-size:14px;font-weight:600;height:38px;cursor:pointer}
-.ig-btn:hover{background:#323842}
-.hl-row{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}
-.hl-row::-webkit-scrollbar{display:none}
+.ig-btn{border:0;border-radius:10px;background:#262B32;color:#fff;font-size:14px;font-weight:600;height:38px;cursor:pointer}.ig-btn:hover{background:#323842}
+.hl-row{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}.hl-row::-webkit-scrollbar{display:none}
 .hl-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;cursor:default}
 .hl-ring{width:62px;height:62px;border-radius:50%;border:2px solid #2E353E;background:#161B20;display:flex;align-items:center;justify-content:center;font-size:26px}
 .hl-lbl{font-size:11px;color:#D1D5DB;text-align:center;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -130,18 +106,21 @@ nav button.on{color:#34D399}
 .ig-tab{padding:10px 24px;border-top:2px solid #fff;font-size:13px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px}
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .ig-tile{aspect-ratio:4/5;background:#161B20;position:relative;overflow:hidden;cursor:pointer}
-.ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
-.ig-tile:hover img{transform:scale(1.03)}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.ig-tile:hover img{transform:scale(1.03)}
 .ig-tile-txt{width:100%;height:100%;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#D1D5DB;background:#1A2027}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-box{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#14181D;border:1px solid #2A3038;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
-
-/* ---------- สไตล์หน้าตารางเรียน ---------- */
 .sched-box{border:1.5px dashed #2E3640;border-radius:14px;padding:14px;text-align:center;background:#12161B}
-.peer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #232931}
-.peer-row:first-child{border-top:0;padding-top:0}
-.day-pill{display:inline-block;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:600;background:#1E242B;color:#9CA3AF}
-.day-pill.free{background:#1B2B25;color:#6EE7B7}
+.peer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #232931}.peer-row:first-child{border-top:0;padding-top:0}
+.day-pill{display:inline-block;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:600;background:#1E242B;color:#9CA3AF}.day-pill.free{background:#1B2B25;color:#6EE7B7}
+.toast-wrap{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,480px);display:flex;flex-direction:column;gap:8px;z-index:120;pointer-events:none}
+.toast-item{pointer-events:auto;background:#161B20;border:1px solid #34D399;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;animation:slideDn .25s ease}
+@keyframes slideDn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.nav-dot{position:absolute;top:6px;right:18%;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#EF4444;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
+.nav-dot.show{display:flex}
+.filter-box{background:#14181D;border:1px solid #232931;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.search-res{display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
 <body>
@@ -150,7 +129,7 @@ nav button.on{color:#34D399}
   <button data-v="swipe" onclick="go('swipe')">ค้นหา</button>
   <button data-v="schedule" onclick="go('schedule')">ตารางเรียน</button>
   <button data-v="feed" onclick="go('feed')">ฟีด</button>
-  <button data-v="chats" onclick="go('chats')">แชท</button>
+  <button data-v="chats" onclick="go('chats')">แชท<span id="chat-badge" class="nav-dot">0</span></button>
   <button data-v="profile" onclick="go('profile')">โปรไฟล์</button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -159,48 +138,32 @@ const SUPABASE_URL = 'https://xwbheuysaqyriljjrhvt.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_5dA3JNJM11HI_xNKF8ovTg_H2F2GOh3';
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true,
-    storage: window.localStorage
-  }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
 });
 
 async function askNotifyPermission() {
-  if (!('Notification' in window)) {
-    alert('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน');
-    return;
-  }
-  if (Notification.permission === 'default') {
-    await Notification.requestPermission();
-  }
-  if (Notification.permission === 'granted') {
-    alert('เปิดการแจ้งเตือนเรียบร้อยแล้วครับ');
-  } else {
-    alert('ยังไม่ได้รับอนุญาตแจ้งเตือน ลองเช็กการตั้งค่าเบราว์เซอร์หรือกด Add to Home Screen บนมือถือครับ');
-  }
+  if (!('Notification' in window)) return alert('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน');
+  if (Notification.permission === 'default') await Notification.requestPermission();
+  alert(Notification.permission === 'granted' ? 'เปิดการแจ้งเตือนเรียบร้อยแล้วครับ' : 'ยังไม่ได้รับอนุญาตแจ้งเตือน ลองเช็กการตั้งค่าเบราว์เซอร์หรือกด Add to Home Screen บนมือถือครับ');
 }
-
 function showBrowserNotify(title, body) {
-  if (!('Notification' in window)) return;
-  if (Notification.permission === 'granted' && document.hidden) {
-    new Notification(title, { body });
-  }
+  if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(title, { body });
 }
 
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let me = null, email = '', deck = [], chan = null, mnames = [], mpids = [], uid = null, myPostsCache = [], viewPostsCache = [], feedTab = 'photos';
+let me = null, email = '', deck = [], deckRaw = [], chan = null, mnames = [], mpids = [], uid = null, myPostsCache = [], viewPostsCache = [], feedTab = 'photos';
 let storyGroups = [], svTimer = null, blockedSet = new Set();
+let globalChan = null, activeChatId = null, unreadCount = 0, myMatchMap = new Map(), myPostIds = new Set();
+let fSearch = '', fFac = '', fYear = '', fPlace = '', allPlacesCache = [], candPlacesMap = new Map();
 let camStream = null, camFacing = 'user', stImgEl = null, stScale = 1, stPosX = 0, stPosY = 0, stDrag = null;
 
 const NU_FACULTIES = [
-  'คณะวิศวกรรมศาสตร์', 'คณะวิทยาศาสตร์', 'คณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร',
-  'คณะมนุษยศาสตร์', 'คณะสังคมศาสตร์', 'คณะนิติศาสตร์', 'คณะศึกษาศาสตร์',
-  'คณะเกษตรศาสตร์ฯ', 'คณะสถาปัตยกรรมศาสตร์ฯ', 'คณะแพทยศาสตร์',
-  'คณะทันตแพทยศาสตร์', 'คณะเภสัชศาสตร์', 'คณะพยาบาลศาสตร์',
-  'คณะสหเวชศาสตร์', 'คณะสาธารณสุขศาสตร์', 'คณะวิทยาศาสตร์การแพทย์'
+  'คณะวิศวกรรมศาสตร์','คณะวิทยาศาสตร์','คณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร',
+  'คณะมนุษยศาสตร์','คณะสังคมศาสตร์','คณะนิติศาสตร์','คณะศึกษาศาสตร์',
+  'คณะเกษตรศาสตร์ฯ','คณะสถาปัตยกรรมศาสตร์ฯ','คณะแพทยศาสตร์',
+  'คณะทันตแพทยศาสตร์','คณะเภสัชศาสตร์','คณะพยาบาลศาสตร์',
+  'คณะสหเวชศาสตร์','คณะสาธารณสุขศาสตร์','คณะวิทยาศาสตร์การแพทย์'
 ];
 const DAYS_TH = ['', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์', 'อาทิตย์'];
 const ICEBREAKERS = [
@@ -210,17 +173,84 @@ const ICEBREAKERS = [
   '🏀 เย็นนี้ว่างไปออกกำลังกาย/ทำกิจกรรมไหม?'
 ];
 
+window.addEventListener('pointerdown', () => {
+  if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+}, { once: true });
+
+function playPing() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.18);
+  } catch {}
+  if (navigator.vibrate) navigator.vibrate(100);
+}
+function setChatBadge(n) {
+  unreadCount = Math.max(0, n);
+  const el = $('#chat-badge');
+  if (!el) return;
+  el.textContent = unreadCount > 9 ? '9+' : unreadCount;
+  el.classList.toggle('show', unreadCount > 0);
+}
+function showToast(title, body, onClick) {
+  let wrap = $('#toast-wrap');
+  if (!wrap) { wrap = document.createElement('div'); wrap.id = 'toast-wrap'; wrap.className = 'toast-wrap'; document.body.appendChild(wrap); }
+  const item = document.createElement('div');
+  item.className = 'toast-item';
+  item.innerHTML = `<div style="min-width:0"><div style="font-size:13px;font-weight:700;color:#6EE7B7">${esc(title)}</div><div style="font-size:13px;color:#F3F4F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(body)}</div></div><span style="color:#9CA3AF;font-size:12px">เปิด ›</span>`;
+  item.onclick = () => { item.remove(); if (onClick) onClick(); };
+  wrap.appendChild(item);
+  playPing();
+  showBrowserNotify(title, body);
+  setTimeout(() => item.remove(), 4500);
+}
+async function startGlobalNotify() {
+  if (!me) return;
+  if (globalChan) { sb.removeChannel(globalChan); globalChan = null; }
+  const [{ data: ms }, { data: pts }] = await Promise.all([
+    sb.from('matches').select('id, user_a, user_b'),
+    sb.from('posts').select('id').eq('user_id', me.id)
+  ]);
+  myPostIds = new Set((pts || []).map(p => p.id));
+  const peerIds = (ms || []).map(m => m.user_a === me.id ? m.user_b : m.user_a);
+  const { data: ps } = peerIds.length ? await sb.from('profiles').select('id, display_name').in('id', peerIds) : { data: [] };
+  const nameMap = Object.fromEntries((ps || []).map(p => [p.id, p.display_name]));
+  myMatchMap = new Map((ms || []).map(m => {
+    const pid = m.user_a === me.id ? m.user_b : m.user_a;
+    return [m.id, { peerId: pid, peerName: nameMap[pid] || 'เพื่อน' }];
+  }));
+  globalChan = sb.channel('global-notify-' + me.id)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, p => {
+      const m = p.new;
+      if (m.sender_id === me.id || !myMatchMap.has(m.match_id) || activeChatId === m.match_id) return;
+      const info = myMatchMap.get(m.match_id);
+      setChatBadge(unreadCount + 1);
+      showToast('💬 ' + info.peerName, m.body, () => openChatWithPeer(info.peerId, info.peerName));
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_likes' }, p => {
+      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) showToast('❤️ มีคนถูกใจโพสต์ของคุณ', 'แตะเพื่อดูฟีด', () => go('feed'));
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_comments' }, p => {
+      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) showToast('💬 มีคอมเมนต์ใหม่ในโพสต์ของคุณ', p.new.body, () => go('feed'));
+    })
+    .subscribe();
+}
+
 async function refreshBlockedSet() {
   if (!me) return;
   const { data } = await sb.from('blocks').select('blocker_id, blocked_id');
   blockedSet = new Set();
-  for (const b of (data || [])) {
-    blockedSet.add(b.blocker_id === me.id ? b.blocked_id : b.blocker_id);
-  }
+  for (const b of (data || [])) blockedSet.add(b.blocker_id === me.id ? b.blocked_id : b.blocker_id);
 }
 
 async function go(v) {
   if (chan) { sb.removeChannel(chan); chan = null; }
+  activeChatId = null;
+  if (v === 'chats') setChatBadge(0);
   $('#nav').hidden = v === 'auth';
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   ({auth: authView, profile: () => profileView(false), swipe: swipeView, schedule: scheduleView, feed: () => feedView(feedTab), chats: chatsView})[v]();
@@ -253,16 +283,14 @@ async function verify() {
   if (error) $('#msg').textContent = 'รหัสไม่ถูกต้องหรือหมดอายุ: ' + error.message;
 }
 
-/* ---------- บล็อก & รายงานผู้ใช้ ---------- */
+/* ---------- บล็อก & รายงาน ---------- */
 async function blockOrReportUser(targetId, targetName) {
   const reason = prompt(`ต้องการบล็อก "${targetName}" ใช่ไหม?\n\nพิมพ์เหตุผลหากต้องการรายงานด้วย (หรือปล่อยว่างแล้วกด OK เพื่อบล็อกอย่างเดียว):`);
   if (reason === null) return;
   await sb.from('blocks').upsert({ blocker_id: me.id, blocked_id: targetId });
-  if (reason.trim()) {
-    await sb.from('reports').insert({ reporter_id: me.id, reported_id: targetId, reason: reason.trim() });
-  }
+  if (reason.trim()) await sb.from('reports').insert({ reporter_id: me.id, reported_id: targetId, reason: reason.trim() });
   await refreshBlockedSet();
-  deck = [];
+  deck = []; deckRaw = [];
   alert(`บล็อก ${targetName} เรียบร้อยแล้ว จะไม่เห็นแชทหรือโพสต์ของกันและกันอีก`);
   go('chats');
 }
@@ -274,24 +302,21 @@ async function viewUserProfile(targetId) {
   if (blockedSet.has(targetId)) return alert('ไม่สามารถดูโปรไฟล์ผู้ใช้นี้ได้');
   closeStoryViewer();
   app.innerHTML = `<button class="g" onclick="go('feed')">‹ กลับ</button><p class="mut">กำลังโหลดโปรไฟล์...</p>`;
-
   const [a, b] = [me.id, targetId].sort();
   const [rProf, rPl, rUp, rPosts, rMatch, rLike] = await Promise.all([
     sb.from('profiles').select('*').eq('id', targetId).maybeSingle(),
     sb.from('places').select('*'),
     sb.from('user_places').select('place_id').eq('user_id', targetId),
-    sb.from('posts').select('*, profiles!user_id(display_name, faculty, avatar_url), post_likes(user_id), post_comments(id, user_id, body, created_at, profiles!user_id(display_name))').order('created_at', { ascending: false }).limit(30),
+    sb.from('posts').select('*').eq('user_id', targetId).order('created_at', { ascending: false }),
     sb.from('matches').select('id').eq('user_a', a).eq('user_b', b).maybeSingle(),
     sb.from('swipes').select('liked').eq('swiper_id', me.id).eq('target_id', targetId).maybeSingle()
   ]);
-
   const p = rProf.data;
   if (!p) return (app.innerHTML = `<button class="g" onclick="go('feed')">‹ กลับ</button><p class="mut">ไม่พบโปรไฟล์นี้</p>`);
   const plMap = new Map((rPl.data || []).map(x => [x.id, x]));
   const theirPlaces = (rUp.data || []).map(x => plMap.get(x.place_id)).filter(Boolean);
   viewPostsCache = (rPosts.data || []).filter(pt => pt.user_id === targetId);
-  const matchRow = rMatch.data;
-  const iLiked = rLike.data?.liked === true;
+  const matchRow = rMatch.data, iLiked = rLike.data?.liked === true;
 
   app.innerHTML = `
   <div class="line">
@@ -303,70 +328,48 @@ async function viewUserProfile(targetId) {
     <div class="ig-info">
       <div class="ig-name"><span>${esc(p.display_name)}</span></div>
       <div class="ig-stats"><span><b>${viewPostsCache.length}</b> โพสต์</span><span><b>${theirPlaces.length}</b> สถานที่</span></div>
-      <div class="ig-bio">
-        <div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>
-        ${p.bio ? `<div>${esc(p.bio)}</div>` : ''}
-      </div>
+      <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
     </div>
   </div>
   <div class="ig-btns">
-    ${matchRow
-      ? `<button class="b" style="min-height:38px" onclick="openChatWithPeer('${p.id}','${esc(p.display_name)}')">💬 แชทเลย</button>`
-      : iLiked
-        ? `<button class="ig-btn" disabled style="opacity:0.6">♥ ถูกใจแล้ว</button>`
-        : `<button class="b" style="min-height:38px" onclick="likeUserAndRefresh('${p.id}')">♥ ถูกใจ / ทักทาย</button>`}
+    ${matchRow ? `<button class="b" style="min-height:38px" onclick="openChatWithPeer('${p.id}','${esc(p.display_name)}')">💬 แชทเลย</button>` : iLiked ? `<button class="ig-btn" disabled style="opacity:0.6">♥ ถูกใจแล้ว</button>` : `<button class="b" style="min-height:38px" onclick="likeUserAndRefresh('${p.id}')">♥ ถูกใจ / ทักทาย</button>`}
     <button class="ig-btn" onclick="go('feed')">ดูฟีดต่อ</button>
   </div>
   ${theirPlaces.length ? `<div class="hl-row">${theirPlaces.map(x => `<div class="hl-item"><div class="hl-ring">${esc(x.icon || '📍')}</div><div class="hl-lbl">${esc(x.name)}</div></div>`).join('')}</div>` : ''}
   <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์ของ ${esc(p.display_name)}</div></div>
   ${viewPostsCache.length ? `<div class="ig-grid">${viewPostsCache.map((pt, idx) => `<div class="ig-tile" onclick="openPostModal(${idx}, true)">${pt.image_url ? `<img src="${esc(pt.image_url)}" alt="">` : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}</div>`).join('')}</div>` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์</p>'}`;
 }
-
 async function likeUserAndRefresh(targetId) {
   await sb.from('swipes').upsert({ swiper_id: me.id, target_id: targetId, liked: true });
   const [a, b] = [me.id, targetId].sort();
   const { data } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b);
-  if (data && data.length) alert('แมตช์แล้ว! กดปุ่มแชทเพื่อเริ่มคุยได้เลย');
-  deck = [];
-  viewUserProfile(targetId);
+  if (data && data.length) { alert('แมตช์แล้ว! กดปุ่มแชทเพื่อเริ่มคุยได้เลย'); startGlobalNotify(); }
+  deck = []; deckRaw = []; viewUserProfile(targetId);
 }
 
-/* ---------- ระบบ Stories + กล้องสด + ปรับขนาดภาพ + ตอบกลับ Story ---------- */
-function stopStoryCamera() {
-  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-}
-function closeStoryAddModal() {
-  stopStoryCamera(); stImgEl = null;
-  const m = $('#story-add-modal'); if (m) m.remove();
-}
+/* ---------- Stories ---------- */
+function stopStoryCamera() { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
+function closeStoryAddModal() { stopStoryCamera(); stImgEl = null; const m = $('#story-add-modal'); if (m) m.remove(); }
 function openAddStoryModal() {
   stImgEl = null; stScale = 1; stPosX = 0; stPosY = 0;
   const m = document.createElement('div');
   m.id = 'story-add-modal'; m.className = 'modal-bg';
   m.onclick = e => { if (e.target === m) closeStoryAddModal(); };
-  m.innerHTML = `
-    <div class="modal-box">
-      <div class="line"><h3 style="margin:0">✨ ลง Story (อยู่ได้ 24 ชม.)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeStoryAddModal()">✕ ปิด</button></div>
-      <div class="send">
-        <button type="button" class="g" style="flex:1" onclick="startStoryCamera()">📸 ถ่ายรูปสด</button>
-        <label class="g" style="flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0">🖼️ เลือกจากเครื่อง<input type="file" id="st-file" accept="image/*" hidden onchange="loadStoryFile(this)"></label>
-      </div>
-      <div class="st-stage" id="st-stage"><div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center"><div style="font-size:28px">📷</div><p class="mut">กด "ถ่ายรูปสด" หรือ "เลือกจากเครื่อง" แล้วปรับขนาด/ลากจัดตำแหน่งได้</p></div></div>
-      <div id="cam-controls" style="display:none" class="send"><button type="button" class="g" onclick="switchStoryCamera()">🔄 สลับกล้อง</button><button type="button" class="b" style="flex:1" onclick="captureStoryPhoto()">⏺ ถ่ายภาพ</button></div>
-      <div id="crop-controls" style="display:none;flex-direction:column;gap:8px">
-        <div class="zoom-bar"><span>ขนาด</span><input type="range" id="st-zoom" min="0.5" max="2.5" step="0.05" value="1" oninput="setStoryZoom(this.value)"><span id="st-zoom-lbl" style="min-width:42px;text-align:right;font-weight:700;color:#6EE7B7">100%</span><button type="button" class="g" style="min-height:30px;padding:0 8px;font-size:12px" onclick="resetStoryTransform()">รีเซ็ต</button></div>
-        <span class="mut" style="font-size:11px;text-align:center">ลากรูปเพื่อเลื่อนตำแหน่ง • เลื่อนแถบเพื่อย่อ/ขยายให้เต็มกรอบ</span>
-      </div>
-      <input id="st-cap" class="i" maxlength="140" placeholder="ใส่ข้อความสั้นๆ บน Story (ไม่บังคับ)...">
-      <p class="mut" id="st-msg" style="color:#F87171;font-weight:600"></p>
-      <button class="b" id="btn-st" onclick="uploadStory()">แชร์ไปยัง Story</button>
-    </div>`;
+  m.innerHTML = `<div class="modal-box">
+    <div class="line"><h3 style="margin:0">✨ ลง Story (อยู่ได้ 24 ชม.)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeStoryAddModal()">✕ ปิด</button></div>
+    <div class="send"><button type="button" class="g" style="flex:1" onclick="startStoryCamera()">📸 ถ่ายรูปสด</button><label class="g" style="flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0">🖼️ เลือกจากเครื่อง<input type="file" id="st-file" accept="image/*" hidden onchange="loadStoryFile(this)"></label></div>
+    <div class="st-stage" id="st-stage"><div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center"><div style="font-size:28px">📷</div><p class="mut">กด "ถ่ายรูปสด" หรือ "เลือกจากเครื่อง"</p></div></div>
+    <div id="cam-controls" style="display:none" class="send"><button type="button" class="g" onclick="switchStoryCamera()">🔄 สลับกล้อง</button><button type="button" class="b" style="flex:1" onclick="captureStoryPhoto()">⏺ ถ่ายภาพ</button></div>
+    <div id="crop-controls" style="display:none;flex-direction:column;gap:8px"><div class="zoom-bar"><span>ขนาด</span><input type="range" id="st-zoom" min="0.5" max="2.5" step="0.05" value="1" oninput="setStoryZoom(this.value)"><span id="st-zoom-lbl" style="min-width:42px;text-align:right;font-weight:700;color:#6EE7B7">100%</span><button type="button" class="g" style="min-height:30px;padding:0 8px;font-size:12px" onclick="resetStoryTransform()">รีเซ็ต</button></div></div>
+    <input id="st-cap" class="i" maxlength="140" placeholder="ใส่ข้อความสั้นๆ บน Story (ไม่บังคับ)...">
+    <p class="mut" id="st-msg" style="color:#F87171;font-weight:600"></p>
+    <button class="b" id="btn-st" onclick="uploadStory()">แชร์ไปยัง Story</button>
+  </div>`;
   document.body.appendChild(m);
 }
-
 async function startStoryCamera() {
   stopStoryCamera(); stImgEl = null; $('#crop-controls').style.display = 'none'; $('#st-msg').textContent = '';
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('#st-msg').textContent = 'เบราว์เซอร์ไม่รองรับกล้องสด'; return; }
+  if (!navigator.mediaDevices?.getUserMedia) return ($('#st-msg').textContent = 'เบราว์เซอร์ไม่รองรับกล้องสด');
   try {
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacing }, width: { ideal: 1080 }, height: { ideal: 1440 } }, audio: false });
     $('#st-stage').innerHTML = `<video id="st-video" autoplay playsinline muted style="${camFacing === 'user' ? 'transform:scaleX(-1)' : ''}"></video>`;
@@ -399,7 +402,6 @@ function initEditableStoryImage(src) {
 function applyStoryTransform() { if (stImgEl) stImgEl.style.transform = `translate(calc(-50% + ${stPosX}px), calc(-50% + ${stPosY}px)) scale(${stScale})`; }
 function setStoryZoom(val) { stScale = parseFloat(val) || 1; $('#st-zoom-lbl').textContent = Math.round(stScale * 100) + '%'; applyStoryTransform(); }
 function resetStoryTransform() { stScale = 1; stPosX = 0; stPosY = 0; $('#st-zoom').value = 1; $('#st-zoom-lbl').textContent = '100%'; applyStoryTransform(); }
-
 function renderCroppedStoryBlob() {
   return new Promise((resolve, reject) => {
     if (!stImgEl || !stImgEl.complete || !stImgEl.naturalWidth) return reject(new Error('กรุณาถ่ายรูปหรือเลือกรูปภาพก่อน'));
@@ -411,14 +413,12 @@ function renderCroppedStoryBlob() {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('สร้างภาพไม่สำเร็จ')), 'image/jpeg', 0.9);
   });
 }
-
 async function uploadStory() {
   const caption = $('#st-cap').value.trim();
   if (!stImgEl) return ($('#st-msg').textContent = 'กรุณาถ่ายรูปหรือเลือกรูปภาพก่อน');
   $('#st-msg').textContent = ''; $('#btn-st').textContent = 'กำลังอัปโหลด...'; $('#btn-st').disabled = true;
   try {
-    const blob = await renderCroppedStoryBlob();
-    const path = `${me.id}/story_${Date.now()}.jpg`;
+    const blob = await renderCroppedStoryBlob(), path = `${me.id}/story_${Date.now()}.jpg`;
     const { error: upErr } = await sb.storage.from('posts').upload(path, blob, { contentType: 'image/jpeg' });
     if (upErr) throw new Error(upErr.message);
     const image_url = sb.storage.from('posts').getPublicUrl(path).data.publicUrl;
@@ -427,17 +427,13 @@ async function uploadStory() {
     closeStoryAddModal(); feedView(feedTab);
   } catch (err) { $('#st-msg').textContent = err.message; $('#btn-st').textContent = 'แชร์ไปยัง Story'; $('#btn-st').disabled = false; }
 }
-
 function openStoryViewer(groupIdx, itemIdx = 0) {
   clearTimeout(svTimer);
   const grp = storyGroups[groupIdx];
-  if (!grp || !grp.items[itemIdx]) { closeStoryViewer(); return; }
-  const st = grp.items[itemIdx];
-  const timeAgo = new Date(st.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-
+  if (!grp || !grp.items[itemIdx]) return closeStoryViewer();
+  const st = grp.items[itemIdx], timeAgo = new Date(st.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
   let viewer = $('#story-viewer');
   if (!viewer) { viewer = document.createElement('div'); viewer.id = 'story-viewer'; viewer.className = 'sv-bg'; document.body.appendChild(viewer); }
-
   viewer.innerHTML = `
     <div>
       <div class="sv-bars">${grp.items.map((_, i) => `<div class="sv-bar"><div class="sv-fill" id="sv-f-${i}" style="width:${i < itemIdx ? '100%' : '0%'}"></div></div>`).join('')}</div>
@@ -452,72 +448,36 @@ function openStoryViewer(groupIdx, itemIdx = 0) {
         </div>
       </div>
     </div>
-    <div class="sv-body">
-      <div class="sv-tap-l" onclick="prevStory(${groupIdx}, ${itemIdx})"></div>
-      <div class="sv-tap-r" onclick="nextStory(${groupIdx}, ${itemIdx})"></div>
-      <img src="${esc(st.image_url)}" alt="">
-      ${st.caption ? `<div class="sv-cap">${esc(st.caption)}</div>` : ''}
-    </div>
-    ${grp.user_id !== me.id ? `
-      <div class="sv-foot">
-        <input id="sv-reply" class="i" style="flex:1;height:42px;background:rgba(22,27,32,0.9)" maxlength="300" placeholder="ตอบกลับ Story ของ ${esc(grp.display_name)}..." onfocus="pauseStoryTimer(${itemIdx})" onkeydown="if(event.key==='Enter')replyToStory('${grp.user_id}','${esc(grp.display_name)}')">
-        <button class="b" style="min-height:42px;padding:0 14px" onclick="replyToStory('${grp.user_id}','${esc(grp.display_name)}')">ส่ง</button>
-      </div>` : ''}`;
-
-  requestAnimationFrame(() => {
-    const bar = $(`#sv-f-${itemIdx}`);
-    if (bar) { bar.style.transition = 'width 5s linear'; bar.style.width = '100%'; }
-  });
+    <div class="sv-body"><div class="sv-tap-l" onclick="prevStory(${groupIdx}, ${itemIdx})"></div><div class="sv-tap-r" onclick="nextStory(${groupIdx}, ${itemIdx})"></div><img src="${esc(st.image_url)}" alt="">${st.caption ? `<div class="sv-cap">${esc(st.caption)}</div>` : ''}</div>
+    ${grp.user_id !== me.id ? `<div class="sv-foot"><input id="sv-reply" class="i" style="flex:1;height:42px;background:rgba(22,27,32,0.9)" maxlength="300" placeholder="ตอบกลับ Story ของ ${esc(grp.display_name)}..." onfocus="pauseStoryTimer(${itemIdx})" onkeydown="if(event.key==='Enter')replyToStory('${grp.user_id}','${esc(grp.display_name)}')"><button class="b" style="min-height:42px;padding:0 14px" onclick="replyToStory('${grp.user_id}','${esc(grp.display_name)}')">ส่ง</button></div>` : ''}`;
+  requestAnimationFrame(() => { const bar = $(`#sv-f-${itemIdx}`); if (bar) { bar.style.transition = 'width 5s linear'; bar.style.width = '100%'; } });
   svTimer = setTimeout(() => nextStory(groupIdx, itemIdx), 5000);
 }
-
-function pauseStoryTimer(itemIdx) {
-  clearTimeout(svTimer);
-  const bar = $(`#sv-f-${itemIdx}`);
-  if (bar) { bar.style.transition = 'none'; }
-}
-
+function pauseStoryTimer(itemIdx) { clearTimeout(svTimer); const bar = $(`#sv-f-${itemIdx}`); if (bar) bar.style.transition = 'none'; }
 async function replyToStory(targetId, targetName) {
-  const input = $('#sv-reply');
-  const text = input ? input.value.trim() : '';
-  if (!text) return;
+  const input = $('#sv-reply'), text = input ? input.value.trim() : ''; if (!text) return;
   const [a, b] = [me.id, targetId].sort();
   const { data: matchRow } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b).maybeSingle();
   if (matchRow) {
     await sb.from('messages').insert({ match_id: matchRow.id, sender_id: me.id, body: `📸 [ตอบกลับ Story] ${text}` });
     alert(`ส่งข้อความตอบกลับ Story ไปในแชทของ ${targetName} แล้ว!`);
-    closeStoryViewer();
   } else {
     await sb.from('swipes').upsert({ swiper_id: me.id, target_id: targetId, liked: true });
     const { data: newMatch } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b).maybeSingle();
     if (newMatch) {
       await sb.from('messages').insert({ match_id: newMatch.id, sender_id: me.id, body: `📸 [ตอบกลับ Story] ${text}` });
       alert(`แมตช์แล้ว! ส่งข้อความตอบกลับ Story ไปในแชทของ ${targetName} เรียบร้อย`);
-    } else {
-      alert(`กดถูกใจ ${targetName} ให้แล้ว! หากอีกฝ่ายกดถูกใจกลับจะสามารถแชทกันได้ทันที`);
-    }
-    closeStoryViewer();
+      startGlobalNotify();
+    } else alert(`กดถูกใจ ${targetName} ให้แล้ว! หากอีกฝ่ายกดถูกใจกลับจะแชทกันได้ทันที`);
   }
+  closeStoryViewer();
 }
-
-function nextStory(gIdx, iIdx) {
-  const grp = storyGroups[gIdx];
-  if (grp && iIdx + 1 < grp.items.length) openStoryViewer(gIdx, iIdx + 1);
-  else if (gIdx + 1 < storyGroups.length) openStoryViewer(gIdx + 1, 0);
-  else closeStoryViewer();
-}
-function prevStory(gIdx, iIdx) {
-  if (iIdx > 0) openStoryViewer(gIdx, iIdx - 1);
-  else if (gIdx > 0) openStoryViewer(gIdx - 1, storyGroups[gIdx - 1].items.length - 1);
-  else openStoryViewer(0, 0);
-}
+function nextStory(gIdx, iIdx) { const grp = storyGroups[gIdx]; if (grp && iIdx + 1 < grp.items.length) openStoryViewer(gIdx, iIdx + 1); else if (gIdx + 1 < storyGroups.length) openStoryViewer(gIdx + 1, 0); else closeStoryViewer(); }
+function prevStory(gIdx, iIdx) { if (iIdx > 0) openStoryViewer(gIdx, iIdx - 1); else if (gIdx > 0) openStoryViewer(gIdx - 1, storyGroups[gIdx - 1].items.length - 1); else openStoryViewer(0, 0); }
 function closeStoryViewer() { clearTimeout(svTimer); const v = $('#story-viewer'); if (v) v.remove(); }
-async function deleteStory(storyId) {
-  if (!confirm('ลบ Story นี้ใช่ไหม?')) return;
-  closeStoryViewer(); await sb.from('stories').delete().eq('id', storyId); feedView(feedTab);
-}
+async function deleteStory(storyId) { if (confirm('ลบ Story นี้ใช่ไหม?')) { closeStoryViewer(); await sb.from('stories').delete().eq('id', storyId); feedView(feedTab); } }
 
-/* ---------- แท็บตารางเรียน ---------- */
+/* ---------- ตารางเรียน ---------- */
 async function scheduleView() {
   app.innerHTML = '<h2>ตารางเรียน & เพื่อนร่วมคลาส</h2><p class="mut">กำลังตรวจสอบตารางเรียน...</p>';
   const [rProf, rEnr, rCls] = await Promise.all([
@@ -525,66 +485,46 @@ async function scheduleView() {
     sb.from('enrollments').select('*').eq('user_id', me.id).order('course_code'),
     sb.rpc('get_classmates')
   ]);
-  const schedUrl = rProf.data?.schedule_url || '', myCourses = rEnr.data || [];
-  const classmates = (rCls.data || []).filter(c => !blockedSet.has(c.peer_id));
+  const schedUrl = rProf.data?.schedule_url || '', myCourses = rEnr.data || [], classmates = (rCls.data || []).filter(c => !blockedSet.has(c.peer_id));
   const byCourse = {};
   for (const c of classmates) { if (!byCourse[c.course_code]) byCourse[c.course_code] = []; byCourse[c.course_code].push(c); }
-  const uniquePeers = new Set(classmates.map(c => c.peer_id));
-  const busyDays = new Set(myCourses.filter(x => x.day_of_week).map(x => x.day_of_week));
+  const uniquePeers = new Set(classmates.map(c => c.peer_id)), busyDays = new Set(myCourses.filter(x => x.day_of_week).map(x => x.day_of_week));
 
   app.innerHTML = `
   <h2>ตารางเรียนของฉัน</h2>
   <p class="mut">อัปโหลดตารางเรียนเพื่อเช็กว่าใครเรียนวิชาเดียวกับคุณ (คนอื่นไม่เห็นตารางทั้งหมดของคุณ)</p>
   <div class="card"><div class="cb">
-    <div class="line">
-      <h3 style="margin:0">📸 รูปตารางเรียน (จาก Reg มน.)</h3>
-      <label class="g" style="display:inline-flex;align-items:center;cursor:pointer;margin:0;min-height:36px;padding:0 12px;font-size:13px">${schedUrl ? 'เปลี่ยนรูป' : '+ อัปโหลดรูป'}<input type="file" accept="image/*" hidden onchange="uploadScheduleImg(this)"></label>
-    </div>
-    <p class="mut" id="sched-status">เก็บไว้ดูส่วนตัวบนแอป ไม่แสดงต่อสาธารณะ</p>
+    <div class="line"><h3 style="margin:0">📸 รูปตารางเรียน (จาก Reg มน.)</h3><label class="g" style="display:inline-flex;align-items:center;cursor:pointer;margin:0;min-height:36px;padding:0 12px;font-size:13px">${schedUrl ? 'เปลี่ยนรูป' : '+ อัปโหลดรูป'}<input type="file" accept="image/*" hidden onchange="uploadScheduleImg(this)"></label></div>
+    <p class="mut">เก็บไว้ดูส่วนตัวบนแอป ไม่แสดงต่อสาธารณะ</p>
     ${schedUrl ? `<img src="${esc(schedUrl)}" alt="ตารางเรียน" style="width:100%;border-radius:12px;border:1px solid #2A3038;cursor:pointer" onclick="window.open('${esc(schedUrl)}','_blank')">` : `<div class="sched-box"><p class="mut">ยังไม่ได้อัปโหลดรูปตารางเรียน</p></div>`}
   </div></div>
   <div class="card"><div class="cb">
     <h3 style="margin:0">📘 รายวิชาที่ลงทะเบียน (${myCourses.length} วิชา)</h3>
     ${myCourses.length ? myCourses.map(e => {
-      const dayStr = e.day_of_week ? ` • วัน${DAYS_TH[e.day_of_week]}` : '';
-      const timeStr = (e.start_time && e.end_time) ? ` (${e.start_time.slice(0,5)}-${e.end_time.slice(0,5)})` : '';
+      const dayStr = e.day_of_week ? ` • วัน${DAYS_TH[e.day_of_week]}` : '', timeStr = (e.start_time && e.end_time) ? ` (${e.start_time.slice(0,5)}-${e.end_time.slice(0,5)})` : '';
       return `<div class="line" style="background:#1A2027;padding:10px 12px;border-radius:12px"><div><div style="font-weight:700;color:#fff;font-size:15px">${esc(e.course_code)} <span class="t" style="margin-left:4px">เซค ${esc(e.section)}</span></div>${dayStr ? `<div class="mut" style="font-size:12px;margin-top:2px">${dayStr}${timeStr}</div>` : ''}</div><button class="g" style="min-height:32px;padding:0 10px;font-size:12px;color:#F87171" onclick="delScheduleCourse(${e.id})">ลบ</button></div>`;
     }).join('') : '<p class="mut">ยังไม่มีรายวิชา</p>'}
     ${busyDays.size ? `<div style="margin-top:4px"><div class="mut" style="font-size:12px;margin-bottom:6px">สรุปวันเรียน/วันว่าง (จ.-ศ.):</div><div class="chips">${[1,2,3,4,5].map(d => busyDays.has(d) ? `<span class="day-pill">📚 ${DAYS_TH[d]}</span>` : `<span class="day-pill free">✨ ว่างวัน${DAYS_TH[d]}</span>`).join('')}</div></div>` : ''}
     <div style="border-top:1px solid #232931;padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px">
       <div class="mut" style="font-weight:600;color:#D1D5DB">เพิ่มรายวิชา</div>
       <div class="send"><input id="sc-code" class="i" placeholder="รหัสวิชา เช่น 261101" maxlength="10"><input id="sc-sec" class="i" style="max-width:78px" placeholder="เซค 1" maxlength="5"></div>
-      <div class="send">
-        <select id="sc-day" class="i" style="font-size:13px"><option value="">วันเรียน (ไม่บังคับ)</option><option value="1">จันทร์</option><option value="2">อังคาร</option><option value="3">พุธ</option><option value="4">พฤหัสบดี</option><option value="5">ศุกร์</option><option value="6">เสาร์</option><option value="7">อาทิตย์</option></select>
-        <input id="sc-start" class="i" type="time" style="max-width:110px;font-size:13px"><input id="sc-end" class="i" type="time" style="max-width:110px;font-size:13px">
-      </div>
+      <div class="send"><select id="sc-day" class="i" style="font-size:13px"><option value="">วันเรียน (ไม่บังคับ)</option><option value="1">จันทร์</option><option value="2">อังคาร</option><option value="3">พุธ</option><option value="4">พฤหัสบดี</option><option value="5">ศุกร์</option><option value="6">เสาร์</option><option value="7">อาทิตย์</option></select><input id="sc-start" class="i" type="time" style="max-width:110px;font-size:13px"><input id="sc-end" class="i" type="time" style="max-width:110px;font-size:13px"></div>
       <button class="b" style="min-height:42px" onclick="addScheduleCourse()">+ เพิ่มรายวิชา</button>
     </div>
     <details style="margin-top:4px"><summary class="mut" style="cursor:pointer;color:#6EE7B7;font-weight:600">⚡ นำเข้าหลายวิชาพร้อมกัน (วางข้อความจาก Reg มน.)</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><textarea id="reg-paste" class="i" placeholder="ก๊อปปี้ข้อความจาก reg.nu.ac.th มาวาง..."></textarea><button class="g" onclick="importFromRegText()">ดึงรหัสวิชาอัตโนมัติ</button></div></details>
   </div></div>
   <div class="line" style="margin-top:6px"><h3 style="margin:0">👥 เพื่อนที่เรียนวิชาเดียวกับคุณ</h3><span class="badge">${uniquePeers.size} คน</span></div>
-  ${myCourses.length === 0
-    ? `<div class="card"><div class="cb"><p class="mut">เพิ่มรหัสวิชาด้านบนก่อน</p></div></div>`
-    : Object.keys(byCourse).length === 0
-      ? `<div class="card"><div class="cb"><p class="mut">ตอนนี้ยังไม่พบคนอื่นที่ลงรหัสวิชาตรงกับคุณ</p></div></div>`
-      : Object.entries(byCourse).map(([code, peers]) => `
-        <div class="card"><div class="cb">
-          <div class="line"><span style="font-weight:700;color:#fff;font-size:16px">📘 วิชา ${esc(code)}</span><span class="mut">ตรงกัน ${peers.length} คน</span></div>
-          <div>${peers.map(pr => `
-            <div class="peer-row">
-              <div class="clickable" style="display:flex;align-items:center;gap:10px;min-width:0" onclick="viewUserProfile('${pr.peer_id}')">
-                <img class="av-sm" src="${esc(pr.avatar_url || '')}" alt="" style="${pr.avatar_url ? '' : 'opacity:0.4'}">
-                <div style="min-width:0">
-                  <div style="font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pr.display_name)}</div>
-                  <div class="mut" style="font-size:12px">${esc(pr.faculty || '')} ${pr.study_year ? 'ปี ' + pr.study_year : ''}</div>
-                  <div style="margin-top:4px">${pr.same_section ? `<span class="t">✅ เรียนเซคเดียวกัน (${esc(pr.their_section)})</span>` : `<span class="t blue">วิชาเดียวกัน (เซค ${esc(pr.their_section)})</span>`}</div>
-                </div>
-              </div>
-              <div style="flex-shrink:0">
-                ${pr.is_matched ? `<button class="b" style="min-height:36px;padding:0 12px;font-size:13px" onclick="openChatWithPeer('${pr.peer_id}','${esc(pr.display_name)}')">💬 แชท</button>` : pr.i_liked ? `<button class="g" disabled style="min-height:36px;padding:0 10px;font-size:12px">♥ แล้ว</button>` : `<button class="g" style="min-height:36px;padding:0 12px;font-size:13px;border-color:#1F6B4F;color:#6EE7B7" onclick="likeFromSchedule('${pr.peer_id}')">👋 ทัก</button>`}
-              </div>
-            </div>`).join('')}</div>
-        </div></div>`).join('')}`;
+  ${myCourses.length === 0 ? `<div class="card"><div class="cb"><p class="mut">เพิ่มรหัสวิชาด้านบนก่อน</p></div></div>` : Object.keys(byCourse).length === 0 ? `<div class="card"><div class="cb"><p class="mut">ตอนนี้ยังไม่พบคนอื่นที่ลงรหัสวิชาตรงกับคุณ</p></div></div>` : Object.entries(byCourse).map(([code, peers]) => `
+    <div class="card"><div class="cb">
+      <div class="line"><span style="font-weight:700;color:#fff;font-size:16px">📘 วิชา ${esc(code)}</span><span class="mut">ตรงกัน ${peers.length} คน</span></div>
+      <div>${peers.map(pr => `<div class="peer-row">
+        <div class="clickable" style="display:flex;align-items:center;gap:10px;min-width:0" onclick="viewUserProfile('${pr.peer_id}')">
+          <img class="av-sm" src="${esc(pr.avatar_url || '')}" alt="" style="${pr.avatar_url ? '' : 'opacity:0.4'}">
+          <div style="min-width:0"><div style="font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pr.display_name)}</div><div class="mut" style="font-size:12px">${esc(pr.faculty || '')} ${pr.study_year ? 'ปี ' + pr.study_year : ''}</div><div style="margin-top:4px">${pr.same_section ? `<span class="t">✅ เรียนเซคเดียวกัน (${esc(pr.their_section)})</span>` : `<span class="t blue">วิชาเดียวกัน (เซค ${esc(pr.their_section)})</span>`}</div></div>
+        </div>
+        <div style="flex-shrink:0">${pr.is_matched ? `<button class="b" style="min-height:36px;padding:0 12px;font-size:13px" onclick="openChatWithPeer('${pr.peer_id}','${esc(pr.display_name)}')">💬 แชท</button>` : pr.i_liked ? `<button class="g" disabled style="min-height:36px;padding:0 10px;font-size:12px">♥ แล้ว</button>` : `<button class="g" style="min-height:36px;padding:0 12px;font-size:13px;border-color:#1F6B4F;color:#6EE7B7" onclick="likeFromSchedule('${pr.peer_id}')">👋 ทัก</button>`}</div>
+      </div>`).join('')}</div>
+    </div></div>`).join('')}`;
 }
 async function uploadScheduleImg(input) {
   const file = input.files[0]; if (!file || file.size > 5 * 1024 * 1024) return;
@@ -597,9 +537,9 @@ async function uploadScheduleImg(input) {
 async function addScheduleCourse() {
   const code = $('#sc-code').value.trim().toUpperCase(); if (!code) return alert('กรุณากรอกรหัสวิชา');
   await sb.from('enrollments').insert({ user_id: me.id, course_code: code, section: $('#sc-sec').value.trim() || '1', day_of_week: $('#sc-day').value ? +$('#sc-day').value : null, start_time: $('#sc-start').value || null, end_time: $('#sc-end').value || null });
-  deck = []; scheduleView();
+  deck = []; deckRaw = []; scheduleView();
 }
-async function delScheduleCourse(id) { await sb.from('enrollments').delete().eq('id', id); deck = []; scheduleView(); }
+async function delScheduleCourse(id) { await sb.from('enrollments').delete().eq('id', id); deck = []; deckRaw = []; scheduleView(); }
 async function importFromRegText() {
   const raw = $('#reg-paste').value; if (!raw.trim()) return alert('กรุณาวางข้อความก่อน');
   const regex = /\b(\d{6})\b(?:[^\d\n]{0,40}?(?:เซค|กลุ่ม|sec|section|[-/])\s*(\d{1,3}))?/gi, found = new Map();
@@ -609,14 +549,14 @@ async function importFromRegText() {
   const existSet = new Set((existing || []).map(x => x.course_code.toUpperCase()));
   const toInsert = [...found.entries()].filter(([c]) => !existSet.has(c)).map(([course_code, section]) => ({ user_id: me.id, course_code, section }));
   if (!toInsert.length) return alert('มีรหัสวิชาเหล่านี้อยู่แล้ว');
-  await sb.from('enrollments').insert(toInsert); deck = []; alert(`นำเข้าสำเร็จ ${toInsert.length} วิชา!`); scheduleView();
+  await sb.from('enrollments').insert(toInsert); deck = []; deckRaw = []; alert(`นำเข้าสำเร็จ ${toInsert.length} วิชา!`); scheduleView();
 }
 async function likeFromSchedule(peerId) {
   await sb.from('swipes').upsert({ swiper_id: me.id, target_id: peerId, liked: true });
   const [a, b] = [me.id, peerId].sort();
   const { data } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b);
-  if (data && data.length) alert('แมตช์แล้ว! ไปคุยกันที่แท็บแชทได้เลย');
-  deck = []; scheduleView();
+  if (data && data.length) { alert('แมตช์แล้ว! ไปคุยกันที่แท็บแชทได้เลย'); startGlobalNotify(); }
+  deck = []; deckRaw = []; scheduleView();
 }
 async function openChatWithPeer(peerId, peerName) {
   const [a, b] = [me.id, peerId].sort();
@@ -627,19 +567,18 @@ async function openChatWithPeer(peerId, peerName) {
   openChat(data.id, 0);
 }
 
-/* ---------- ฟีดรูปภาพ (ไลก์+คอมเมนต์) + กระทู้ 12 ชม. + เช็กอิน/ตั้งตี้ 3 ชม. ---------- */
+/* ---------- ฟีด / กระทู้ / เช็กอิน ---------- */
 function formatRemaining(targetIso) {
   const diffMs = new Date(targetIso).getTime() - Date.now();
   if (diffMs <= 0) return 'หมดอายุแล้ว';
   const hrs = Math.floor(diffMs / 3600000), mins = Math.floor((diffMs % 3600000) / 60000);
   return hrs > 0 ? `เหลือ ${hrs} ชม. ${mins} น.` : `เหลือ ${mins} นาที`;
 }
-
 async function loadStoryBarHtml() {
   await sb.rpc('cleanup_expired_stories');
   const [{ data: myProf }, { data: rawStories }] = await Promise.all([
     sb.from('profiles').select('display_name, avatar_url').eq('id', me.id).maybeSingle(),
-    sb.from('stories').select('*, profiles(display_name, avatar_url)').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: true })
+    sb.from('stories').select('*, profiles!user_id(display_name, avatar_url)').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: true })
   ]);
   const map = new Map();
   for (const s of (rawStories || [])) {
@@ -648,116 +587,70 @@ async function loadStoryBarHtml() {
     map.get(s.user_id).items.push(s);
   }
   storyGroups = [...map.values()];
-  return `
-    <div class="st-bar">
-      <div class="st-item" onclick="openAddStoryModal()">
-        <div class="st-ring add"><img src="${esc(myProf?.avatar_url || '')}" alt="" style="${myProf?.avatar_url ? '' : 'opacity:0.35'}"></div>
-        <div class="st-plus">+</div>
-        <div class="st-name">ลง Story</div>
-      </div>
-      ${storyGroups.map((g, idx) => `
-        <div class="st-item" onclick="openStoryViewer(${idx}, 0)">
-          <div class="st-ring"><img src="${esc(g.avatar_url || '')}" alt="" style="${g.avatar_url ? '' : 'opacity:0.4'}"></div>
-          <div class="st-name">${g.user_id === me.id ? 'Story ของฉัน' : esc(g.display_name)}</div>
-        </div>`).join('')}
-    </div>`;
+  return `<div class="st-bar">
+    <div class="st-item" onclick="openAddStoryModal()"><div class="st-ring add"><img src="${esc(myProf?.avatar_url || '')}" alt="" style="${myProf?.avatar_url ? '' : 'opacity:0.35'}"></div><div class="st-plus">+</div><div class="st-name">ลง Story</div></div>
+    ${storyGroups.map((g, idx) => `<div class="st-item" onclick="openStoryViewer(${idx}, 0)"><div class="st-ring"><img src="${esc(g.avatar_url || '')}" alt="" style="${g.avatar_url ? '' : 'opacity:0.4'}"></div><div class="st-name">${g.user_id === me.id ? 'Story ของฉัน' : esc(g.display_name)}</div></div>`).join('')}
+  </div>`;
 }
-
 async function feedView(tab = 'photos') {
   feedTab = tab;
   app.innerHTML = `<h2>ฟีดชาว มน.</h2><p class="mut">กำลังโหลด...</p>`;
   const storyBarHtml = await loadStoryBarHtml();
-  const segHtml = `
-    <div class="seg">
-      <button class="${tab === 'photos' ? 'on' : ''}" onclick="feedView('photos')">🖼️ ฟีด</button>
-      <button class="${tab === 'threads' ? 'on' : ''}" onclick="feedView('threads')">💬 กระทู้</button>
-      <button class="${tab === 'checkins' ? 'on' : ''}" onclick="feedView('checkins')">📍 เช็กอิน</button>
-    </div>`;
+  const segHtml = `<div class="seg"><button class="${tab === 'photos' ? 'on' : ''}" onclick="feedView('photos')">🖼️ ฟีด</button><button class="${tab === 'threads' ? 'on' : ''}" onclick="feedView('threads')">💬 กระทู้</button><button class="${tab === 'checkins' ? 'on' : ''}" onclick="feedView('checkins')">📍 เช็กอิน</button></div>`;
 
-  /* --- โหมด 1: บอร์ดเช็กอิน / ตั้งตี้ (3 ชม.) --- */
   if (tab === 'checkins') {
     await sb.rpc('cleanup_expired_checkins');
     const [{ data: list, error }, { data: pl }] = await Promise.all([
-      sb.from('checkins').select('*, profiles(display_name, faculty, avatar_url)').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(40),
+      sb.from('checkins').select('*, profiles!user_id(display_name, faculty, avatar_url)').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(40),
       sb.from('places').select('name, icon').order('id')
     ]);
     const filtered = (list || []).filter(c => !blockedSet.has(c.user_id));
     const placeOpts = (pl || []).map(x => `<option value="${esc(x.icon + ' ' + x.name)}">${esc(x.icon)} ${esc(x.name)}</option>`).join('');
-
-    app.innerHTML = `
-    <h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}
-    ${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
+    app.innerHTML = `<h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
     <div class="card"><div class="cb">
       <div class="line"><h3 style="margin:0">📍 เช็กอิน / ตั้งตี้สด</h3><span class="t warn">⏳ อยู่ได้ 3 ชม.</span></div>
-      <select id="ck-place" class="i" style="height:42px;font-size:14px">
-        <option value="">-- เลือกสถานที่ใน มน. * --</option>
-        ${placeOpts}
-        <option value="📍 รอบๆ ม.นเรศวร">📍 รอบๆ ม.นเรศวร</option>
-      </select>
-      <input id="ck-act" class="i" maxlength="120" placeholder="กำลังทำอะไร / ชวนทำอะไร? เช่น หาเพื่อนเล่นบาส 2 คน, นั่งอ่านหนังสือ">
+      <select id="ck-place" class="i" style="height:42px;font-size:14px"><option value="">-- เลือกสถานที่ใน มน. * --</option>${placeOpts}<option value="📍 รอบๆ ม.นเรศวร">📍 รอบๆ ม.นเรศวร</option></select>
+      <input id="ck-act" class="i" maxlength="120" placeholder="กำลังทำอะไร / ชวนทำอะไร?">
       <p class="mut" id="ck-msg" style="color:#F87171;font-weight:600"></p>
       <button class="b" id="btn-ck" style="min-height:42px" onclick="createCheckin()">เช็กอินเลย</button>
     </div></div>
     ${filtered.length ? filtered.map(ck => {
       const u = ck.profiles || {};
       return `<div class="card"><div class="cb">
-        <div class="line">
-          <div class="clickable" style="display:flex;align-items:center;gap:10px" onclick="viewUserProfile('${ck.user_id}')">
-            <img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}">
-            <div><div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:12px">${esc(u.faculty || '')}</div></div>
-          </div>
-          ${ck.user_id === me.id
-            ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delCheckin(${ck.id})">ลบ</button>`
-            : `<button class="g" style="min-height:32px;padding:0 12px;font-size:12px;color:#6EE7B7;border-color:#1F6B4F" onclick="viewUserProfile('${ck.user_id}')">ดูโปรไฟล์ ›</button>`}
-        </div>
+        <div class="line"><div class="clickable" style="display:flex;align-items:center;gap:10px" onclick="viewUserProfile('${ck.user_id}')"><img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:12px">${esc(u.faculty || '')}</div></div></div>${ck.user_id === me.id ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delCheckin(${ck.id})">ลบ</button>` : `<button class="g" style="min-height:32px;padding:0 12px;font-size:12px;color:#6EE7B7;border-color:#1F6B4F" onclick="viewUserProfile('${ck.user_id}')">ดูโปรไฟล์ ›</button>`}</div>
         <div class="line"><span class="t">${esc(ck.place_name)}</span><span class="t warn">⏳ ${formatRemaining(ck.expires_at)}</span></div>
         <div style="font-size:15px;color:#fff;font-weight:600">${esc(ck.activity)}</div>
       </div></div>`;
-    }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีใครเช็กอินตอนนี้ ลองประเดิมชวนเพื่อนคนแรกดูสิ!</p>'}`;
+    }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีใครเช็กอินตอนนี้</p>'}`;
     return;
   }
 
-  /* --- โหมด 2: กระทู้ถาม-ตอบ (12 ชม.) --- */
   if (tab === 'threads') {
     await sb.rpc('cleanup_expired_threads');
     const cutoff = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
-    const { data: threads, error } = await sb.from('threads').select('*, profiles(display_name, faculty, avatar_url), thread_replies(id)').gt('last_activity_at', cutoff).order('last_activity_at', { ascending: false }).limit(40);
+    const { data: threads, error } = await sb.from('threads').select('*, profiles!user_id(display_name, faculty, avatar_url), thread_replies(id)').gt('last_activity_at', cutoff).order('last_activity_at', { ascending: false }).limit(40);
     const filtered = (threads || []).filter(t => !blockedSet.has(t.user_id));
-
-    app.innerHTML = `
-    <h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}
-    ${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
+    app.innerHTML = `<h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
     <div class="card"><div class="cb">
       <div class="line"><h3 style="margin:0">ตั้งกระทู้สอบถาม</h3><span class="t warn">⏳ ลบใน 12 ชม. หากไร้การตอบ</span></div>
-      <select id="th-cat" class="i" style="height:40px;font-size:14px">
-        <option value="ทั่วไป">📌 หมวด: ทั่วไป / ชีวิตใน มน.</option>
-        <option value="การเรียน">📚 หมวด: การเรียน / รีวิววิชา / หาเพื่อนติว</option>
-        <option value="ของกิน">🍜 หมวด: ร้านอาหาร / ของอร่อยรอบ ม.</option>
-        <option value="หาเพื่อน">🤝 หมวด: ชวนทำกิจกรรม / หาตี้</option>
-        <option value="ของหาย">🔍 หมวด: ของหาย / แจ้งข่าว</option>
-      </select>
+      <select id="th-cat" class="i" style="height:40px;font-size:14px"><option value="ทั่วไป">📌 หมวด: ทั่วไป</option><option value="การเรียน">📚 หมวด: การเรียน</option><option value="ของกิน">🍜 หมวด: ของกินรอบ ม.</option><option value="หาเพื่อน">🤝 หมวด: ชวนทำกิจกรรม / หาตี้</option><option value="ของหาย">🔍 หมวด: ของหาย / แจ้งข่าว</option></select>
       <input id="th-title" class="i" maxlength="120" placeholder="หัวข้อคำถาม...">
       <textarea id="th-body" class="i" maxlength="800" placeholder="รายละเอียดเพิ่มเติม (ไม่บังคับ)..."></textarea>
       <p class="mut" id="th-msg" style="color:#F87171;font-weight:600"></p>
       <button class="b" id="btn-th" style="min-height:42px" onclick="createThread()">โพสต์กระทู้</button>
     </div></div>
     ${filtered.length ? filtered.map(th => {
-      const u = th.profiles || {}, replyCount = (th.thread_replies || []).length;
-      const expIso = new Date(new Date(th.last_activity_at).getTime() + 12 * 3600 * 1000).toISOString();
+      const u = th.profiles || {}, replyCount = (th.thread_replies || []).length, expIso = new Date(new Date(th.last_activity_at).getTime() + 12 * 3600 * 1000).toISOString();
       return `<div class="card thread-card" onclick="openThread(${th.id})"><div class="cb">
         <div class="line"><span class="t blue">${esc(th.category || 'ทั่วไป')}</span><span class="t warn">⏳ ${formatRemaining(expIso)}</span></div>
         <div style="font-size:17px;font-weight:700;color:#fff;line-height:1.4">${esc(th.title)}</div>
         ${th.body ? `<p class="mut" style="color:#D1D5DB;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(th.body)}</p>` : ''}
-        <div class="line" style="border-top:1px solid #232931;padding-top:8px;margin-top:2px">
-          <div style="display:flex;align-items:center;gap:8px"><img class="av-sm" style="width:26px;height:26px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><span class="mut" style="font-size:12px">${esc(u.display_name || 'นิสิต')}</span></div>
-          <span style="font-size:13px;font-weight:600;color:#6EE7B7">💬 ${replyCount} ความคิดเห็น ›</span>
-        </div>
+        <div class="line" style="border-top:1px solid #232931;padding-top:8px;margin-top:2px"><div style="display:flex;align-items:center;gap:8px"><img class="av-sm" style="width:26px;height:26px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><span class="mut" style="font-size:12px">${esc(u.display_name || 'นิสิต')}</span></div><span style="font-size:13px;font-weight:600;color:#6EE7B7">💬 ${replyCount} ความคิดเห็น ›</span></div>
       </div></div>`;
     }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีกระทู้สอบถาม</p>'}`;
     return;
   }
 
-  /* --- โหมด 3: ฟีดรูปภาพ (มีไลก์ + คอมเมนต์ + กดส่องโปรไฟล์ได้) --- */
   const [{ data: posts, error }, { data: pl }] = await Promise.all([
     sb.from('posts').select('*, profiles!user_id(display_name, faculty, avatar_url), post_likes(user_id), post_comments(id, user_id, body, created_at, profiles!user_id(display_name))').order('created_at', { ascending: false }).limit(30),
     sb.from('places').select('name, icon').order('id')
@@ -765,127 +658,75 @@ async function feedView(tab = 'photos') {
   const filtered = (posts || []).filter(p => !blockedSet.has(p.user_id));
   const placeOpts = (pl || []).map(x => `<option value="${esc(x.icon + ' ' + x.name)}">${esc(x.icon)} ${esc(x.name)}</option>`).join('');
 
-  app.innerHTML = `
-  <h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}
-  ${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
+  app.innerHTML = `<h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
   <div class="card"><div class="cb">
     <textarea id="post-cap" class="i" maxlength="500" placeholder="แชร์บรรยากาศใน มน. หรือชวนเพื่อนทำกิจกรรม..."></textarea>
     <img id="post-prev" class="post-img" style="display:none;max-height:220px" alt="">
-    <div class="line">
-      <label class="g" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0;min-height:40px;font-size:13px">🖼️ เพิ่มรูปภาพ<input type="file" id="post-file" accept="image/*" hidden onchange="previewPostImg(this)"></label>
-      <select id="post-place" class="i" style="height:40px;font-size:13px;flex:1"><option value="">📍 ปักหมุดสถานที่ (ไม่บังคับ)</option>${placeOpts}</select>
-    </div>
+    <div class="line"><label class="g" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0;min-height:40px;font-size:13px">🖼️ เพิ่มรูปภาพ<input type="file" id="post-file" accept="image/*" hidden onchange="previewPostImg(this)"></label><select id="post-place" class="i" style="height:40px;font-size:13px;flex:1"><option value="">📍 ปักหมุดสถานที่ (ไม่บังคับ)</option>${placeOpts}</select></div>
     <p class="mut" id="post-msg" style="color:#F87171;font-weight:600"></p>
     <button class="b" id="btn-post" style="min-height:42px" onclick="createPost()">โพสต์</button>
   </div></div>
   ${filtered.length ? filtered.map(pt => {
-    const u = pt.profiles || {};
-    const timeStr = new Date(pt.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+    const u = pt.profiles || {}, timeStr = new Date(pt.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
     const likes = pt.post_likes || [], likedMe = likes.some(l => l.user_id === me.id);
     const cmts = (pt.post_comments || []).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
     return `<div class="card"><div class="cb">
-      <div class="line">
-        <div class="clickable" style="display:flex;align-items:center;gap:10px" onclick="viewUserProfile('${pt.user_id}')">
-          <img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}">
-          <div><div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:12px">${esc(u.faculty || '')} • ${timeStr}</div></div>
-        </div>
-        ${pt.user_id === me.id ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delPost(${pt.id}, false)">ลบ</button>` : ''}
-      </div>
+      <div class="line"><div class="clickable" style="display:flex;align-items:center;gap:10px" onclick="viewUserProfile('${pt.user_id}')"><img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:12px">${esc(u.faculty || '')} • ${timeStr}</div></div></div>${pt.user_id === me.id ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delPost(${pt.id}, false)">ลบ</button>` : ''}</div>
       ${pt.place_name ? `<div><span class="t">${esc(pt.place_name)}</span></div>` : ''}
       ${pt.caption ? `<p style="margin:0;white-space:pre-wrap;line-height:1.5;font-size:14px">${esc(pt.caption)}</p>` : ''}
       ${pt.image_url ? `<img class="post-img" src="${esc(pt.image_url)}" alt="">` : ''}
-      <div class="post-acts">
-        <button class="act-btn ${likedMe ? 'liked' : ''}" onclick="toggleLike(${pt.id}, ${likedMe})">${likedMe ? '❤️' : '🤍'} ${likes.length}</button>
-        <button class="act-btn" onclick="toggleComments(${pt.id})">💬 ${cmts.length} คอมเมนต์</button>
-      </div>
+      <div class="post-acts"><button class="act-btn ${likedMe ? 'liked' : ''}" onclick="toggleLike(${pt.id})">${likedMe ? '❤️' : '🤍'} ${likes.length}</button><button class="act-btn" onclick="toggleComments(${pt.id})">💬 ${cmts.length} คอมเมนต์</button></div>
       <div id="cmts-${pt.id}" class="cmt-box" style="display:${cmts.length ? 'flex' : 'none'}">
-        ${cmts.map(cm => `
-          <div class="cmt-row">
-            <div><b class="clickable" style="color:#fff" onclick="viewUserProfile('${cm.user_id}')">${esc(cm.profiles?.display_name || 'นิสิต')}</b> <span style="color:#E5E7EB">${esc(cm.body)}</span></div>
-            ${cm.user_id === me.id ? `<button style="border:0;background:none;color:#F87171;font-size:11px;cursor:pointer" onclick="delComment(${cm.id})">ลบ</button>` : ''}
-          </div>`).join('')}
-        <div class="send">
-          <input id="cmt-in-${pt.id}" class="i" style="height:38px;font-size:14px" maxlength="300" placeholder="เขียนคอมเมนต์..." onkeydown="if(event.key==='Enter')addComment(${pt.id})">
-          <button class="b" style="min-height:38px;padding:0 12px;font-size:13px" onclick="addComment(${pt.id})">ส่ง</button>
-        </div>
+        ${cmts.map(cm => `<div class="cmt-row"><div><b class="clickable" style="color:#fff" onclick="viewUserProfile('${cm.user_id}')">${esc(cm.profiles?.display_name || 'นิสิต')}</b> <span style="color:#E5E7EB">${esc(cm.body)}</span></div>${cm.user_id === me.id ? `<button style="border:0;background:none;color:#F87171;font-size:11px;cursor:pointer" onclick="delComment(${cm.id})">ลบ</button>` : ''}</div>`).join('')}
+        <div class="send"><input id="cmt-in-${pt.id}" class="i" style="height:38px;font-size:14px" maxlength="300" placeholder="เขียนคอมเมนต์..." onkeydown="if(event.key==='Enter')addComment(${pt.id})"><button class="b" style="min-height:38px;padding:0 12px;font-size:13px" onclick="addComment(${pt.id})">ส่ง</button></div>
       </div>
     </div></div>`;
   }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีโพสต์</p>'}`;
 }
 
 async function toggleLike(postId) {
-  const btn = window.event?.target?.closest('.act-btn');
-  const isLiked = btn ? btn.classList.contains('liked') : false;
+  const btn = window.event?.target?.closest('.act-btn'), isLiked = btn ? btn.classList.contains('liked') : false;
   if (isLiked) await sb.from('post_likes').delete().eq('post_id', postId).eq('user_id', me.id);
   else await sb.from('post_likes').insert({ post_id: postId, user_id: me.id });
   if (btn) {
-    const count = parseInt(btn.textContent.replace(/\D/g, ''), 10) || 0;
-    const next = isLiked ? Math.max(0, count - 1) : count + 1;
-    btn.classList.toggle('liked', !isLiked);
-    btn.textContent = `${!isLiked ? '❤️' : '🤍'} ${next}`;
+    const count = parseInt(btn.textContent.replace(/\D/g, ''), 10) || 0, next = isLiked ? Math.max(0, count - 1) : count + 1;
+    btn.classList.toggle('liked', !isLiked); btn.textContent = `${!isLiked ? '❤️' : '🤍'} ${next}`;
   }
 }
-
-function toggleComments(postId) {
-  const el = $(`#cmts-${postId}`);
-  if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none';
-}
-
+function toggleComments(postId) { const el = $(`#cmts-${postId}`); if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none'; }
 async function addComment(postId) {
-  const input = $(`#cmt-in-${postId}`), body = input ? input.value.trim() : '';
-  if (!body) return;
+  const input = $(`#cmt-in-${postId}`), body = input ? input.value.trim() : ''; if (!body) return;
   input.value = '';
-  const { data: cm, error } = await sb
-    .from('post_comments')
-    .insert({ post_id: postId, user_id: me.id, body })
-    .select('id, user_id, body, profiles!user_id(display_name)')
-    .single();
+  const { data: cm, error } = await sb.from('post_comments').insert({ post_id: postId, user_id: me.id, body }).select('id, user_id, body, profiles!user_id(display_name)').single();
   if (error || !cm) return alert('ส่งคอมเมนต์ไม่สำเร็จ: ' + (error?.message || ''));
-
-  const box = $(`#cmts-${postId}`);
-  const sendRow = box?.querySelector('.send');
+  const box = $(`#cmts-${postId}`), sendRow = box?.querySelector('.send');
   if (box && sendRow) {
-    const row = document.createElement('div');
-    row.className = 'cmt-row';
-    row.innerHTML = `
-      <div><b class="clickable" style="color:#fff" onclick="viewUserProfile('${cm.user_id}')">${esc(cm.profiles?.display_name || 'นิสิต')}</b> <span style="color:#E5E7EB">${esc(cm.body)}</span></div>
-      <button style="border:0;background:none;color:#F87171;font-size:11px;cursor:pointer" onclick="delComment(${cm.id})">ลบ</button>`;
+    const row = document.createElement('div'); row.className = 'cmt-row';
+    row.innerHTML = `<div><b class="clickable" style="color:#fff" onclick="viewUserProfile('${cm.user_id}')">${esc(cm.profiles?.display_name || 'นิสิต')}</b> <span style="color:#E5E7EB">${esc(cm.body)}</span></div><button style="border:0;background:none;color:#F87171;font-size:11px;cursor:pointer" onclick="delComment(${cm.id})">ลบ</button>`;
     box.insertBefore(row, sendRow);
-
     const cmtBtn = box.closest('.cb')?.querySelectorAll('.act-btn')[1];
     if (cmtBtn) cmtBtn.textContent = `💬 ${box.querySelectorAll('.cmt-row').length} คอมเมนต์`;
   }
 }
-
 async function delComment(commentId) {
-  const row = window.event?.target?.closest('.cmt-row');
-  const box = row?.closest('.cmt-box');
+  const row = window.event?.target?.closest('.cmt-row'), box = row?.closest('.cmt-box');
   const { error } = await sb.from('post_comments').delete().eq('id', commentId);
   if (error) return alert('ลบไม่สำเร็จ: ' + error.message);
   if (row) row.remove();
-  if (box) {
-    const cmtBtn = box.closest('.cb')?.querySelectorAll('.act-btn')[1];
-    if (cmtBtn) cmtBtn.textContent = `💬 ${box.querySelectorAll('.cmt-row').length} คอมเมนต์`;
-  }
+  if (box) { const cmtBtn = box.closest('.cb')?.querySelectorAll('.act-btn')[1]; if (cmtBtn) cmtBtn.textContent = `💬 ${box.querySelectorAll('.cmt-row').length} คอมเมนต์`; }
 }
-
 async function createCheckin() {
   const place_name = $('#ck-place').value, activity = $('#ck-act').value.trim();
   if (!place_name) return ($('#ck-msg').textContent = 'กรุณาเลือกสถานที่');
-  if (!activity) return ($('#ck-msg').textContent = 'กรุณาพิมพ์กิจกรรมที่กำลังทำหรือชวนเพื่อน');
+  if (!activity) return ($('#ck-msg').textContent = 'กรุณาพิมพ์กิจกรรม');
   $('#btn-ck').disabled = true;
   const { error } = await sb.from('checkins').insert({ user_id: me.id, place_name, activity });
   if (error) { $('#ck-msg').textContent = error.message; $('#btn-ck').disabled = false; return; }
   feedView('checkins');
 }
-async function delCheckin(id) {
-  await sb.from('checkins').delete().eq('id', id);
-  feedView('checkins');
-}
-
+async function delCheckin(id) { await sb.from('checkins').delete().eq('id', id); feedView('checkins'); }
 async function createThread() {
-  const title = $('#th-title').value.trim();
-  if (!title) return ($('#th-msg').textContent = 'กรุณากรอกหัวข้อกระทู้');
+  const title = $('#th-title').value.trim(); if (!title) return ($('#th-msg').textContent = 'กรุณากรอกหัวข้อกระทู้');
   $('#btn-th').disabled = true;
   const { error } = await sb.from('threads').insert({ user_id: me.id, category: $('#th-cat').value, title, body: $('#th-body').value.trim() });
   if (error) { $('#th-msg').textContent = error.message; $('#btn-th').disabled = false; return; }
@@ -894,13 +735,12 @@ async function createThread() {
 async function openThread(threadId) {
   app.innerHTML = `<button class="g" onclick="feedView('threads')">‹ กลับหน้ากระทู้</button><p class="mut">กำลังโหลด...</p>`;
   const [rTh, rRep] = await Promise.all([
-    sb.from('threads').select('*, profiles(display_name, faculty, avatar_url)').eq('id', threadId).maybeSingle(),
-    sb.from('thread_replies').select('*, profiles(display_name, faculty, avatar_url)').eq('thread_id', threadId).order('created_at', { ascending: true })
+    sb.from('threads').select('*, profiles!user_id(display_name, faculty, avatar_url)').eq('id', threadId).maybeSingle(),
+    sb.from('thread_replies').select('*, profiles!user_id(display_name, faculty, avatar_url)').eq('thread_id', threadId).order('created_at', { ascending: true })
   ]);
   const th = rTh.data;
   if (!th) return (app.innerHTML = `<button class="g" onclick="feedView('threads')">‹ กลับ</button><p class="mut">กระทู้หมดอายุ 12 ชม. แล้ว</p>`);
-  const u = th.profiles || {}, replies = rRep.data || [];
-  const expIso = new Date(new Date(th.last_activity_at).getTime() + 12 * 3600 * 1000).toISOString();
+  const u = th.profiles || {}, replies = rRep.data || [], expIso = new Date(new Date(th.last_activity_at).getTime() + 12 * 3600 * 1000).toISOString();
   app.innerHTML = `
   <div class="line"><button class="g" style="min-height:36px;padding:0 12px" onclick="feedView('threads')">‹ กลับ</button>${th.user_id === me.id ? `<button class="g" style="min-height:36px;padding:0 12px;color:#F87171" onclick="delThread(${th.id})">ลบกระทู้</button>` : ''}</div>
   <div class="card"><div class="cb">
@@ -910,7 +750,7 @@ async function openThread(threadId) {
     <div class="clickable" style="display:flex;align-items:center;gap:10px;border-top:1px solid #232931;padding-top:10px;margin-top:4px" onclick="viewUserProfile('${th.user_id}')"><img class="av-sm" style="width:32px;height:32px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-size:13px;font-weight:700;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:11px">${esc(u.faculty || '')}</div></div></div>
   </div></div>
   <div class="line"><h3 style="margin:0">💬 ความคิดเห็น (${replies.length})</h3><span class="mut" style="font-size:11px">ตอบกลับเพื่อต่ออายุอีก 12 ชม.</span></div>
-  <div style="display:flex;flex-direction:column;gap:8px">${replies.map(rp => {
+  <div id="rp-list" style="display:flex;flex-direction:column;gap:8px">${replies.map(rp => {
     const ru = rp.profiles || {};
     return `<div class="reply-item"><div class="line"><div class="clickable" style="display:flex;align-items:center;gap:8px" onclick="viewUserProfile('${rp.user_id}')"><img class="av-sm" style="width:24px;height:24px" src="${esc(ru.avatar_url || '')}" alt="" style="${ru.avatar_url ? '' : 'opacity:0.4'}"><span style="font-size:13px;font-weight:700;color:#fff">${esc(ru.display_name || 'นิสิต')}</span></div>${rp.user_id === me.id ? `<button class="g" style="min-height:24px;padding:0 8px;font-size:11px;color:#F87171" onclick="delReply(${rp.id}, ${th.id})">ลบ</button>` : ''}</div><div style="font-size:14px;color:#E5E7EB;white-space:pre-wrap;padding-left:32px">${esc(rp.body)}</div></div>`;
   }).join('')}</div>
@@ -919,16 +759,19 @@ async function openThread(threadId) {
 async function sendReply(threadId) {
   const input = $('#rp-tx'), body = input.value.trim(); if (!body) return;
   input.value = ''; $('#btn-rp').disabled = true;
-  await sb.from('thread_replies').insert({ thread_id: threadId, user_id: me.id, body });
-  openThread(threadId);
+  const { data: rp, error } = await sb.from('thread_replies').insert({ thread_id: threadId, user_id: me.id, body }).select('id, user_id, body, profiles!user_id(display_name, avatar_url)').single();
+  $('#btn-rp').disabled = false;
+  if (error || !rp) return alert('ส่งคำตอบไม่สำเร็จ: ' + (error?.message || ''));
+  const list = $('#rp-list'), ru = rp.profiles || {};
+  if (list) {
+    const item = document.createElement('div'); item.className = 'reply-item';
+    item.innerHTML = `<div class="line"><div class="clickable" style="display:flex;align-items:center;gap:8px" onclick="viewUserProfile('${rp.user_id}')"><img class="av-sm" style="width:24px;height:24px" src="${esc(ru.avatar_url || '')}" alt="" style="${ru.avatar_url ? '' : 'opacity:0.4'}"><span style="font-size:13px;font-weight:700;color:#fff">${esc(ru.display_name || 'นิสิต')}</span></div><button class="g" style="min-height:24px;padding:0 8px;font-size:11px;color:#F87171" onclick="delReply(${rp.id}, ${threadId})">ลบ</button></div><div style="font-size:14px;color:#E5E7EB;white-space:pre-wrap;padding-left:32px">${esc(rp.body)}</div>`;
+    list.appendChild(item);
+  }
 }
 async function delThread(threadId) { if (confirm('ลบกระทู้นี้ใช่ไหม?')) { await sb.from('threads').delete().eq('id', threadId); feedView('threads'); } }
 async function delReply(replyId, threadId) { await sb.from('thread_replies').delete().eq('id', replyId); openThread(threadId); }
-function previewPostImg(input) {
-  const file = input.files[0], img = $('#post-prev');
-  if (!file) { img.style.display = 'none'; return; }
-  img.src = URL.createObjectURL(file); img.style.display = 'block';
-}
+function previewPostImg(input) { const file = input.files[0], img = $('#post-prev'); if (!file) return (img.style.display = 'none'); img.src = URL.createObjectURL(file); img.style.display = 'block'; }
 async function createPost() {
   const caption = $('#post-cap').value.trim(), place_name = $('#post-place').value, file = $('#post-file').files[0];
   if (!caption && !file) return ($('#post-msg').textContent = 'กรุณาพิมพ์ข้อความหรือเลือกรูปภาพ');
@@ -940,14 +783,11 @@ async function createPost() {
     if (upErr) { $('#post-msg').textContent = upErr.message; $('#btn-post').disabled = false; return; }
     image_url = sb.storage.from('posts').getPublicUrl(path).data.publicUrl;
   }
-  await sb.from('posts').insert({ user_id: me.id, caption, image_url, place_name });
+  const { data: newPt } = await sb.from('posts').insert({ user_id: me.id, caption, image_url, place_name }).select('id').single();
+  if (newPt) myPostIds.add(newPt.id);
   feedView('photos');
 }
-async function delPost(id, fromProfile = false) {
-  if (!confirm('ลบโพสต์นี้ใช่ไหม?')) return;
-  closePostModal(); await sb.from('posts').delete().eq('id', id);
-  fromProfile ? profileView(false) : feedView('photos');
-}
+async function delPost(id, fromProfile = false) { if (confirm('ลบโพสต์นี้ใช่ไหม?')) { closePostModal(); await sb.from('posts').delete().eq('id', id); fromProfile ? profileView(false) : feedView('photos'); } }
 
 /* ---------- โปรไฟล์ของฉันสไตล์ IG ---------- */
 async function profileView(editMode = false) {
@@ -989,7 +829,7 @@ async function profileView(editMode = false) {
 
   app.innerHTML = `
   <div class="line"><h2 style="margin:0">${mine.size ? 'แก้ไขโปรไฟล์' : 'สร้างโปรไฟล์'}</h2>${mine.size ? `<button class="g" style="min-height:36px;padding:0 12px;font-size:13px" onclick="profileView(false)">ยกเลิก</button>` : ''}</div>
-  <div class="av-box"><img id="av-preview" class="av-img" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.4'}"><div><label class="g" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0">📷 เลือกรูปโปรไฟล์<input type="file" id="av-file" accept="image/*" hidden onchange="uploadAvatar(this)"></label><p class="mut" id="av-status" style="margin-top:6px">ไม่เกิน 2MB</p></div></div>
+  <div class="av-box"><img id="av-preview" class="av-img" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.4'}"><div><label class="g" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0">📷 เลือกรูปโปรไฟล์<input type="file" id="av-file" accept="image/*" hidden onchange="uploadAvatar(this)"></label><p class="mut" style="margin-top:6px">ไม่เกิน 2MB</p></div></div>
   <label>ชื่อเล่น *<input id="dn" class="i" maxlength="30" value="${esc(p.display_name)}"></label>
   <label>คณะ<select id="fc" class="i"><option value="">-- เลือกคณะ --</option>${NU_FACULTIES.map(f => `<option value="${f}" ${p.faculty === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label>
   <label>ชั้นปี<select id="yr" class="i"><option value="">-- เลือกชั้นปี --</option>${[1,2,3,4,5,6].map(y => `<option value="${y}" ${p.study_year == y ? 'selected' : ''}>ปี ${y}</option>`).join('')}</select></label>
@@ -1000,7 +840,6 @@ async function profileView(editMode = false) {
   <p class="mut" id="pf-msg" style="color:#F87171;font-weight:600"></p>
   <button class="b" id="btn-save" onclick="saveProfile()">บันทึกโปรไฟล์</button>`;
 }
-
 function openPostModal(idx, isOther = false) {
   const pt = (isOther ? viewPostsCache : myPostsCache)[idx]; if (!pt) return;
   const m = document.createElement('div'); m.id = 'post-modal'; m.className = 'modal-bg';
@@ -1026,46 +865,101 @@ async function saveProfile(silent) {
   await sb.from('profiles').update({ display_name: dn || 'นิสิต', faculty: $('#fc').value, study_year: +$('#yr').value || null, bio: $('#bio').value.trim() }).eq('id', me.id);
   await sb.from('user_places').delete().eq('user_id', me.id);
   if (ids.length) await sb.from('user_places').insert(ids.map(place_id => ({ user_id: me.id, place_id })));
-  deck = []; if (!silent) profileView(false);
+  deck = []; deckRaw = []; if (!silent) profileView(false);
 }
 
-/* ---------- ปัดหาเพื่อน ---------- */
-async function swipeView() {
-  if (!deck.length) {
-    const { data } = await sb.rpc('get_candidates', { lim: 20 });
-    deck = (data || []).filter(c => !blockedSet.has(c.id));
+/* ---------- ปัดหาเพื่อน + ช่องค้นหา + ตัวกรอง ---------- */
+async function swipeView(forceReload = false) {
+  if (!allPlacesCache.length) {
+    const { data: pl } = await sb.from('places').select('id, name, icon').order('id');
+    allPlacesCache = pl || [];
   }
+  if (!deckRaw.length || forceReload) {
+    const { data } = await sb.rpc('get_candidates', { lim: 100 });
+    deckRaw = (data || []).filter(c => !blockedSet.has(c.id));
+    const ids = deckRaw.map(c => c.id);
+    if (ids.length) {
+      const { data: up } = await sb.from('user_places').select('user_id, place_id').in('user_id', ids);
+      candPlacesMap = new Map();
+      for (const row of (up || [])) {
+        if (!candPlacesMap.has(row.user_id)) candPlacesMap.set(row.user_id, new Set());
+        candPlacesMap.get(row.user_id).add(row.place_id);
+      }
+    }
+  }
+  deck = deckRaw.filter(c => {
+    if (fFac && c.faculty !== fFac) return false;
+    if (fYear && String(c.study_year) !== String(fYear)) return false;
+    if (fPlace && !candPlacesMap.get(c.id)?.has(+fPlace)) return false;
+    return true;
+  });
+
+  const hasFilter = fSearch || fFac || fYear || fPlace;
+  const filterHtml = `<div class="filter-box">
+    <div class="send"><input id="sw-search" class="i" style="height:40px;font-size:14px" placeholder="🔍 ค้นหาชื่อเล่น, คณะ, หรือ Bio..." value="${esc(fSearch)}" onkeydown="if(event.key==='Enter')applySwipeFilters()"><button class="b" style="min-height:40px;padding:0 14px;font-size:13px" onclick="applySwipeFilters()">ค้นหา</button></div>
+    <div class="filter-grid">
+      <select id="sw-fac" class="i" style="height:38px;font-size:13px" onchange="applySwipeFilters()"><option value="">🎓 ทุกคณะ</option>${NU_FACULTIES.map(f => `<option value="${f}" ${fFac === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
+      <select id="sw-year" class="i" style="height:38px;font-size:13px" onchange="applySwipeFilters()"><option value="">📅 ทุกชั้นปี</option>${[1,2,3,4,5,6].map(y => `<option value="${y}" ${String(fYear) === String(y) ? 'selected' : ''}>ปี ${y}</option>`).join('')}</select>
+    </div>
+    <div class="line">
+      <select id="sw-place" class="i" style="height:38px;font-size:13px;flex:1" onchange="applySwipeFilters()"><option value="">📍 ทุกสถานที่ที่ชอบไป</option>${allPlacesCache.map(p => `<option value="${p.id}" ${String(fPlace) === String(p.id) ? 'selected' : ''}>${esc(p.icon || '📍')} ${esc(p.name)}</option>`).join('')}</select>
+      ${hasFilter ? `<button class="g" style="min-height:38px;padding:0 10px;font-size:12px;color:#F87171" onclick="resetSwipeFilters()">ล้างค่า</button>` : ''}
+    </div>
+  </div>`;
+
+  if (fSearch) {
+    const q = fSearch.trim();
+    const { data: found } = await sb.from('profiles').select('id, display_name, faculty, study_year, bio, avatar_url').neq('id', me.id).or(`display_name.ilike.%${q}%,faculty.ilike.%${q}%,bio.ilike.%${q}%`).limit(30);
+    const list = (found || []).filter(p => !blockedSet.has(p.id) && (!fFac || p.faculty === fFac) && (!fYear || String(p.study_year) === String(fYear)));
+    app.innerHTML = `${filterHtml}
+      <div class="line"><h3 style="margin:0">ผลการค้นหา "${esc(q)}"</h3><span class="mut">${list.length} คน</span></div>
+      <div class="search-res">${list.length ? list.map(p => `<div class="card clickable" onclick="viewUserProfile('${p.id}')"><div class="cb" style="padding:12px"><div style="display:flex;align-items:center;gap:12px"><img class="av-sm" style="width:48px;height:48px" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.4'}"><div style="min-width:0;flex:1"><div style="font-weight:700;color:#fff;font-size:15px">${esc(p.display_name)}</div><div class="mut" style="font-size:12px">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div class="mut" style="font-size:12px;color:#D1D5DB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.bio)}</div>` : ''}</div><span style="color:#6EE7B7;font-size:13px;font-weight:600">ดูโปรไฟล์ ›</span></div></div></div>`).join('') : '<p class="mut" style="text-align:center;padding:24px 0">ไม่พบนิสิตที่ตรงกับคำค้นหา</p>'}</div>`;
+    return;
+  }
+
   const c = deck[0];
-  if (!c) return (app.innerHTML = '<h2>ค้นหา</h2><p class="mut">ยังไม่มีคนใหม่ในสำรับ</p>');
-  app.innerHTML = `<div class="card"><div class="ph clickable" style="${c.avatar_url ? `background-image:url('${esc(c.avatar_url)}')` : ''}" onclick="viewUserProfile('${c.id}')">${c.score ? `<span class="badge">คะแนนตรงกัน ${c.score}</span>` : ''}</div><div class="cb"><div class="nm clickable" onclick="viewUserProfile('${c.id}')">${esc(c.display_name)} <small>${esc(c.faculty || '')} ${c.study_year ? 'ปี ' + c.study_year : ''}</small></div><div class="tags">${c.shared_places.map(x => `<span class="t">ชอบ${esc(x)}เหมือนกัน</span>`).join('')}${c.shared_courses.map(x => `<span class="t blue">📘 เรียนด้วยกัน ${esc(x)}</span>`).join('')}</div><p class="mut">${esc(c.bio || '')}</p></div></div><div class="acts"><button class="r" onclick="swipe(false)">✕</button><button class="r ok" onclick="swipe(true)">♥</button></div>`;
+  if (!c) return (app.innerHTML = `${filterHtml}<p class="mut" style="text-align:center;padding:24px 0">${hasFilter ? 'ไม่พบคนที่ตรงกับตัวกรอง ลองกด "ล้างค่า" ดูครับ' : 'ยังไม่มีคนใหม่ในสำรับ'}</p>`);
+  app.innerHTML = `${filterHtml}
+    <div class="card">
+      <div class="ph clickable" style="${c.avatar_url ? `background-image:url('${esc(c.avatar_url)}')` : ''}" onclick="viewUserProfile('${c.id}')">${c.score ? `<span class="badge">คะแนนตรงกัน ${c.score}</span>` : ''}</div>
+      <div class="cb">
+        <div class="nm clickable" onclick="viewUserProfile('${c.id}')">${esc(c.display_name)} <small>${esc(c.faculty || '')} ${c.study_year ? 'ปี ' + c.study_year : ''}</small></div>
+        <div class="tags">${c.shared_places.map(x => `<span class="t">ชอบ${esc(x)}เหมือนกัน</span>`).join('')}${c.shared_courses.map(x => `<span class="t blue">📘 เรียนด้วยกัน ${esc(x)}</span>`).join('')}</div>
+        <p class="mut">${esc(c.bio || '')}</p>
+      </div>
+    </div>
+    <div class="acts"><button class="r" onclick="swipe(false)">✕</button><button class="r ok" onclick="swipe(true)">♥</button></div>`;
 }
+function applySwipeFilters() {
+  fSearch = $('#sw-search')?.value.trim() || ''; fFac = $('#sw-fac')?.value || ''; fYear = $('#sw-year')?.value || ''; fPlace = $('#sw-place')?.value || '';
+  swipeView(false);
+}
+function resetSwipeFilters() { fSearch = ''; fFac = ''; fYear = ''; fPlace = ''; swipeView(false); }
 async function swipe(liked) {
-  const c = deck.shift();
+  const c = deck.shift(); if (!c) return;
+  deckRaw = deckRaw.filter(x => x.id !== c.id);
   await sb.from('swipes').insert({ swiper_id: me.id, target_id: c.id, liked });
   if (liked) {
     const [a, b] = [me.id, c.id].sort();
     const { data } = await sb.from('matches').select('id').eq('user_a', a).eq('user_b', b);
-    if (data && data.length) alert('แมตช์แล้ว! ไปคุยกันที่แท็บแชทได้เลย');
+    if (data && data.length) { alert('แมตช์แล้ว! ไปคุยกันที่แท็บแชทได้เลย'); startGlobalNotify(); }
   }
-  swipeView();
+  swipeView(false);
 }
 
-/* ---------- แชท (แจ้งเตือน + ปุ่ม Icebreaker + บล็อก/รายงาน) ---------- */
+/* ---------- แชท ---------- */
 async function chatsView() {
   const { data } = await sb.from('matches').select('*').order('created_at', { ascending: false });
   const ms = (data || []).filter(m => !blockedSet.has(m.user_a === me.id ? m.user_b : m.user_a));
   const ids = ms.map(m => m.user_a === me.id ? m.user_b : m.user_a);
   const { data: ps } = ids.length ? await sb.from('profiles').select('id,display_name').in('id', ids) : { data: [] };
   const nm = Object.fromEntries((ps || []).map(p => [p.id, p.display_name]));
-  mpids = ids;
-  mnames = ids.map(i => nm[i] || 'นิสิต');
+  mpids = ids; mnames = ids.map(i => nm[i] || 'นิสิต');
   app.innerHTML = `<div class="line"><h2 style="margin:0">แชท</h2><button class="g" style="min-height:36px;padding:0 12px;font-size:13px" onclick="askNotifyPermission()">🔔 เปิดแจ้งเตือน</button></div>` +
-    (ms.length
-      ? ms.map((m, i) => `<button class="row" onclick="openChat(${m.id},${i})">${esc(mnames[i])}</button>`).join('')
-      : '<p class="mut">ยังไม่มีแมตช์</p>');
+    (ms.length ? ms.map((m, i) => `<button class="row" onclick="openChat(${m.id},${i})">${esc(mnames[i])}</button>`).join('') : '<p class="mut">ยังไม่มีแมตช์</p>');
 }
-
 async function openChat(id, i) {
+  activeChatId = id;
   const peerId = mpids[i], peerName = mnames[i] || 'เพื่อน';
   app.innerHTML = `
   <div class="line">
@@ -1074,42 +968,18 @@ async function openChat(id, i) {
     <button class="g" style="min-height:36px;padding:0 10px;font-size:12px;color:#F87171" onclick="blockOrReportUser('${peerId}','${esc(peerName)}')">🚫 บล็อก</button>
   </div>
   <div class="msgs" id="ms"></div>
-  <div class="ice-row">
-    ${ICEBREAKERS.map(txt => `<button class="ice-chip" onclick="sendIcebreaker(${id}, '${esc(txt)}')">${esc(txt)}</button>`).join('')}
-  </div>
-  <div class="send">
-    <input id="tx" class="i" maxlength="1000" placeholder="พิมพ์ข้อความ" onkeydown="if(event.key==='Enter')sendMsg(${id})">
-    <button class="b" onclick="sendMsg(${id})">ส่ง</button>
-  </div>`;
-
-  const add = m => {
-    const d = document.createElement('div');
-    d.className = 'm' + (m.sender_id === me.id ? ' me' : '');
-    d.textContent = m.body; $('#ms').append(d); d.scrollIntoView();
-  };
+  <div class="ice-row">${ICEBREAKERS.map(txt => `<button class="ice-chip" onclick="sendIcebreaker(${id}, '${esc(txt)}')">${esc(txt)}</button>`).join('')}</div>
+  <div class="send"><input id="tx" class="i" maxlength="1000" placeholder="พิมพ์ข้อความ" onkeydown="if(event.key==='Enter')sendMsg(${id})"><button class="b" onclick="sendMsg(${id})">ส่ง</button></div>`;
+  const add = m => { const d = document.createElement('div'); d.className = 'm' + (m.sender_id === me.id ? ' me' : ''); d.textContent = m.body; $('#ms').append(d); d.scrollIntoView(); };
   const { data } = await sb.from('messages').select('*').eq('match_id', id).order('created_at');
   (data || []).forEach(add);
-  chan = sb.channel('chat' + id).on('postgres_changes',
-    { event: 'INSERT', schema: 'public', table: 'messages', filter: 'match_id=eq.' + id },
-    p => {
-      add(p.new);
-      if (p.new.sender_id !== me.id) {
-        showBrowserNotify('ข้อความใหม่จาก ' + peerName, p.new.body);
-      }
-    }).subscribe();
+  chan = sb.channel('chat' + id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'match_id=eq.' + id }, p => {
+    add(p.new);
+    if (p.new.sender_id !== me.id) showBrowserNotify('ข้อความใหม่จาก ' + peerName, p.new.body);
+  }).subscribe();
 }
-
-async function sendIcebreaker(id, text) {
-  const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body: text });
-  if (error) alert('ส่งไม่สำเร็จ: ' + error.message);
-}
-
-async function sendMsg(id) {
-  const t = $('#tx'), body = t.value.trim(); if (!body) return;
-  t.value = '';
-  const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body });
-  if (error) alert('ส่งไม่สำเร็จ: ' + error.message);
-}
+async function sendIcebreaker(id, text) { const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body: text }); if (error) alert('ส่งไม่สำเร็จ: ' + error.message); }
+async function sendMsg(id) { const t = $('#tx'), body = t.value.trim(); if (!body) return; t.value = ''; const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body }); if (error) alert('ส่งไม่สำเร็จ: ' + error.message); }
 
 /* ---------- เริ่มต้น ---------- */
 sb.auth.onAuthStateChange((ev, s) => {
@@ -1119,6 +989,7 @@ sb.auth.onAuthStateChange((ev, s) => {
     uid = u ? u.id : null; me = u;
     if (!me) return go('auth');
     await refreshBlockedSet();
+    await startGlobalNotify();
     const { count } = await sb.from('user_places').select('*', { count: 'exact', head: true }).eq('user_id', me.id);
     go(count ? 'swipe' : 'profile');
   }, 0);
