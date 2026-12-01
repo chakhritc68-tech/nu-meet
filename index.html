@@ -191,15 +191,82 @@ const MUSIC_SEEDS = [
 ];
 
 function renderMusicResults(tracks, statusText) {
-  $('#mp-status').textContent = statusText;
-  window._mpTracks = tracks;
-  $('#mp-list').innerHTML = tracks.map((t, idx) => `
-    <div class="music-row">
-      <img class="music-cov" src="${esc(t.artworkUrl100 || '')}" alt="">
-      <div class="music-info"><div class="music-title">${esc(t.trackName)}</div><div class="music-art">${esc(t.artistName)}</div></div>
-      <button type="button" class="music-btn" data-mplay="1" onclick="toggleMusicPlay('${esc(t.previewUrl)}', this)">▶</button>
-      <button type="button" class="g" style="min-height:34px;padding:0 10px;font-size:12px;color:#6EE7B7;border-color:#1F6B4F" onclick="pickItunesTrack(${idx})">เลือก</button>
-    </div>`).join('');
+  const st = $('#mp-status'), list = $('#mp-list');
+  if (st) st.textContent = statusText;
+  if (!list) return;
+  list.innerHTML = '';
+  tracks.forEach((t, idx) => {
+    const row = document.createElement('div');
+    row.className = 'music-row';
+
+    const cov = document.createElement('img');
+    cov.className = 'music-cov';
+    cov.src = t.artworkUrl100 || '';
+    cov.alt = '';
+
+    const info = document.createElement('div');
+    info.className = 'music-info';
+    info.innerHTML = `<div class="music-title">${esc(t.trackName)}</div><div class="music-art">${esc(t.artistName)}</div>`;
+
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'music-btn';
+    playBtn.dataset.mplay = '1';
+    playBtn.textContent = '▶';
+    playBtn.onclick = () => toggleMusicPlay(t.previewUrl, playBtn);
+
+    const pickBtn = document.createElement('button');
+    pickBtn.type = 'button';
+    pickBtn.className = 'g';
+    pickBtn.style.cssText = 'min-height:34px;padding:0 10px;font-size:12px;color:#6EE7B7;border-color:#1F6B4F';
+    pickBtn.textContent = 'เลือก';
+    pickBtn.onclick = () => {
+      const track = {
+        title: t.trackName,
+        artist: t.artistName,
+        preview_url: t.previewUrl || '',
+        cover_url: t.artworkUrl100 || ''
+      };
+      closeMusicPicker();
+      if (musicPickerCb) musicPickerCb(track);
+    };
+
+    row.append(cov, info, playBtn, pickBtn);
+    list.appendChild(row);
+  });
+}
+
+function openMusicPicker(onSelect) {
+  closeMusicPicker();
+  musicPickerCb = onSelect;
+  const m = document.createElement('div');
+  m.id = 'music-modal';
+  m.className = 'modal-bg';
+  m.style.zIndex = '150';
+  m.onclick = e => { if (e.target === m) closeMusicPicker(); };
+
+  const box = document.createElement('div');
+  box.className = 'modal-box';
+  box.onclick = e => e.stopPropagation();
+  box.innerHTML = `
+    <div class="line">
+      <h3 style="margin:0">🎵 เลือกเพลง (iTunes)</h3>
+      <button type="button" id="mp-close-btn" class="g" style="min-height:32px;padding:0 12px">✕ ปิด</button>
+    </div>
+    <div class="send">
+      <input id="mp-q" class="i" style="height:42px;font-size:14px" placeholder="พิมพ์ชื่อเพลง หรือชื่อศิลปิน..." onkeydown="if(event.key==='Enter')searchItunesMusic()">
+      <button type="button" class="b" style="min-height:42px;padding:0 14px" onclick="searchItunesMusic()">ค้นหา</button>
+    </div>
+    <div class="line">
+      <p class="mut" id="mp-status" style="flex:1">กำลังสุ่มเพลงแนะนำ...</p>
+      <button type="button" class="g" style="min-height:32px;padding:0 10px;font-size:12px" onclick="loadRandomMusic()">🎲 สุ่มใหม่</button>
+    </div>
+    <div id="mp-list" class="music-list"></div>
+  `;
+  m.appendChild(box);
+  document.body.appendChild(m);
+  $('#mp-close-btn').onclick = () => closeMusicPicker();
+  loadRandomMusic();
 }
 
 const FALLBACK_SONGS = [
