@@ -280,7 +280,7 @@ async function viewUserProfile(targetId) {
     sb.from('profiles').select('*').eq('id', targetId).maybeSingle(),
     sb.from('places').select('*'),
     sb.from('user_places').select('place_id').eq('user_id', targetId),
-    sb.from('posts').select('*').eq('user_id', targetId).order('created_at', { ascending: false }),
+    sb.from('posts').select('*, profiles!user_id(display_name, faculty, avatar_url), post_likes(user_id), post_comments(id, user_id, body, created_at, profiles!user_id(display_name))').order('created_at', { ascending: false }).limit(30),
     sb.from('matches').select('id').eq('user_a', a).eq('user_b', b).maybeSingle(),
     sb.from('swipes').select('liked').eq('swiper_id', me.id).eq('target_id', targetId).maybeSingle()
   ]);
