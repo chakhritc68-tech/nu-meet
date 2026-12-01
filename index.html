@@ -184,55 +184,99 @@ function toggleMusicPlay(url, btnEl) {
   bgAudio.play().catch(() => {});
   if (btnEl) btnEl.textContent = '⏸';
 }
+const MUSIC_SEEDS = [
+  'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'NONT TANONT', 'Jeff Satur',
+  'POLYCAT', 'INK WARUNTORN', 'Safeplanet', 'Dept', 'YOUNGOHM', 'Billkin',
+  'PUN', '4EVE', 'BUS', 'NewJeans', 'keshi', 'Joji', 'Bruno Mars', 'LANY', 'Fujii Kaze'
+];
+
+function renderMusicResults(tracks, statusText) {
+  $('#mp-status').textContent = statusText;
+  window._mpTracks = tracks;
+  $('#mp-list').innerHTML = tracks.map((t, idx) => `
+    <div class="music-row">
+      <img class="music-cov" src="${esc(t.artworkUrl100 || '')}" alt="">
+      <div class="music-info"><div class="music-title">${esc(t.trackName)}</div><div class="music-art">${esc(t.artistName)}</div></div>
+      <button type="button" class="music-btn" data-mplay="1" onclick="toggleMusicPlay('${esc(t.previewUrl)}', this)">▶</button>
+      <button type="button" class="g" style="min-height:34px;padding:0 10px;font-size:12px;color:#6EE7B7;border-color:#1F6B4F" onclick="pickItunesTrack(${idx})">เลือก</button>
+    </div>`).join('');
+}
+
+async function loadRandomMusic() {
+  stopMusic();
+  $('#mp-status').textContent = '🎲 กำลังสุ่มเพลงแนะนำให้...';
+  $('#mp-list').innerHTML = '';
+  try {
+    const picks = [...MUSIC_SEEDS].sort(() => Math.random() - 0.5).slice(0, 2);
+    const resList = await Promise.all(
+      picks.map(term => fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&country=TH&limit=8`).then(r => r.json()))
+    );
+    const seen = new Set();
+    const tracks = resList
+      .flatMap(j => j.results || [])
+      .filter(t => t.previewUrl && !seen.has(t.trackId) && seen.add(t.trackId))
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 10);
+    if (!tracks.length) return ($('#mp-status').textContent = 'สุ่มเพลงไม่สำเร็จ ลองกดสุ่มใหม่หรือพิมพ์ค้นหาได้เลย');
+    renderMusicResults(tracks, '✨ เพลงแนะนำสำหรับคุณ — กด ▶ ลองฟัง หรือกด "เลือก"');
+  } catch (err) {
+    $('#mp-status').textContent = 'โหลดเพลงแนะนำไม่สำเร็จ: ' + err.message;
+  }
+}
+
 function openMusicPicker(onSelect) {
   musicPickerCb = onSelect;
   const m = document.createElement('div');
   m.id = 'music-modal'; m.className = 'modal-bg'; m.style.zIndex = '95';
   m.onclick = e => { if (e.target === m) closeMusicPicker(); };
   m.innerHTML = `<div class="modal-box">
-    <div class="line"><h3 style="margin:0">🎵 ค้นหาเพลง (iTunes)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeMusicPicker()">✕ ปิด</button></div>
+    <div class="line"><h3 style="margin:0">🎵 เลือกเพลง (iTunes)</h3><button class="g" style="min-height:32px;padding:0 12px" onclick="closeMusicPicker()">✕ ปิด</button></div>
     <div class="send">
       <input id="mp-q" class="i" style="height:42px;font-size:14px" placeholder="พิมพ์ชื่อเพลง หรือชื่อศิลปิน..." onkeydown="if(event.key==='Enter')searchItunesMusic()">
       <button class="b" style="min-height:42px;padding:0 14px" onclick="searchItunesMusic()">ค้นหา</button>
     </div>
-    <p class="mut" id="mp-status">ค้นหาได้ทั้งเพลงไทยและสากล (พรีวิว 30 วินาที)</p>
+    <div class="line">
+      <p class="mut" id="mp-status" style="flex:1">กำลังสุ่มเพลงแนะนำ...</p>
+      <button type="button" class="g" style="min-height:32px;padding:0 10px;font-size:12px" onclick="loadRandomMusic()">🎲 สุ่มใหม่</button>
+    </div>
     <div id="mp-list" class="music-list"></div>
   </div>`;
   document.body.appendChild(m);
-  setTimeout(() => $('#mp-q')?.focus(), 50);
+  loadRandomMusic();
 }
+
 function closeMusicPicker() { stopMusic(); const m = $('#music-modal'); if (m) m.remove(); }
+
 async function searchItunesMusic() {
-  const q = $('#mp-q')?.value.trim(); if (!q) return;
-  $('#mp-status').textContent = 'กำลังค้นหาเพลง...'; $('#mp-list').innerHTML = '';
+  const q = $('#mp-q')?.value.trim();
+  if (!q) return loadRandomMusic();
+  stopMusic();
+  $('#mp-status').textContent = 'กำลังค้นหาเพลง...';
+  $('#mp-list').innerHTML = '';
   try {
     const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=12`);
     const json = await res.json();
     const tracks = (json.results || []).filter(t => t.previewUrl);
     if (!tracks.length) return ($('#mp-status').textContent = 'ไม่พบเพลงที่ค้นหา ลองพิมพ์ชื่ออื่นดูครับ');
-    $('#mp-status').textContent = `พบ ${tracks.length} เพลง — กด ▶ เพื่อลองฟัง หรือกด "เลือก"`;
-    window._mpTracks = tracks;
-    $('#mp-list').innerHTML = tracks.map((t, idx) => `
-      <div class="music-row">
-        <img class="music-cov" src="${esc(t.artworkUrl100 || '')}" alt="">
-        <div class="music-info"><div class="music-title">${esc(t.trackName)}</div><div class="music-art">${esc(t.artistName)}</div></div>
-        <button type="button" class="music-btn" data-mplay="1" onclick="toggleMusicPlay('${esc(t.previewUrl)}', this)">▶</button>
-        <button type="button" class="g" style="min-height:34px;padding:0 10px;font-size:12px;color:#6EE7B7;border-color:#1F6B4F" onclick="pickItunesTrack(${idx})">เลือก</button>
-      </div>`).join('');
-  } catch (err) { $('#mp-status').textContent = 'ค้นหาเพลงไม่สำเร็จ: ' + err.message; }
+    renderMusicResults(tracks, `พบ ${tracks.length} เพลง — กด ▶ ลองฟัง หรือกด "เลือก"`);
+  } catch (err) {
+    $('#mp-status').textContent = 'ค้นหาเพลงไม่สำเร็จ: ' + err.message;
+  }
 }
+
 function pickItunesTrack(idx) {
   const t = (window._mpTracks || [])[idx]; if (!t) return;
   const track = { title: t.trackName, artist: t.artistName, preview_url: t.previewUrl, cover_url: t.artworkUrl100 || '' };
   closeMusicPicker();
   if (musicPickerCb) musicPickerCb(track);
 }
+
 function renderProfileMusicBar(p) {
   if (!p?.music_preview_url) return '';
-  return `<div class="music-bar">
+  return `<div class="music-bar clickable" onclick="toggleMusicPlay('${esc(p.music_preview_url)}', this.querySelector('.music-btn'))">
     <img class="music-cov" src="${esc(p.music_cover_url || '')}" alt="">
-    <div class="music-info"><div class="music-title">🎵 ${esc(p.music_title || 'เพลงประจำโปรไฟล์')}</div><div class="music-art">${esc(p.music_artist || '')}</div></div>
-    <button type="button" class="music-btn" data-mplay="1" onclick="toggleMusicPlay('${esc(p.music_preview_url)}', this)">▶</button>
+    <div class="music-info"><div class="music-title">🎵 ${esc(p.music_title || 'เพลงประจำโปรไฟล์')}</div><div class="music-art">${esc(p.music_artist || '')} • แตะเพื่อฟัง</div></div>
+    <button type="button" class="music-btn" data-mplay="1">▶</button>
   </div>`;
 }
 
