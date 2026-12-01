@@ -813,26 +813,62 @@ async function feedView(tab = 'photos') {
   }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีโพสต์</p>'}`;
 }
 
-async function toggleLike(postId, isLiked) {
+async function toggleLike(postId) {
+  const btn = window.event?.target?.closest('.act-btn');
+  const isLiked = btn ? btn.classList.contains('liked') : false;
   if (isLiked) await sb.from('post_likes').delete().eq('post_id', postId).eq('user_id', me.id);
   else await sb.from('post_likes').insert({ post_id: postId, user_id: me.id });
-  feedView('photos');
+  if (btn) {
+    const count = parseInt(btn.textContent.replace(/\D/g, ''), 10) || 0;
+    const next = isLiked ? Math.max(0, count - 1) : count + 1;
+    btn.classList.toggle('liked', !isLiked);
+    btn.textContent = `${!isLiked ? '❤️' : '🤍'} ${next}`;
+  }
 }
+
 function toggleComments(postId) {
   const el = $(`#cmts-${postId}`);
   if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none';
 }
+
 async function addComment(postId) {
   const input = $(`#cmt-in-${postId}`), body = input ? input.value.trim() : '';
   if (!body) return;
   input.value = '';
-  await sb.from('post_comments').insert({ post_id: postId, user_id: me.id, body });
-  feedView('photos');
+  const { data: cm, error } = await sb
+    .from('post_comments')
+    .insert({ post_id: postId, user_id: me.id, body })
+    .select('id, user_id, body, profiles!user_id(display_name)')
+    .single();
+  if (error || !cm) return alert('ส่งคอมเมนต์ไม่สำเร็จ: ' + (error?.message || ''));
+
+  const box = $(`#cmts-${postId}`);
+  const sendRow = box?.querySelector('.send');
+  if (box && sendRow) {
+    const row = document.createElement('div');
+    row.className = 'cmt-row';
+    row.innerHTML = `
+      <div><b class="clickable" style="color:#fff" onclick="viewUserProfile('${cm.user_id}')">${esc(cm.profiles?.display_name || 'นิสิต')}</b> <span style="color:#E5E7EB">${esc(cm.body)}</span></div>
+      <button style="border:0;background:none;color:#F87171;font-size:11px;cursor:pointer" onclick="delComment(${cm.id})">ลบ</button>`;
+    box.insertBefore(row, sendRow);
+
+    const cmtBtn = box.closest('.cb')?.querySelectorAll('.act-btn')[1];
+    if (cmtBtn) cmtBtn.textContent = `💬 ${box.querySelectorAll('.cmt-row').length} คอมเมนต์`;
+  }
 }
+
 async function delComment(commentId) {
-  await sb.from('post_comments').delete().eq('id', commentId);
-  feedView('photos');
+  const row = window.event?.target?.closest('.cmt-row');
+  const box = row?.closest('.cmt-box');
+  const { error } = await sb.from('post_comments').delete().eq('id', commentId);
+  if (error) return alert('ลบไม่สำเร็จ: ' + error.message);
+  if (row) row.remove();
+  if (box) {
+    const cmtBtn = box.closest('.cb')?.querySelectorAll('.act-btn')[1];
+    if (cmtBtn) cmtBtn.textContent = `💬 ${box.querySelectorAll('.cmt-row').length} คอมเมนต์`;
+  }
 }
+
 async function createCheckin() {
   const place_name = $('#ck-place').value, activity = $('#ck-act').value.trim();
   if (!place_name) return ($('#ck-msg').textContent = 'กรุณาเลือกสถานที่');
