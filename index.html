@@ -976,14 +976,19 @@ async function saveProfile(silent) {
   if (!silent && !dn) return ($('#pf-msg').textContent = 'กรุณากรอกชื่อที่แสดง');
   if (!silent && !ids.length) return ($('#pf-msg').textContent = 'กรุณาเลือกสถานที่อย่างน้อย 1 ที่');
   if (!silent) { $('#btn-save').disabled = true; $('#btn-save').textContent = 'กำลังบันทึก...'; }
-  await sb.from('profiles').update({
+  const { error: pfErr } = await sb.from('profiles').update({
     display_name: dn || 'นิสิต', faculty: $('#fc').value, study_year: +$('#yr').value || null, bio: $('#bio').value.trim(),
     music_title: pfMusic?.title || null, music_artist: pfMusic?.artist || null,
     music_preview_url: pfMusic?.preview_url || null, music_cover_url: pfMusic?.cover_url || null
   }).eq('id', me.id);
+  if (pfErr) {
+    if (!silent) { $('#pf-msg').textContent = 'บันทึกไม่สำเร็จ: ' + pfErr.message; $('#btn-save').disabled = false; $('#btn-save').textContent = 'บันทึกโปรไฟล์'; }
+    return;
+  }
   await sb.from('user_places').delete().eq('user_id', me.id);
   if (ids.length) await sb.from('user_places').insert(ids.map(place_id => ({ user_id: me.id, place_id })));
   deck = []; deckRaw = []; if (!silent) profileView(false);
+
 }
 
 /* ---------- ปัดหาเพื่อน + ช่องค้นหา + ตัวกรอง ---------- */
