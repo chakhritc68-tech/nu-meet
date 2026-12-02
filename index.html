@@ -286,7 +286,7 @@ async function askNotifyPermission() {
 }
 
 function showBrowserNotify(title, body) {
-  if (document.hidden) sendLockScreenNotify(title, body);
+  sendLockScreenNotify(title, body);
 }
 
 const $ = s => document.querySelector(s), app = $('#app');
@@ -621,9 +621,16 @@ function showToast(title, body, onClick) {
   showBrowserNotify(title, body);
   setTimeout(() => item.remove(), 4500);
 }
-async function startGlobalNotify() {
+let lastNotifyAt = localStorage.getItem('nu_last_notify_at') || new Date().toISOString();
+function markNotified(iso) {
+  if (iso && iso > lastNotifyAt) {
+    lastNotifyAt = iso;
+    localStorage.setItem('nu_last_notify_at', lastNotifyAt);
+  }
+}
+
+async function syncMatchAndPostIds() {
   if (!me) return;
-  if (globalChan) { sb.removeChannel(globalChan); globalChan = null; }
   const [{ data: ms }, { data: pts }] = await Promise.all([
     sb.from('matches').select('id, user_a, user_b'),
     sb.from('posts').select('id').eq('user_id', me.id)
@@ -636,19 +643,87 @@ async function startGlobalNotify() {
     const pid = m.user_a === me.id ? m.user_b : m.user_a;
     return [m.id, { peerId: pid, peerName: nameMap[pid] || 'เพื่อน' }];
   }));
+}
+
+async function checkMissedNotifications() {
+  if (!me) return;
+  await syncMatchAndPostIds();
+  const matchIds = [...myMatchMap.keys()];
+  const postIds = [...myPostIds];
+
+  if (matchIds.length) {
+    const { data: newMsgs } = await sb.from('messages')
+      .select('id, match_id, sender_id, body, created_at')
+      .in('match_id', matchIds)
+      .neq('sender_id', me.id)
+      .gt('created_at', lastNotifyAt)
+      .order('created_at', { ascending: true });
+
+    for (const m of (newMsgs || [])) {
+      markNotified(m.created_at);
+      if (activeChatId === m.match_id) continue;
+      const info = myMatchMap.get(m.match_id);
+      if (info) {
+        setChatBadge(unreadCount + 1);
+        showToast('💬 ' + info.peerName, m.body, () => openChatWithPeer(info.peerId, info.peerName));
+      }
+    }
+  }
+
+  if (postIds.length) {
+    const { data: newCmts } = await sb.from('post_comments')
+      .select('id, post_id, user_id, body, created_at')
+      .in('post_id', postIds)
+      .neq('user_id', me.id)
+      .gt('created_at', lastNotifyAt)
+      .order('created_at', { ascending: true });
+
+    for (const c of (newCmts || [])) {
+      markNotified(c.created_at);
+      showToast('💬 มีคอมเมนต์ใหม่ในโพสต์ของคุณ', c.body, () => go('feed'));
+    }
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && me) checkMissedNotifications();
+});
+
+async function startGlobalNotify() {
+  if (!me) return;
+  if (globalChan) { sb.removeChannel(globalChan); globalChan = null; }
+  await syncMatchAndPostIds();
+
   globalChan = sb.channel('global-notify-' + me.id)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, p => {
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'matches' }, async p => {
       const m = p.new;
-      if (m.sender_id === me.id || !myMatchMap.has(m.match_id) || activeChatId === m.match_id) return;
+      if (m.user_a === me.id || m.user_b === me.id) {
+        await syncMatchAndPostIds();
+        const info = myMatchMap.get(m.id);
+        showToast('🎉 แมตช์ใหม่!', `คุณแมตช์กับ ${info?.peerName || 'เพื่อนใหม่'} แล้ว`, () => go('chats'));
+      }
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async p => {
+      const m = p.new;
+      if (m.sender_id === me.id) return;
+      if (!myMatchMap.has(m.match_id)) await syncMatchAndPostIds();
+      if (!myMatchMap.has(m.match_id)) return;
+      markNotified(m.created_at || new Date().toISOString());
+      if (activeChatId === m.match_id) return;
       const info = myMatchMap.get(m.match_id);
       setChatBadge(unreadCount + 1);
       showToast('💬 ' + info.peerName, m.body, () => openChatWithPeer(info.peerId, info.peerName));
     })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_likes' }, p => {
-      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) showToast('❤️ มีคนถูกใจโพสต์ของคุณ', 'แตะเพื่อดูฟีด', () => go('feed'));
+      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) {
+        showToast('❤️ มีคนถูกใจโพสต์ของคุณ', 'แตะเพื่อดูฟีด', () => go('feed'));
+      }
     })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_comments' }, p => {
-      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) showToast('💬 มีคอมเมนต์ใหม่ในโพสต์ของคุณ', p.new.body, () => go('feed'));
+      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) {
+        markNotified(p.new.created_at || new Date().toISOString());
+        showToast('💬 มีคอมเมนต์ใหม่ในโพสต์ของคุณ', p.new.body, () => go('feed'));
+      }
     })
     .subscribe();
 }
