@@ -256,15 +256,16 @@ body[data-theme="vortex"] .light-beam{background:conic-gradient(from 180deg at 5
   <button data-v="chats" onclick="go('chats')">แชท<span id="chat-badge" class="nav-dot">0</span></button>
   <button data-v="profile" onclick="go('profile')">โปรไฟล์</button>
 </nav>
-<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js)"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const SUPABASE_URL = '[https://xwbheuysaqyriljjrhvt.supabase.co](https://xwbheuysaqyriljjrhvt.supabase.co)';
+const SUPABASE_URL = 'https://xwbheuysaqyriljjrhvt.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_5dA3JNJM11HI_xNKF8ovTg_H2F2GOh3';
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
 });
 
+/* ---------- ระบบแจ้งเตือนขึ้นหน้า Lock Screen (Service Worker) ---------- */
 let swReg = null;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').then((reg) => {
@@ -534,7 +535,7 @@ async function loadRandomMusic() {
     const picks = [...MUSIC_SEEDS].sort(() => Math.random() - 0.5).slice(0, 2);
     const resList = await Promise.all(
       picks.map(term =>
-        fetchItunesSafe(`[https://itunes.apple.com/search?term=$](https://itunes.apple.com/search?term=$){encodeURIComponent(term)}&media=music&entity=song&country=TH&limit=8`)
+        fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&country=TH&limit=8`)
           .catch(() => ({ results: [] }))
       )
     );
@@ -565,7 +566,7 @@ async function searchItunesMusic() {
   if (st) st.textContent = 'กำลังค้นหาเพลง...';
   if (list) list.innerHTML = '';
   try {
-    const json = await fetchItunesSafe(`[https://itunes.apple.com/search?term=$](https://itunes.apple.com/search?term=$){encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=15`);
+    const json = await fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=15`);
     const tracks = (json.results || []).filter(t => t.previewUrl);
     if (!tracks.length) {
       if (st) st.textContent = 'ไม่พบเพลงที่ค้นหา ลองพิมพ์ชื่อเพลงหรือชื่อศิลปินอื่นดูครับ';
@@ -995,9 +996,10 @@ async function go(v) {
   if (chan) { sb.removeChannel(chan); chan = null; }
   activeChatId = null;
   if (v === 'chats') setChatBadge(0);
-  $('#nav').hidden = v === 'auth';
+  if ($('#nav')) $('#nav').hidden = v === 'auth';
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  ({auth: authView, profile: () => profileView(false), swipe: swipeView, schedule: scheduleView, feed: () => feedView(feedTab), chats: chatsView})[v]();
+  const map = { auth: authView, profile: () => profileView(false), swipe: swipeView, schedule: scheduleView, feed: () => feedView(feedTab), chats: chatsView };
+  if (map[v]) map[v]();
 }
 
 function authView(step = 1, msg = '') {
@@ -1006,22 +1008,24 @@ function authView(step = 1, msg = '') {
   <p style="font-size:17px;margin:0 0 10px;color:#D1D5DB">เจอเพื่อนที่ใช่ ในที่ที่คุณชอบ</p>` +
   (step == 1
     ? `<label>อีเมลมหาวิทยาลัย<input id="em" class="i" type="email" autocomplete="email" placeholder="name@nu.ac.th" value="${esc(email)}"></label>
-       <button class="b" onclick="sendCode()">ส่งรหัสยืนยัน</button>`
+       <button class="b" id="btn-send-otp" onclick="sendCode(this)">ส่งรหัสยืนยัน</button>`
     : `<p class="mut">ส่งรหัสไปที่ ${esc(email)} แล้ว</p>
        <label>รหัสยืนยัน<input id="cd" class="i" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
-       <button class="b" onclick="verify()">เข้าสู่ระบบ</button>
+       <button class="b" id="btn-verify-otp" onclick="verify(this)">เข้าสู่ระบบ</button>
        <button class="g" onclick="authView(1)">เปลี่ยนอีเมล</button>`) +
   `<p class="mut" id="msg">${esc(msg)}</p><p class="mut">สำหรับนิสิตมหาวิทยาลัยนเรศวรเท่านั้น</p>`;
 }
-async function sendCode() {
-  const _b = event && event.target && event.target.closest('button'); if (_b) { _b.disabled = true; _b.classList.add('busy'); }
+async function sendCode(btnEl) {
+  const _b = btnEl || document.activeElement?.closest('button');
+  if (_b) { _b.disabled = true; _b.classList.add('busy'); }
   email = $('#em').value.trim().toLowerCase();
   if (!/^[^@\s]+@nu\.ac\.th$/.test(email)) return authView(1, 'ใช้ได้เฉพาะอีเมล @nu.ac.th');
   const { error } = await sb.auth.signInWithOtp({ email });
   error ? authView(1, 'ส่งรหัสไม่สำเร็จ: ' + error.message) : authView(2);
 }
-async function verify() {
-  const _b = event && event.target && event.target.closest('button'); if (_b) { _b.disabled = true; _b.classList.add('busy'); }
+async function verify(btnEl) {
+  const _b = btnEl || document.activeElement?.closest('button');
+  if (_b) { _b.disabled = true; _b.classList.add('busy'); }
   const token = $('#cd').value.trim();
   let { error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
   if (error) ({ error } = await sb.auth.verifyOtp({ email, token, type: 'signup' }));
@@ -2201,8 +2205,8 @@ async function equipSelectedShopItem() {
   profileView(false);
 }
 
-sb.auth.onAuthStateChange((ev, s) => {
-  setTimeout(async () => {
+async function handleSession(ev, s) {
+  try {
     const u = s && s.user || null;
     if ((u ? u.id : null) === uid && ev !== 'INITIAL_SESSION') return;
     uid = u ? u.id : null; me = u;
@@ -2217,7 +2221,20 @@ sb.auth.onAuthStateChange((ev, s) => {
     }
     const { count } = await sb.from('user_places').select('*', { count: 'exact', head: true }).eq('user_id', me.id);
     go(count ? 'swipe' : 'profile');
-  }, 0);
+  } catch (err) {
+    console.error(err);
+    go('auth');
+  }
+}
+
+sb.auth.onAuthStateChange((ev, s) => {
+  setTimeout(() => handleSession(ev, s), 0);
+});
+
+sb.auth.getSession().then(({ data }) => {
+  if (!uid) handleSession('INITIAL_SESSION', data?.session || null);
+}).catch(() => {
+  if (!uid) go('auth');
 });
 </script>
 </body>
