@@ -10,66 +10,82 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/logo.png">
 <title>NU Meet</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="[https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap](https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap)" rel="stylesheet">
 <style>
+:root{
+  --bg:#0B0E11;
+  --card:rgba(20,24,31,0.84);
+  --card-soft:rgba(30,35,45,0.9);
+  --border:rgba(255,255,255,0.08);
+  --accent:#E06D3B;
+  --accent-hover:#EA580C;
+  --accent-bg:rgba(224,109,59,0.14);
+  --text:#F1F5F9;
+  --muted:#94A3B8;
+}
+body[data-theme="prism"]{--accent:#3B82F6;--accent-hover:#2563EB;--accent-bg:rgba(59,130,246,0.15)}
+body[data-theme="lava"]{--accent:#F97316;--accent-hover:#EA580C;--accent-bg:rgba(249,115,22,0.16)}
+body[data-theme="plasma"]{--accent:#A855F7;--accent-hover:#9333EA;--accent-bg:rgba(168,85,247,0.16)}
+body[data-theme="pulse"]{--accent:#10B981;--accent-hover:#059669;--accent-bg:rgba(16,185,129,0.16)}
+body[data-theme="vortex"]{--accent:#EC4899;--accent-hover:#DB2777;--accent-bg:rgba(236,72,153,0.16)}
+
 *{box-sizing:border-box;font-family:"Noto Sans Thai",sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#0B0E11;color:#F3F4F6;overscroll-behavior-y:none}
 main{max-width:520px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
 h2{margin:6px 0 0;font-size:24px;color:#fff}h3{margin:10px 0 0;color:#fff;font-size:17px}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#9CA3AF}
-.i{height:46px;border:1.5px solid #2A3038;border-radius:12px;padding:0 12px;font-size:16px;background:#161B20;color:#F3F4F6}
-.i:focus{outline:none;border-color:#EA580C}
-textarea.i{height:auto;padding:12px 14px;resize:vertical;min-height:76px;font-size:16px}
-.b{border:0;border-radius:12px;background:#C2410C;color:#fff;font-size:15px;font-weight:600;min-height:46px;padding:0 18px;cursor:pointer}
-.b:hover{background:#EA580C}.b:disabled{opacity:0.6;cursor:not-allowed}
-.g{border:1px solid #2A3038;border-radius:12px;background:#1E242B;color:#F3F4F6;font-size:14px;font-weight:600;min-height:42px;padding:0 14px;cursor:pointer}
-.g:hover{background:#2A313A}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.c{border:1px solid #2A3038;background:#161B20;color:#D1D5DB;border-radius:22px;padding:9px 15px;font-size:14px;min-height:40px;cursor:pointer}
-.c.on{background:#C2410C;border-color:#C2410C;color:#fff}
-.mut{color:#9CA3AF;font-size:13px;margin:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.i{height:44px;border:1px solid var(--border);border-radius:12px;padding:0 12px;font-size:15px;background:var(--card-soft);color:var(--text)}
+.i:focus{outline:none;border-color:var(--accent)}
+textarea.i{height:auto;padding:12px 14px;resize:vertical;min-height:76px;font-size:15px}
+.b{border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:14.5px;font-weight:600;min-height:44px;padding:0 18px;cursor:pointer}
+.b:hover{background:var(--accent-hover)}.b:disabled{opacity:0.6;cursor:not-allowed}
+.g{border:1px solid var(--border);border-radius:11px;background:var(--card);backdrop-filter:blur(10px);color:var(--text);font-size:13.5px;font-weight:600;min-height:40px;padding:0 13px;cursor:pointer}
+.g:hover{background:var(--card-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.c{border:1px solid var(--border);background:var(--card);color:#CBD5E1;border-radius:11px;padding:8px 13px;font-size:13.5px;min-height:38px;cursor:pointer}
+.c.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mut{color:var(--muted);font-size:13px;margin:0}
 .av-box{display:flex;align-items:center;gap:16px;margin:4px 0}
-.av-img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#1E242B;border:2px solid #2A3038}
-.av-sm{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#1E242B;flex-shrink:0}
-.clickable{cursor:pointer}.clickable:hover{opacity:0.85}
-.card{background:#14181D;border:1px solid #232931;border-radius:20px;overflow:hidden}
-.ph{height:280px;background:#1E242B center/cover no-repeat;display:flex;align-items:flex-end;padding:14px}
-.badge{background:#C2410C;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px}
-.cb{padding:16px;display:flex;flex-direction:column;gap:10px}
-.nm{font-size:20px;font-weight:700;color:#fff}.nm small{font-size:13px;font-weight:400;color:#9CA3AF}
+.av-img{width:80px;height:80px;border-radius:20px;object-fit:cover;background:var(--card-soft);border:1px solid var(--border)}
+.av-sm{width:38px;height:38px;border-radius:12px;object-fit:cover;background:var(--card-soft);flex-shrink:0}
+.clickable{cursor:pointer}.clickable:hover{opacity:0.86}
+.card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.ph{height:280px;background:#181C24 center/cover no-repeat;display:flex;align-items:flex-end;padding:14px}
+.badge{background:var(--accent);color:#fff;border-radius:9px;padding:5px 11px;font-weight:700;font-size:12.5px}
+.cb{padding:16px;display:flex;flex-direction:column;gap:11px}
+.nm{font-size:20px;font-weight:700;color:#fff}.nm small{font-size:13px;font-weight:400;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.t{background:#2A1A0E;color:#FDBA74;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600}
-.t.blue{background:#172536;color:#7DD3FC}.t.warn{background:#2D2215;color:#FBBF24}.t.pink{background:#2F1A24;color:#F9A8D4}
+.t{background:var(--accent-bg);color:#FDBA74;border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600}
+.t.blue{background:rgba(56,189,248,0.12);color:#7DD3FC}.t.warn{background:rgba(251,191,36,0.12);color:#FBBF24}.t.pink{background:rgba(244,114,182,0.12);color:#F9A8D4}
 .acts{display:flex;justify-content:center;gap:28px;margin-top:6px}
-.r{width:62px;height:62px;border-radius:31px;border:1px solid #2A3038;background:#161B20;font-size:24px;color:#9CA3AF;cursor:pointer}
-.r.ok{background:#C2410C;border-color:#C2410C;color:#fff}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0B0E11;border-top:1px solid #232931;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.r{width:60px;height:60px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-size:22px;color:var(--muted);cursor:pointer}
+.r.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(11,14,17,0.92);backdrop-filter:blur(14px);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);z-index:20}
 nav[hidden]{display:none}
-nav button{flex:1;border:0;background:none;min-height:56px;font-size:12px;font-weight:600;color:#9CA3AF;cursor:pointer;padding:0 2px;position:relative}
-nav button.on{color:#FB923C}
-.row{background:#14181D;border:1px solid #232931;border-radius:14px;padding:14px;text-align:left;font-size:15px;font-weight:600;color:#F3F4F6;cursor:pointer}
+nav button{flex:1;border:0;background:none;min-height:56px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;padding:0 2px;position:relative}
+nav button.on{color:var(--accent)}
+.row{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:left;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
 .line{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .msgs{display:flex;flex-direction:column;gap:8px;min-height:44vh}
-.m{max-width:80%;padding:10px 14px;border-radius:16px;background:#1E242B;color:#F3F4F6;align-self:flex-start;overflow-wrap:anywhere}
-.m.me{background:#C2410C;color:#fff;align-self:flex-end}
+.m{max-width:80%;padding:10px 14px;border-radius:14px;background:var(--card-soft);color:var(--text);align-self:flex-start;overflow-wrap:anywhere}
+.m.me{background:var(--accent);color:#fff;align-self:flex-end}
 .send{display:flex;gap:8px}.send .i{flex:1;min-width:0}
-.post-img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;display:block;background:#1E242B}
-.post-acts{display:flex;gap:10px;border-top:1px solid #232931;padding-top:10px;margin-top:2px}
-.act-btn{border:1px solid #2A3038;background:#1A2027;color:#D1D5DB;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.act-btn.liked{background:#2F1A24;border-color:#BE185D;color:#F472B6}
-.cmt-box{display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid #232931}
-.cmt-row{background:#1A2027;border-radius:10px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.post-img{width:100%;max-height:340px;object-fit:cover;border-radius:12px;display:block;background:#181C24}
+.post-acts{display:flex;gap:8px;padding-top:4px}
+.act-btn{border:1px solid var(--border);background:var(--card-soft);color:var(--muted);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.act-btn.liked{background:var(--accent-bg);border-color:var(--accent);color:#fff}
+.cmt-box{display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
+.cmt-row{background:var(--card-soft);border-radius:10px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .ice-row{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.ice-row::-webkit-scrollbar{display:none}
-.ice-chip{border:1px solid #2A3038;background:#161B20;color:#FDBA74;border-radius:18px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
-.ice-chip:hover{background:#2A1A0E}
-.st-bar{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}.st-bar::-webkit-scrollbar{display:none}
-.st-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:68px;cursor:pointer;position:relative}
-.st-ring{width:66px;height:66px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#FB923C,#F97316,#EA580C);display:flex;align-items:center;justify-content:center}
-.st-ring.add{background:#232931;border:1.5px dashed #FB923C}
-.st-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #0B0E11;background:#1E242B}
-.st-plus{position:absolute;right:2px;bottom:20px;width:22px;height:22px;border-radius:50%;background:#C2410C;color:#fff;border:2px solid #0B0E11;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.st-name{font-size:11px;color:#E5E7EB;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.sv-bg{position:fixed;inset:0;background:#000;z-index:80;display:flex;flex-direction:column;justify-content:space-between;max-width:520px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.ice-chip{border:1px solid var(--border);background:var(--card);color:#FDBA74;border-radius:12px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.ice-chip:hover{background:var(--accent-bg)}
+
+.live-bar{display:flex;gap:8px;overflow-x:auto;padding:2px 0;scrollbar-width:none}.live-bar::-webkit-scrollbar{display:none}
+.live-pill{flex-shrink:0;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:7px 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer}
+.live-pill.add{border-style:dashed;border-color:var(--accent);font-weight:600}
+.live-pill img{width:24px;height:24px;border-radius:8px;object-fit:cover;background:var(--card-soft)}
+
+.sv-bg{position:fixed;inset:0;background:#000;z-index:80;display:flex;flex-direction:column;justify-content:space-between;max-width:500px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .sv-bars{display:flex;gap:4px;padding:12px 12px 6px}
 .sv-bar{flex:1;height:3px;background:rgba(255,255,255,0.3);border-radius:2px;overflow:hidden}
 .sv-fill{height:100%;background:#fff;width:0%}
@@ -79,171 +95,158 @@ nav button.on{color:#FB923C}
 .sv-tap-l,.sv-tap-r{position:absolute;top:0;bottom:0;width:35%;z-index:2}.sv-tap-l{left:0}.sv-tap-r{right:0}
 .sv-cap{position:absolute;bottom:20px;left:16px;right:16px;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);padding:12px 16px;border-radius:14px;color:#fff;font-size:15px;text-align:center;z-index:3}
 .sv-foot{padding:10px 14px 14px;background:rgba(0,0,0,0.75);display:flex;gap:8px;z-index:4}
-.st-stage{position:relative;width:100%;aspect-ratio:9/14;max-height:380px;background:#090B0E;border-radius:14px;overflow:hidden;border:1px solid #2A3038;touch-action:none;user-select:none}
+.st-stage{position:relative;width:100%;aspect-ratio:9/14;max-height:380px;background:#090B0E;border-radius:14px;overflow:hidden;border:1px solid var(--border);touch-action:none;user-select:none}
 .st-stage video,.st-stage img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .st-stage img.editable{position:absolute;top:50%;left:50%;width:100%;height:auto;max-height:none;object-fit:contain;transform-origin:center center;cursor:grab}
 .st-stage img.editable:active{cursor:grabbing}
-.zoom-bar{display:flex;align-items:center;gap:10px;background:#1A2027;padding:8px 12px;border-radius:12px;font-size:13px;color:#D1D5DB}
-.zoom-bar input[type=range]{flex:1;accent-color:#FB923C;cursor:pointer}
-.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#14181D;border:1px solid #232931;border-radius:14px;padding:4px}
-.seg button{border:0;border-radius:10px;background:transparent;color:#9CA3AF;font-size:13px;font-weight:600;height:38px;cursor:pointer;padding:0 4px}
-.seg button.on{background:#C2410C;color:#fff}
-.thread-card{cursor:pointer;transition:border-color .15s}.thread-card:hover{border-color:#2E3844}
-.reply-item{background:#1A2027;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-.ig-head{display:flex;align-items:center;gap:22px;padding:6px 0}
-.ig-av{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#1E242B;border:2px solid #2A3038;flex-shrink:0}
-.ig-av.has-st{padding:3px;border:0;background:linear-gradient(135deg,#FB923C,#EA580C);cursor:pointer}
-.ig-info{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
-.ig-name{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ig-stats{display:flex;gap:16px;font-size:14px;color:#D1D5DB}.ig-stats b{color:#fff;font-weight:700}
-.ig-bio{font-size:13px;color:#E5E7EB;line-height:1.45;margin:2px 0 0}
-.ig-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.ig-btn{border:0;border-radius:10px;background:#262B32;color:#fff;font-size:14px;font-weight:600;height:38px;cursor:pointer}.ig-btn:hover{background:#323842}
-.hl-row{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}.hl-row::-webkit-scrollbar{display:none}
-.hl-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;cursor:default}
-.hl-ring{width:62px;height:62px;border-radius:50%;border:2px solid #2E353E;background:#161B20;display:flex;align-items:center;justify-content:center;font-size:26px}
-.hl-lbl{font-size:11px;color:#D1D5DB;text-align:center;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ig-tabbar{display:flex;justify-content:center;border-top:1px solid #232931;margin-top:4px}
-.ig-tab{padding:10px 24px;border-top:2px solid #fff;font-size:13px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px}
+.zoom-bar{display:flex;align-items:center;gap:10px;background:var(--card-soft);padding:8px 12px;border-radius:12px;font-size:13px;color:#D1D5DB}
+.zoom-bar input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
+
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:4px}
+.seg button{border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;height:34px;cursor:pointer;padding:0 4px}
+.seg button.on{background:var(--card-soft);color:var(--text)}
+.thread-card{cursor:pointer;transition:border-color .15s}.thread-card:hover{border-color:rgba(255,255,255,0.2)}
+.reply-item{background:var(--card-soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+
+.pf-box{position:relative;background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.pf-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.pf-box>*:not(.pf-fx-layer){position:relative;z-index:1}
+.pf-row{display:flex;align-items:center;gap:14px}
+.pf-av{width:76px;height:76px;border-radius:20px;object-fit:cover;background:var(--card-soft);border:1px solid var(--border);flex-shrink:0;display:block}
+.pf-av.has-st{outline:2.5px solid var(--accent);outline-offset:2px;cursor:pointer}
+.pf-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pf-name-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pf-name{font-size:20px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-sub{font-size:13px;color:var(--muted)}
+.pf-bio{font-size:14px;line-height:1.5;color:#CBD5E1;margin:0}
+.pf-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.ig-tabbar{display:flex;justify-content:center;border-top:1px solid rgba(255,255,255,0.12);margin-top:4px}
+.ig-tab{padding:11px 28px;border-top:2px solid #fff;margin-top:-1px;font-size:13.5px;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:6px}
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.ig-tile{aspect-ratio:4/5;background:#161B20;position:relative;overflow:hidden;cursor:pointer}
+.ig-tile{aspect-ratio:4/5;background:var(--card);position:relative;overflow:hidden;cursor:pointer}
 .ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.ig-tile:hover img{transform:scale(1.03)}
-.ig-tile-txt{width:100%;height:100%;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#D1D5DB;background:#1A2027}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal-box{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#14181D;border:1px solid #2A3038;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ig-tile-txt{width:100%;height:100%;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.4;color:#CBD5E1;background:var(--card-soft)}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-box{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#14181F;border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .sched-box{border:1.5px dashed #2E3640;border-radius:14px;padding:14px;text-align:center;background:#12161B}
-.peer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #232931}.peer-row:first-child{border-top:0;padding-top:0}
-.day-pill{display:inline-block;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:600;background:#1E242B;color:#9CA3AF}.day-pill.free{background:#2A1A0E;color:#FDBA74}
+.peer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--border)}.peer-row:first-child{border-top:0;padding-top:0}
+.day-pill{display:inline-block;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:600;background:var(--card-soft);color:var(--muted)}.day-pill.free{background:var(--accent-bg);color:#FDBA74}
 .toast-wrap{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,480px);display:flex;flex-direction:column;gap:8px;z-index:120;pointer-events:none}
-.toast-item{pointer-events:auto;background:#161B20;border:1px solid #FB923C;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;animation:slideDn .25s ease}
+.toast-item{pointer-events:auto;background:#161B22;border:1px solid var(--accent);border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;animation:slideDn .25s ease}
 @keyframes slideDn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
 .nav-dot{position:absolute;top:6px;right:18%;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#EF4444;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
 .nav-dot.show{display:flex}
-.filter-box{background:#14181D;border:1px solid #232931;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.filter-box{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .search-res{display:flex;flex-direction:column;gap:8px}
-.music-bar{display:flex;align-items:center;gap:10px;background:#161B20;border:1px solid #2A3038;border-radius:12px;padding:8px 10px;margin-top:6px}
-.music-cov{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#232931;flex-shrink:0}
+.music-bar{display:flex;align-items:center;gap:10px;background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 11px}
+.music-cov{width:38px;height:38px;border-radius:8px;object-fit:cover;background:#232931;flex-shrink:0}
 .music-info{flex:1;min-width:0}
 .music-title{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-art{font-size:11px;color:#9CA3AF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-btn{width:34px;height:34px;border-radius:50%;border:0;background:#C2410C;color:#fff;font-size:13px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.music-art{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-btn{width:32px;height:32px;border-radius:9px;border:0;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .music-list{display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow-y:auto}
-.music-row{display:flex;align-items:center;gap:10px;background:#1A2027;border:1px solid #232931;border-radius:12px;padding:8px 10px}
+.music-row{display:flex;align-items:center;gap:10px;background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
 .sv-music{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,0.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:4px 10px 4px 5px;margin:4px 14px 6px;max-width:calc(100% - 28px)}
 .sv-music img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 
-/* --- effects & transitions --- */
 .b,.g,.c,.r,.act-btn,.ice-chip,.row,.t,nav button{transition:transform .15s,background .15s,border-color .15s,box-shadow .15s,color .15s}
-.i:focus{box-shadow:0 0 0 3px rgba(249,115,22,.22)}
-.b:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(234,88,12,.35)}
+.i:focus{box-shadow:0 0 0 3px var(--accent-bg)}
 .b:active,.g:active,.c:active,.row:active,.act-btn:active{transform:scale(.97)}
-.g:hover,.row:hover,.c:hover,.act-btn:hover,.ice-chip:hover{border-color:#FB923C}
-.c.on:hover{background:#EA580C}
-.t:hover{transform:translateY(-1px)}
-nav button:hover{color:#FDBA74}
-nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:#FB923C}
-.card{animation:cardIn .35s ease both;transition:transform .2s,border-color .2s,box-shadow .2s}
-.card:hover{border-color:#7C3A12;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.g:hover,.row:hover,.c:hover,.act-btn:hover,.ice-chip:hover{border-color:rgba(255,255,255,0.22)}
+nav button.on::before{content:"";position:absolute;top:0;left:32%;right:32%;height:2.5px;border-radius:0 0 3px 3px;background:var(--accent)}
+.card{animation:cardIn .3s ease both}
 .card.out-r{animation:outR .26s ease-in forwards}
 .card.out-l{animation:outL .26s ease-in forwards}
-.r:hover:not(:disabled){transform:scale(1.12)}
-.r:not(.ok):hover:not(:disabled){border-color:#F87171;color:#F87171}
-.r.ok:hover:not(:disabled){box-shadow:0 0 0 6px rgba(249,115,22,.2),0 8px 22px rgba(234,88,12,.45)}
+.r:hover:not(:disabled){transform:scale(1.08)}
 .r:active:not(:disabled){transform:scale(.94)}
 .r:disabled{opacity:.5;cursor:default}
 .b.busy{position:relative;color:transparent;pointer-events:none}
 .b.busy::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 .sk{background:linear-gradient(90deg,#161B20 25%,#232B34 50%,#161B20 75%);background-size:200% 100%;animation:shim 1.2s linear infinite;border-radius:10px}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes outR{to{opacity:0;transform:translateX(120%) rotate(12deg)}}
 @keyframes outL{to{opacity:0;transform:translateX(-120%) rotate(-12deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shim{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* ระบบแต้ม & มินิเกม */
-.coin-pill{display:inline-flex;align-items:center;gap:6px;background:#2D2215;border:1px solid #F59E0B;color:#FBBF24;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700}
-.game-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#172536,#1B2B25);border:1px solid #2A3038;border-radius:14px;padding:12px 14px;cursor:pointer}
-.game-banner:hover{border-color:#34D399}
+.coin-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(251,191,36,0.12);color:#FBBF24;border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:700;flex-shrink:0}
+.q-card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .15s}
+.q-card:hover{border-color:rgba(255,255,255,0.22)}
 .mg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
-.mg-tile{aspect-ratio:1/1;border-radius:14px;border:1.5px solid #2A3038;background:#1A2027;font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .08s,background .1s}
+.mg-tile{aspect-ratio:1/1;border-radius:14px;border:1.5px solid var(--border);background:var(--card-soft);font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .08s,background .1s}
 .mg-tile:active{transform:scale(0.92)}
 .mg-tile.good{background:#1B2B25;border-color:#34D399;box-shadow:0 0 12px rgba(52,211,153,0.35)}
 .mg-tile.bomb{background:#2F1A24;border-color:#F87171;box-shadow:0 0 12px rgba(248,113,113,0.35)}
 
-/* พื้นหลัง Animated Gradient ตามธีมที่สวมใส่ */
 body{background:transparent!important;min-height:100dvh}
 #theme-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0B0E11}
-.light-beam{position:absolute;inset:-45%;filter:blur(65px);opacity:.75;animation:beamSlide 12s ease-in-out infinite alternate;will-change:transform;transition:background .7s ease}
+.light-beam{position:absolute;inset:-45%;filter:blur(70px);opacity:.78;animation:beamSlide 12s ease-in-out infinite alternate;will-change:transform;transition:background .7s ease}
 .light-beam.second{animation-duration:17s;animation-direction:alternate-reverse;opacity:.55}
 @keyframes beamSlide{0%{transform:translate3d(-10%,-6%,0) rotate(-5deg) scale(1.04)}50%{transform:translate3d(8%,6%,0) rotate(5deg) scale(1.1)}100%{transform:translate3d(-5%,10%,0) rotate(-3deg) scale(1.05)}}
-body[data-theme="prism"] .light-beam{background:radial-gradient(circle at 80% 15%,rgba(249,115,22,.28),rgba(59,130,246,.24) 45%,transparent 72%)}
+body[data-theme="dark"] .light-beam{background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.035),rgba(148,163,184,.02) 45%,transparent 72%)}
+body[data-theme="prism"] .light-beam{background:radial-gradient(circle at 80% 15%,rgba(249,115,22,.28),rgba(59,130,246,.28) 45%,transparent 72%)}
 body[data-theme="lava"] .light-beam{background:radial-gradient(circle at 25% 85%,rgba(249,115,22,.55),rgba(220,38,38,.4) 45%,transparent 72%)}
 body[data-theme="plasma"] .light-beam{background:radial-gradient(circle at 80% 20%,rgba(168,85,247,.55),rgba(88,28,135,.45) 45%,transparent 72%)}
 body[data-theme="pulse"] .light-beam{background:radial-gradient(circle at 50% 50%,rgba(16,185,129,.48),rgba(6,78,59,.4) 45%,transparent 72%)}
 body[data-theme="vortex"] .light-beam{background:conic-gradient(from 180deg at 50% 50%,transparent,rgba(236,72,153,.45),rgba(99,102,241,.45),transparent)}
 
-/* กรอบอวตาร (Avatar Frames) */
-.av-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0}
-.av-wrap img{position:relative;z-index:1;border-radius:50%;display:block}
-.av-wrap::before{content:"";position:absolute;inset:-4px;border-radius:50%;z-index:2;pointer-events:none}
-.frame_neon_mint::before{border:3px solid #34D399;box-shadow:0 0 12px #34D399,inset 0 0 8px #34D399;animation:pulseRing 2.2s ease-in-out infinite}
-.frame_solar_gold::before{inset:-5px;padding:3px;background:conic-gradient(from 0deg,#F59E0B,#FEF08A,#D97706,#FBBF24,#F59E0B);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinFrame 4s linear infinite;filter:drop-shadow(0 0 8px rgba(245,158,11,.75))}
-.frame_cyber_prism::before{inset:-5px;padding:3.5px;background:conic-gradient(from 0deg,#3B82F6,#EC4899,#8B5CF6,#10B981,#3B82F6);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinFrame 2.8s linear infinite;filter:drop-shadow(0 0 10px rgba(139,92,246,.8))}
-.frame_inferno::before{inset:-5px;border:3px dashed #F97316;box-shadow:0 0 14px #EF4444,inset 0 0 10px #F97316;animation:spinFrame 8s linear infinite,pulseRing 1.6s ease-in-out infinite}
+.av-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:20px;flex-shrink:0}
+.av-wrap img{position:relative;z-index:1;border-radius:20px;display:block}
+.av-wrap::before{content:"";position:absolute;inset:-3px;border-radius:22px;z-index:2;pointer-events:none}
+.frame_neon_mint::before{border:2.5px solid #34D399;box-shadow:0 0 12px rgba(52,211,153,.65);animation:pulseRing 2.2s ease-in-out infinite}
+.frame_solar_gold::before{inset:-4px;padding:3px;border-radius:23px;background:conic-gradient(from 0deg,#F59E0B,#FEF08A,#D97706,#FBBF24,#F59E0B);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinFrame 4s linear infinite;filter:drop-shadow(0 0 8px rgba(245,158,11,.7))}
+.frame_cyber_prism::before{inset:-4px;padding:3px;border-radius:23px;background:conic-gradient(from 0deg,#3B82F6,#EC4899,#8B5CF6,#10B981,#3B82F6);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinFrame 2.8s linear infinite;filter:drop-shadow(0 0 10px rgba(139,92,246,.75))}
+.frame_inferno::before{inset:-4px;border:2.5px dashed #F97316;border-radius:23px;box-shadow:0 0 14px rgba(239,68,68,.75);animation:pulseRing 1.6s ease-in-out infinite}
 @keyframes spinFrame{to{transform:rotate(360deg)}}
-@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.04);opacity:1}}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.03);opacity:1}}
 
-/* เอฟเฟกต์โปรไฟล์ (Profile Header Effects) */
-.ig-head.has-fx{position:relative;overflow:hidden;border-radius:18px;padding:14px;background:rgba(20,25,33,.72);border:1px solid rgba(255,255,255,.1)}
-.pf-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.ig-head.has-fx>*:not(.pf-fx-layer){position:relative;z-index:1}
+.pf-box.has-fx{border-color:rgba(255,255,255,0.16)}
 .effect_sparkle{background-image:radial-gradient(2px 2px at 18% 28%,#FEF08A,transparent),radial-gradient(2.5px 2.5px at 72% 22%,#6EE7B7,transparent),radial-gradient(2px 2px at 45% 75%,#93C5FD,transparent),radial-gradient(3px 3px at 85% 68%,#FDE047,transparent),radial-gradient(2px 2px at 28% 82%,#F9A8D4,transparent);animation:fxTwinkle 2.6s ease-in-out infinite alternate}
 @keyframes fxTwinkle{0%{opacity:.35;transform:translateY(2px) scale(.98)}100%{opacity:1;transform:translateY(-4px) scale(1.03)}}
-.effect_aurora{background:linear-gradient(120deg,rgba(16,185,129,.28),rgba(59,130,246,.28),rgba(168,85,247,.28));background-size:200% 200%;animation:fxAurora 5s ease infinite}
+.effect_aurora{background:linear-gradient(120deg,rgba(16,185,129,.22),rgba(59,130,246,.22),rgba(168,85,247,.22));background-size:200% 200%;animation:fxAurora 5s ease infinite}
 @keyframes fxAurora{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
-.effect_sakura{background:radial-gradient(circle at 85% 15%,rgba(244,114,182,.35),transparent 50%),radial-gradient(circle at 15% 85%,rgba(251,113,133,.25),transparent 50%);animation:fxSakura 4s ease-in-out infinite alternate}
+.effect_sakura{background:radial-gradient(circle at 85% 15%,rgba(244,114,182,.28),transparent 50%),radial-gradient(circle at 15% 85%,rgba(251,113,133,.2),transparent 50%);animation:fxSakura 4s ease-in-out infinite alternate}
 @keyframes fxSakura{0%{opacity:.55;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
 
-/* หน้าต่างร้านค้า & พรีวิวสไตล์ Discord */
-.shop-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#251B38,#1A2436);border:1px solid #3B2D5E;border-radius:14px;padding:12px 14px;cursor:pointer}
-.shop-banner:hover{border-color:#A78BFA}
-.dc-preview-card{position:relative;overflow:hidden;border-radius:18px;padding:16px;background:linear-gradient(160deg,#161B24,#0F1319);border:1px solid rgba(255,255,255,.14);margin:4px 0}
-.dc-preview-banner{height:54px;margin:-16px -16px 0;background:linear-gradient(90deg,#1E3A8A,#581C87,#065F46);transition:background .4s ease}
+.dc-preview-card{position:relative;overflow:hidden;border-radius:16px;padding:16px;background:linear-gradient(160deg,#161B24,#0F1319);border:1px solid rgba(255,255,255,.12);margin:4px 0}
+.dc-preview-banner{height:48px;margin:-16px -16px 0;background:linear-gradient(90deg,#181C24,#232934);transition:background .4s ease}
+.dc-preview-card[data-pv-theme="prism"] .dc-preview-banner{background:linear-gradient(90deg,#1E3A8A,#581C87,#065F46)}
 .dc-preview-card[data-pv-theme="lava"] .dc-preview-banner{background:linear-gradient(90deg,#991B1B,#EA580C)}
 .dc-preview-card[data-pv-theme="plasma"] .dc-preview-banner{background:linear-gradient(90deg,#4C1D95,#9333EA)}
 .dc-preview-card[data-pv-theme="pulse"] .dc-preview-banner{background:linear-gradient(90deg,#064E3B,#10B981)}
 .dc-preview-card[data-pv-theme="vortex"] .dc-preview-banner{background:linear-gradient(90deg,#831843,#4338CA)}
 .dc-tabs{display:flex;gap:6px}
-.dc-tab{flex:1;padding:8px 6px;border-radius:10px;border:1px solid #2A3038;background:#161B20;color:#9CA3AF;font-size:12px;font-weight:700;cursor:pointer}
-.dc-tab.active{background:#27223B;border-color:#A78BFA;color:#F3E8FF}
+.dc-tab{flex:1;padding:8px 6px;border-radius:10px;border:1px solid var(--border);background:var(--card-soft);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+.dc-tab.active{background:var(--accent-bg);border-color:var(--accent);color:#fff}
 .dc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:220px;overflow-y:auto;padding-right:2px}
-.dc-item{background:#161B20;border:1.5px solid #262C35;border-radius:14px;padding:10px;text-align:center;cursor:pointer;transition:border-color .15s,transform .1s}
+.dc-item{background:var(--card-soft);border:1.5px solid var(--border);border-radius:14px;padding:10px;text-align:center;cursor:pointer;transition:border-color .15s,transform .1s}
 .dc-item:active{transform:scale(.97)}
-.dc-item.selected{border-color:#A78BFA;background:#1E1B2E}
-.dc-item-icon{font-size:26px;margin-bottom:4px}
+.dc-item.selected{border-color:var(--accent);background:var(--accent-bg)}
+.dc-item-icon{font-size:24px;margin-bottom:4px}
 .dc-item-name{font-size:13px;font-weight:700;color:#F9FAFB}
 .dc-item-price{font-size:11px;color:#FBBF24;margin-top:3px;font-weight:600}
 .dc-item-owned{font-size:11px;color:#34D399;margin-top:3px;font-weight:600}
 
-/* ศูนย์แจ้งเตือนสไตล์ IG (Activity Center) */
-.bell-btn{position:relative;min-height:38px;padding:0 12px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.bell-btn{position:relative;min-height:36px;padding:0 12px;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
 .bell-dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#EF4444;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid #0B0E11}
 .bell-dot.show{display:flex}
 .act-sec{font-size:14px;font-weight:700;color:#fff;margin:8px 0 2px}
 .act-row{display:flex;align-items:center;gap:12px;padding:8px 6px;border-radius:12px;cursor:pointer;transition:background .15s}
-.act-row:hover{background:#1A2027}
-.act-row.unread{background:rgba(251,146,60,.08)}
-.act-av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#1E242B;border:1.5px solid #2A3038;flex-shrink:0}
+.act-row:hover{background:var(--card-soft)}
+.act-row.unread{background:var(--accent-bg)}
+.act-av{width:42px;height:42px;border-radius:13px;object-fit:cover;background:var(--card-soft);border:1px solid var(--border);flex-shrink:0}
 .act-txt{flex:1;min-width:0;font-size:13px;line-height:1.4;color:#E5E7EB;overflow-wrap:anywhere}
 .act-txt b{color:#fff;font-weight:700}
-.act-time{color:#9CA3AF;font-size:12px;margin-left:4px;white-space:nowrap}
-.act-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#1E242B;border:1px solid #2A3038;flex-shrink:0}
-.act-thumb-txt{width:44px;height:44px;border-radius:8px;background:#1A2027;border:1px solid #2A3038;padding:4px;font-size:9px;color:#9CA3AF;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;flex-shrink:0}
+.act-time{color:var(--muted);font-size:12px;margin-left:4px;white-space:nowrap}
+.act-thumb{width:42px;height:42px;border-radius:9px;object-fit:cover;background:var(--card-soft);border:1px solid var(--border);flex-shrink:0}
+.act-thumb-txt{width:42px;height:42px;border-radius:9px;background:var(--card-soft);border:1px solid var(--border);padding:4px;font-size:9px;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;flex-shrink:0}
 </style>
 </head>
-<body data-theme="prism">
+<body data-theme="dark">
 <div id="theme-bg"><div class="light-beam"></div><div class="light-beam second"></div></div>
 <main id="app"></main>
 <nav id="nav" hidden>
@@ -253,16 +256,15 @@ body[data-theme="vortex"] .light-beam{background:conic-gradient(from 180deg at 5
   <button data-v="chats" onclick="go('chats')">แชท<span id="chat-badge" class="nav-dot">0</span></button>
   <button data-v="profile" onclick="go('profile')">โปรไฟล์</button>
 </nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js)"></script>
 <script>
-const SUPABASE_URL = 'https://xwbheuysaqyriljjrhvt.supabase.co';
+const SUPABASE_URL = '[https://xwbheuysaqyriljjrhvt.supabase.co](https://xwbheuysaqyriljjrhvt.supabase.co)';
 const SUPABASE_ANON_KEY = 'sb_publishable_5dA3JNJM11HI_xNKF8ovTg_H2F2GOh3';
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
 });
 
-/* ---------- ระบบแจ้งเตือนขึ้นหน้า Lock Screen (Service Worker) ---------- */
 let swReg = null;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').then((reg) => {
@@ -389,7 +391,7 @@ function renderMusicResults(tracks, statusText) {
     const pickBtn = document.createElement('button');
     pickBtn.type = 'button';
     pickBtn.className = 'g';
-    pickBtn.style.cssText = 'min-height:34px;padding:0 12px;font-size:12px;color:#FDBA74;border-color:#C2410C;flex-shrink:0';
+    pickBtn.style.cssText = 'min-height:34px;padding:0 12px;font-size:12px;color:#FDBA74;border-color:var(--accent);flex-shrink:0';
     pickBtn.textContent = 'เลือก';
     pickBtn.onclick = (e) => {
       e.preventDefault();
@@ -469,7 +471,6 @@ const FALLBACK_SONGS = [
   { trackId: 90008, trackName: 'ลืมไปแล้วว่าลืมยังไง', artistName: 'Jeff Satur', artworkUrl100: '', previewUrl: '' }
 ];
 
-/* ---------- ดึงเพลง iTunes แบบ JSONP (ไม่ติด CORS บนมือถือ) ---------- */
 function fetchItunesJsonp(url) {
   return new Promise((resolve, reject) => {
     const cbName = '_itunesCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
@@ -533,7 +534,7 @@ async function loadRandomMusic() {
     const picks = [...MUSIC_SEEDS].sort(() => Math.random() - 0.5).slice(0, 2);
     const resList = await Promise.all(
       picks.map(term =>
-        fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&country=TH&limit=8`)
+        fetchItunesSafe(`[https://itunes.apple.com/search?term=$](https://itunes.apple.com/search?term=$){encodeURIComponent(term)}&media=music&entity=song&country=TH&limit=8`)
           .catch(() => ({ results: [] }))
       )
     );
@@ -564,7 +565,7 @@ async function searchItunesMusic() {
   if (st) st.textContent = 'กำลังค้นหาเพลง...';
   if (list) list.innerHTML = '';
   try {
-    const json = await fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=15`);
+    const json = await fetchItunesSafe(`[https://itunes.apple.com/search?term=$](https://itunes.apple.com/search?term=$){encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=15`);
     const tracks = (json.results || []).filter(t => t.previewUrl);
     if (!tracks.length) {
       if (st) st.textContent = 'ไม่พบเพลงที่ค้นหา ลองพิมพ์ชื่อเพลงหรือชื่อศิลปินอื่นดูครับ';
@@ -637,7 +638,6 @@ function showToast(title, body, onClick) {
   setTimeout(() => item.remove(), 4500);
 }
 
-/* ---------- ระบบแจ้งเตือนรวม (Activity Center + Missed Alerts) ---------- */
 let lastNotifyAt = localStorage.getItem('nu_last_notify_at') || new Date(Date.now() - 60000).toISOString();
 let lastActSeenAt = localStorage.getItem('nu_act_seen_at') || new Date(0).toISOString();
 let actUnreadCount = 0;
@@ -1000,11 +1000,10 @@ async function go(v) {
   ({auth: authView, profile: () => profileView(false), swipe: swipeView, schedule: scheduleView, feed: () => feedView(feedTab), chats: chatsView})[v]();
 }
 
-/* ---------- ล็อกอินด้วย OTP (@nu.ac.th) ---------- */
 function authView(step = 1, msg = '') {
   app.innerHTML = `<div style="height:8vh"></div>
-  <div style="font-size:40px;font-weight:700;color:#FB923C">NU Meet</div>
-  <p style="font-size:18px;margin:0 0 10px;color:#D1D5DB">เจอเพื่อนที่ใช่ ในที่ที่คุณชอบ</p>` +
+  <div style="font-size:38px;font-weight:700;color:var(--accent)">NU Meet</div>
+  <p style="font-size:17px;margin:0 0 10px;color:#D1D5DB">เจอเพื่อนที่ใช่ ในที่ที่คุณชอบ</p>` +
   (step == 1
     ? `<label>อีเมลมหาวิทยาลัย<input id="em" class="i" type="email" autocomplete="email" placeholder="name@nu.ac.th" value="${esc(email)}"></label>
        <button class="b" onclick="sendCode()">ส่งรหัสยืนยัน</button>`
@@ -1029,7 +1028,6 @@ async function verify() {
   if (error) { $('#msg').textContent = 'รหัสไม่ถูกต้องหรือหมดอายุ: ' + error.message; if (_b) { _b.disabled = false; _b.classList.remove('busy'); } }
 }
 
-/* ---------- บล็อก & รายงาน ---------- */
 async function blockOrReportUser(targetId, targetName) {
   const reason = prompt(`ต้องการบล็อก "${targetName}" ใช่ไหม?\n\nพิมพ์เหตุผลหากต้องการรายงานด้วย (หรือปล่อยว่างแล้วกด OK เพื่อบล็อกอย่างเดียว):`);
   if (reason === null) return;
@@ -1041,13 +1039,12 @@ async function blockOrReportUser(targetId, targetName) {
   go('chats');
 }
 
-/* ---------- ส่องโปรไฟล์เพื่อน ---------- */
 async function viewUserProfile(targetId) {
   if (!targetId) return;
   if (targetId === me.id) return go('profile');
   if (blockedSet.has(targetId)) return alert('ไม่สามารถดูโปรไฟล์ผู้ใช้นี้ได้');
   closeStoryViewer();
-  app.innerHTML = `<button class="g" onclick="go('feed')">‹ กลับ</button><p class="mut">กำลังโหลดโปรไฟล์...</p>`;
+  app.innerHTML = `<button class="g" style="align-self:flex-start" onclick="go('feed')">‹ กลับ</button><p class="mut">กำลังโหลดโปรไฟล์...</p>`;
   const [a, b] = [me.id, targetId].sort();
   const [rProf, rPl, rUp, rPosts, rMatch, rLike] = await Promise.all([
     sb.from('profiles').select('*').eq('id', targetId).maybeSingle(),
@@ -1058,7 +1055,7 @@ async function viewUserProfile(targetId) {
     sb.from('swipes').select('liked').eq('swiper_id', me.id).eq('target_id', targetId).maybeSingle()
   ]);
   const p = rProf.data;
-  if (!p) return (app.innerHTML = `<button class="g" onclick="go('feed')">‹ กลับ</button><p class="mut">ไม่พบโปรไฟล์นี้</p>`);
+  if (!p) return (app.innerHTML = `<button class="g" style="align-self:flex-start" onclick="go('feed')">‹ กลับ</button><p class="mut">ไม่พบโปรไฟล์นี้</p>`);
   const plMap = new Map((rPl.data || []).map(x => [x.id, x]));
   const theirPlaces = (rUp.data || []).map(x => plMap.get(x.place_id)).filter(Boolean);
   viewPostsCache = (rPosts.data || []).filter(pt => pt.user_id === targetId);
@@ -1069,25 +1066,33 @@ async function viewUserProfile(targetId) {
     <button class="g" style="min-height:36px;padding:0 12px" onclick="go('feed')">‹ กลับ</button>
     <button class="g" style="min-height:36px;padding:0 12px;font-size:12px;color:#F87171" onclick="blockOrReportUser('${p.id}','${esc(p.display_name)}')">🚫 บล็อก/รายงาน</button>
   </div>
-  <div class="ig-head ${p.equipped_effect && p.equipped_effect !== 'effect_none' ? 'has-fx' : ''}">
+  <div class="pf-box ${p.equipped_effect && p.equipped_effect !== 'effect_none' ? 'has-fx' : ''}">
     <div class="pf-fx-layer ${esc(p.equipped_effect || 'effect_none')}"></div>
-    <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
-      <img class="ig-av" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}">
+    <div class="pf-row">
+      <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
+        <img class="pf-av" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}">
+      </div>
+      <div class="pf-meta">
+        <div class="pf-name-line">
+          <span class="pf-name">${esc(p.display_name)}</span>
+          <span class="coin-pill">🪙 ${p.points || 0}</span>
+        </div>
+        <div class="pf-sub">${esc(p.faculty || '')} ${p.study_year ? '• ปี ' + p.study_year : ''}</div>
+        <div class="pf-sub" style="font-size:12px">${viewPostsCache.length} โพสต์ • ${theirPlaces.length} สถานที่</div>
+      </div>
     </div>
-    <div class="ig-info">
-      <div class="ig-name"><span>${esc(p.display_name)}</span><span class="coin-pill">🪙 ${p.points || 0}</span></div>
-      <div class="ig-stats"><span><b>${viewPostsCache.length}</b> โพสต์</span><span><b>${theirPlaces.length}</b> สถานที่</span></div>
-      <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
+    ${p.bio ? `<p class="pf-bio">${esc(p.bio)}</p>` : ''}
+    ${renderProfileMusicBar(p)}
+    <div class="pf-btns">
+      ${matchRow ? `<button class="b" style="min-height:38px" onclick="openChatWithPeer('${p.id}','${esc(p.display_name)}')">💬 แชทเลย</button>` : iLiked ? `<button class="g" disabled style="min-height:38px;opacity:0.6">♥ ถูกใจแล้ว</button>` : `<button class="b" style="min-height:38px" onclick="likeUserAndRefresh('${p.id}')">♥ ถูกใจ / ทักทาย</button>`}
+      <button class="g" style="min-height:38px" onclick="go('feed')">ดูฟีดต่อ</button>
     </div>
   </div>
-  ${renderProfileMusicBar(p)}
-  <div class="ig-btns">
-    ${matchRow ? `<button class="b" style="min-height:38px" onclick="openChatWithPeer('${p.id}','${esc(p.display_name)}')">💬 แชทเลย</button>` : iLiked ? `<button class="ig-btn" disabled style="opacity:0.6">♥ ถูกใจแล้ว</button>` : `<button class="b" style="min-height:38px" onclick="likeUserAndRefresh('${p.id}')">♥ ถูกใจ / ทักทาย</button>`}
-    <button class="ig-btn" onclick="go('feed')">ดูฟีดต่อ</button>
-  </div>
-  ${theirPlaces.length ? `<div class="hl-row">${theirPlaces.map(x => `<div class="hl-item"><div class="hl-ring">${esc(x.icon || '📍')}</div><div class="hl-lbl">${esc(x.name)}</div></div>`).join('')}</div>` : ''}
-  <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์ของ ${esc(p.display_name)}</div></div>
-  ${viewPostsCache.length ? `<div class="ig-grid">${viewPostsCache.map((pt, idx) => `<div class="ig-tile" onclick="openPostModal(${idx}, true)">${pt.image_url ? `<img src="${esc(pt.image_url)}" alt="">` : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}</div>`).join('')}</div>` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์</p>'}`;
+  ${theirPlaces.length ? `<div style="display:flex;flex-direction:column;gap:8px"><div class="mut" style="font-weight:700">สถานที่ที่ชอบไป</div><div class="chips">${theirPlaces.map(x => `<span class="c" style="cursor:default">${esc(x.icon || '📍')} ${esc(x.name)}</span>`).join('')}</div></div>` : ''}
+  <div>
+    <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์</div></div>
+    ${viewPostsCache.length ? `<div class="ig-grid">${viewPostsCache.map((pt, idx) => `<div class="ig-tile" onclick="openPostModal(${idx}, true)">${pt.image_url ? `<img src="${esc(pt.image_url)}" alt="">` : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}</div>`).join('')}</div>` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์</p>'}
+  </div>`;
 }
 async function likeUserAndRefresh(targetId) {
   await sb.from('swipes').upsert({ swiper_id: me.id, target_id: targetId, liked: true });
@@ -1097,7 +1102,6 @@ async function likeUserAndRefresh(targetId) {
   deck = []; deckRaw = []; viewUserProfile(targetId);
 }
 
-/* ---------- Stories ---------- */
 function stopStoryCamera() {
   if (camStream) {
     camStream.getTracks().forEach(t => t.stop());
@@ -1287,7 +1291,6 @@ function nextStory(gIdx, iIdx) { const grp = storyGroups[gIdx]; if (grp && iIdx 
 function prevStory(gIdx, iIdx) { if (iIdx > 0) openStoryViewer(gIdx, iIdx - 1); else if (gIdx > 0) openStoryViewer(gIdx - 1, storyGroups[gIdx - 1].items.length - 1); else openStoryViewer(0, 0); }
 async function deleteStory(storyId) { if (confirm('ลบ Story นี้ใช่ไหม?')) { closeStoryViewer(); await sb.from('stories').delete().eq('id', storyId); feedView(feedTab); } }
 
-/* ---------- ตารางเรียน ---------- */
 async function scheduleView() {
   app.innerHTML = '<h2>ตารางเรียน & เพื่อนร่วมคลาส</h2><p class="mut">กำลังตรวจสอบตารางเรียน...</p>';
   const [rProf, rEnr, rCls] = await Promise.all([
@@ -1306,16 +1309,16 @@ async function scheduleView() {
   <div class="card"><div class="cb">
     <div class="line"><h3 style="margin:0">📸 รูปตารางเรียน (จาก Reg มน.)</h3><label class="g" style="display:inline-flex;align-items:center;cursor:pointer;margin:0;min-height:36px;padding:0 12px;font-size:13px">${schedUrl ? 'เปลี่ยนรูป' : '+ อัปโหลดรูป'}<input type="file" accept="image/*" hidden onchange="uploadScheduleImg(this)"></label></div>
     <p class="mut">เก็บไว้ดูส่วนตัวบนแอป ไม่แสดงต่อสาธารณะ</p>
-    ${schedUrl ? `<img src="${esc(schedUrl)}" alt="ตารางเรียน" style="width:100%;border-radius:12px;border:1px solid #2A3038;cursor:pointer" onclick="window.open('${esc(schedUrl)}','_blank')">` : `<div class="sched-box"><p class="mut">ยังไม่ได้อัปโหลดรูปตารางเรียน</p></div>`}
+    ${schedUrl ? `<img src="${esc(schedUrl)}" alt="ตารางเรียน" style="width:100%;border-radius:12px;border:1px solid var(--border);cursor:pointer" onclick="window.open('${esc(schedUrl)}','_blank')">` : `<div class="sched-box"><p class="mut">ยังไม่ได้อัปโหลดรูปตารางเรียน</p></div>`}
   </div></div>
   <div class="card"><div class="cb">
     <h3 style="margin:0">📘 รายวิชาที่ลงทะเบียน (${myCourses.length} วิชา)</h3>
     ${myCourses.length ? myCourses.map(e => {
       const dayStr = e.day_of_week ? ` • วัน${DAYS_TH[e.day_of_week]}` : '', timeStr = (e.start_time && e.end_time) ? ` (${e.start_time.slice(0,5)}-${e.end_time.slice(0,5)})` : '';
-      return `<div class="line" style="background:#1A2027;padding:10px 12px;border-radius:12px"><div><div style="font-weight:700;color:#fff;font-size:15px">${esc(e.course_code)} <span class="t" style="margin-left:4px">เซค ${esc(e.section)}</span></div>${dayStr ? `<div class="mut" style="font-size:12px;margin-top:2px">${dayStr}${timeStr}</div>` : ''}</div><button class="g" style="min-height:32px;padding:0 10px;font-size:12px;color:#F87171" onclick="delScheduleCourse(${e.id})">ลบ</button></div>`;
+      return `<div class="line" style="background:var(--card-soft);padding:10px 12px;border-radius:12px"><div><div style="font-weight:700;color:#fff;font-size:15px">${esc(e.course_code)} <span class="t" style="margin-left:4px">เซค ${esc(e.section)}</span></div>${dayStr ? `<div class="mut" style="font-size:12px;margin-top:2px">${dayStr}${timeStr}</div>` : ''}</div><button class="g" style="min-height:32px;padding:0 10px;font-size:12px;color:#F87171" onclick="delScheduleCourse(${e.id})">ลบ</button></div>`;
     }).join('') : '<p class="mut">ยังไม่มีรายวิชา</p>'}
     ${busyDays.size ? `<div style="margin-top:4px"><div class="mut" style="font-size:12px;margin-bottom:6px">สรุปวันเรียน/วันว่าง (จ.-ศ.):</div><div class="chips">${[1,2,3,4,5].map(d => busyDays.has(d) ? `<span class="day-pill">📚 ${DAYS_TH[d]}</span>` : `<span class="day-pill free">✨ ว่างวัน${DAYS_TH[d]}</span>`).join('')}</div></div>` : ''}
-    <div style="border-top:1px solid #232931;padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px">
+    <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px">
       <div class="mut" style="font-weight:600;color:#D1D5DB">เพิ่มรายวิชา</div>
       <div class="send"><input id="sc-code" class="i" placeholder="รหัสวิชา เช่น 261101" maxlength="10"><input id="sc-sec" class="i" style="max-width:78px" placeholder="เซค 1" maxlength="5"></div>
       <div class="send"><select id="sc-day" class="i" style="font-size:13px"><option value="">วันเรียน (ไม่บังคับ)</option><option value="1">จันทร์</option><option value="2">อังคาร</option><option value="3">พุธ</option><option value="4">พฤหัสบดี</option><option value="5">ศุกร์</option><option value="6">เสาร์</option><option value="7">อาทิตย์</option></select><input id="sc-start" class="i" type="time" style="max-width:110px;font-size:13px"><input id="sc-end" class="i" type="time" style="max-width:110px;font-size:13px"></div>
@@ -1332,7 +1335,7 @@ async function scheduleView() {
           <img class="av-sm" src="${esc(pr.avatar_url || '')}" alt="" style="${pr.avatar_url ? '' : 'opacity:0.4'}">
           <div style="min-width:0"><div style="font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pr.display_name)}</div><div class="mut" style="font-size:12px">${esc(pr.faculty || '')} ${pr.study_year ? 'ปี ' + pr.study_year : ''}</div><div style="margin-top:4px">${pr.same_section ? `<span class="t">✅ เรียนเซคเดียวกัน (${esc(pr.their_section)})</span>` : `<span class="t blue">วิชาเดียวกัน (เซค ${esc(pr.their_section)})</span>`}</div></div>
         </div>
-        <div style="flex-shrink:0">${pr.is_matched ? `<button class="b" style="min-height:36px;padding:0 12px;font-size:13px" onclick="openChatWithPeer('${pr.peer_id}','${esc(pr.display_name)}')">💬 แชท</button>` : pr.i_liked ? `<button class="g" disabled style="min-height:36px;padding:0 10px;font-size:12px">♥ แล้ว</button>` : `<button class="g" style="min-height:36px;padding:0 12px;font-size:13px;border-color:#C2410C;color:#FDBA74" onclick="likeFromSchedule('${pr.peer_id}')">👋 ทัก</button>`}</div>
+        <div style="flex-shrink:0">${pr.is_matched ? `<button class="b" style="min-height:36px;padding:0 12px;font-size:13px" onclick="openChatWithPeer('${pr.peer_id}','${esc(pr.display_name)}')">💬 แชท</button>` : pr.i_liked ? `<button class="g" disabled style="min-height:36px;padding:0 10px;font-size:12px">♥ แล้ว</button>` : `<button class="g" style="min-height:36px;padding:0 12px;font-size:13px;border-color:var(--accent);color:#FDBA74" onclick="likeFromSchedule('${pr.peer_id}')">👋 ทัก</button>`}</div>
       </div>`).join('')}</div>
     </div></div>`).join('')}`;
 }
@@ -1377,7 +1380,6 @@ async function openChatWithPeer(peerId, peerName) {
   openChat(data.id, 0);
 }
 
-/* ---------- ฟีด / กระทู้ / เช็กอิน ---------- */
 function formatRemaining(targetIso) {
   const diffMs = new Date(targetIso).getTime() - Date.now();
   if (diffMs <= 0) return 'หมดอายุแล้ว';
@@ -1386,10 +1388,10 @@ function formatRemaining(targetIso) {
 }
 async function loadStoryBarHtml() {
   await sb.rpc('cleanup_expired_stories');
-  const [{ data: myProf }, { data: rawStories }] = await Promise.all([
-    sb.from('profiles').select('display_name, avatar_url').eq('id', me.id).maybeSingle(),
-    sb.from('stories').select('*, profiles!user_id(display_name, avatar_url)').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: true })
-  ]);
+  const { data: rawStories } = await sb.from('stories')
+    .select('*, profiles!user_id(display_name, avatar_url)')
+    .gt('expires_at', new Date().toISOString())
+    .order('created_at', { ascending: true });
   const map = new Map();
   for (const s of (rawStories || [])) {
     if (blockedSet.has(s.user_id)) continue;
@@ -1397,18 +1399,21 @@ async function loadStoryBarHtml() {
     map.get(s.user_id).items.push(s);
   }
   storyGroups = [...map.values()];
-  return `<div class="st-bar">
-    <div class="st-item" onclick="openAddStoryModal()"><div class="st-ring add"><img src="${esc(myProf?.avatar_url || '')}" alt="" style="${myProf?.avatar_url ? '' : 'opacity:0.35'}"></div><div class="st-plus">+</div><div class="st-name">ลง Story</div></div>
-    ${storyGroups.map((g, idx) => `<div class="st-item" onclick="openStoryViewer(${idx}, 0)"><div class="st-ring"><img src="${esc(g.avatar_url || '')}" alt="" style="${g.avatar_url ? '' : 'opacity:0.4'}"></div><div class="st-name">${g.user_id === me.id ? 'Story ของฉัน' : esc(g.display_name)}</div></div>`).join('')}
+  return `<div class="live-bar">
+    <div class="live-pill add" onclick="openAddStoryModal()">+ ลง Story</div>
+    ${storyGroups.map((g, idx) => `<div class="live-pill" onclick="openStoryViewer(${idx}, 0)">
+      <img src="${esc(g.avatar_url || '')}" alt="" style="${g.avatar_url ? '' : 'opacity:0.4'}">
+      <span><b>${g.user_id === me.id ? 'Story ของฉัน' : esc(g.display_name)}</b></span>
+    </div>`).join('')}
   </div>`;
 }
 async function feedView(tab = 'photos') {
   feedTab = tab;
-  const feedHeadHtml = `<div class="line"><h2 style="margin:0">ฟีดชาว มน.</h2><button type="button" class="g bell-btn" onclick="openActivityModal()">🔔<span class="bell-dot"></span></button></div>`;
+  const feedHeadHtml = `<div class="line"><h2>ฟีดชาว มน.</h2><button type="button" class="g bell-btn" onclick="openActivityModal()">🔔<span class="bell-dot"></span></button></div>`;
   app.innerHTML = `${feedHeadHtml}<p class="mut">กำลังโหลด...</p>`;
   setActivityBadge(actUnreadCount);
   const storyBarHtml = await loadStoryBarHtml();
-  const segHtml = `<div class="seg"><button class="${tab === 'photos' ? 'on' : ''}" onclick="feedView('photos')">🖼️ ฟีด</button><button class="${tab === 'threads' ? 'on' : ''}" onclick="feedView('threads')">💬 กระทู้</button><button class="${tab === 'checkins' ? 'on' : ''}" onclick="feedView('checkins')">📍 เช็กอิน</button></div>`;
+  const segHtml = `<div class="seg"><button class="${tab === 'photos' ? 'on' : ''}" onclick="feedView('photos')">ฟีดทั้งหมด</button><button class="${tab === 'threads' ? 'on' : ''}" onclick="feedView('threads')">กระทู้ถาม-ตอบ</button><button class="${tab === 'checkins' ? 'on' : ''}" onclick="feedView('checkins')">เช็กอินสด</button></div>`;
 
   if (tab === 'checkins') {
     await sb.rpc('cleanup_expired_checkins');
@@ -1429,9 +1434,9 @@ async function feedView(tab = 'photos') {
     ${filtered.length ? filtered.map(ck => {
       const u = ck.profiles || {};
       return `<div class="card"><div class="cb">
-        <div class="line"><div class="clickable" style="display:flex;align-items:center;gap:10px" onclick="viewUserProfile('${ck.user_id}')"><img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:12px">${esc(u.faculty || '')}</div></div></div>${ck.user_id === me.id ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delCheckin(${ck.id})">ลบ</button>` : `<button class="g" style="min-height:32px;padding:0 12px;font-size:12px;color:#FDBA74;border-color:#C2410C" onclick="viewUserProfile('${ck.user_id}')">ดูโปรไฟล์ ›</button>`}</div>
+        <div class="line"><div class="clickable" style="display:flex;align-items:center;gap:10px" onclick="viewUserProfile('${ck.user_id}')"><img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:12px">${esc(u.faculty || '')}</div></div></div>${ck.user_id === me.id ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delCheckin(${ck.id})">ลบ</button>` : `<button class="g" style="min-height:32px;padding:0 12px;font-size:12px" onclick="viewUserProfile('${ck.user_id}')">ดูโปรไฟล์ ›</button>`}</div>
         <div class="line"><span class="t">${esc(ck.place_name)}</span><span class="t warn">⏳ ${formatRemaining(ck.expires_at)}</span></div>
-        <div style="font-size:15px;color:#fff;font-weight:600">${esc(ck.activity)}</div>
+        <div style="font-size:14.5px;color:#fff;font-weight:600">${esc(ck.activity)}</div>
       </div></div>`;
     }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีใครเช็กอินตอนนี้</p>'}`;
     setActivityBadge(actUnreadCount);
@@ -1456,9 +1461,9 @@ async function feedView(tab = 'photos') {
       const u = th.profiles || {}, replyCount = (th.thread_replies || []).length, expIso = new Date(new Date(th.last_activity_at).getTime() + 12 * 3600 * 1000).toISOString();
       return `<div class="card thread-card" onclick="openThread(${th.id})"><div class="cb">
         <div class="line"><span class="t blue">${esc(th.category || 'ทั่วไป')}</span><span class="t warn">⏳ ${formatRemaining(expIso)}</span></div>
-        <div style="font-size:17px;font-weight:700;color:#fff;line-height:1.4">${esc(th.title)}</div>
-        ${th.body ? `<p class="mut" style="color:#D1D5DB;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(th.body)}</p>` : ''}
-        <div class="line" style="border-top:1px solid #232931;padding-top:8px;margin-top:2px"><div style="display:flex;align-items:center;gap:8px"><img class="av-sm" style="width:26px;height:26px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><span class="mut" style="font-size:12px">${esc(u.display_name || 'นิสิต')}</span></div><span style="font-size:13px;font-weight:600;color:#FDBA74">💬 ${replyCount} ความคิดเห็น ›</span></div>
+        <div style="font-size:16.5px;font-weight:700;color:#fff;line-height:1.4">${esc(th.title)}</div>
+        ${th.body ? `<p class="mut" style="color:#CBD5E1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(th.body)}</p>` : ''}
+        <div class="line" style="border-top:1px solid var(--border);padding-top:8px;margin-top:2px"><div style="display:flex;align-items:center;gap:8px"><img class="av-sm" style="width:26px;height:26px;border-radius:8px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><span class="mut" style="font-size:12px">${esc(u.display_name || 'นิสิต')}</span></div><span style="font-size:13px;font-weight:600;color:var(--accent)">💬 ${replyCount} ความคิดเห็น ›</span></div>
       </div></div>`;
     }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีกระทู้สอบถาม</p>'}`;
     setActivityBadge(actUnreadCount);
@@ -1487,9 +1492,9 @@ async function feedView(tab = 'photos') {
     return `<div class="card"><div class="cb">
       <div class="line"><div class="clickable" style="display:flex;align-items:center;gap:10px" onclick="viewUserProfile('${pt.user_id}')"><img class="av-sm" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-weight:700;font-size:14px;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:12px">${esc(u.faculty || '')} • ${timeStr}</div></div></div>${pt.user_id === me.id ? `<button class="g" style="min-height:30px;padding:0 10px;font-size:12px;color:#F87171" onclick="delPost(${pt.id}, false)">ลบ</button>` : ''}</div>
       ${pt.place_name ? `<div><span class="t">${esc(pt.place_name)}</span></div>` : ''}
-      ${pt.caption ? `<p style="margin:0;white-space:pre-wrap;line-height:1.5;font-size:14px">${esc(pt.caption)}</p>` : ''}
+      ${pt.caption ? `<p style="margin:0;white-space:pre-wrap;line-height:1.55;font-size:14.5px;color:#E2E8F0">${esc(pt.caption)}</p>` : ''}
       ${pt.image_url ? `<img class="post-img" src="${esc(pt.image_url)}" alt="">` : ''}
-      <div class="post-acts"><button class="act-btn ${likedMe ? 'liked' : ''}" onclick="toggleLike(${pt.id})">${likedMe ? '❤️' : '🤍'} ${likes.length}</button><button class="act-btn" onclick="toggleComments(${pt.id})">💬 ${cmts.length} คอมเมนต์</button></div>
+      <div class="post-acts"><button class="act-btn ${likedMe ? 'liked' : ''}" onclick="toggleLike(${pt.id})">♥ ${likes.length}</button><button class="act-btn" onclick="toggleComments(${pt.id})">💬 ${cmts.length} คอมเมนต์</button></div>
       <div id="cmts-${pt.id}" class="cmt-box" style="display:${cmts.length ? 'flex' : 'none'}">
         ${cmts.map(cm => `<div class="cmt-row"><div><b class="clickable" style="color:#fff" onclick="viewUserProfile('${cm.user_id}')">${esc(cm.profiles?.display_name || 'นิสิต')}</b> <span style="color:#E5E7EB">${esc(cm.body)}</span></div>${cm.user_id === me.id ? `<button style="border:0;background:none;color:#F87171;font-size:11px;cursor:pointer" onclick="delComment(${cm.id})">ลบ</button>` : ''}</div>`).join('')}
         <div class="send"><input id="cmt-in-${pt.id}" class="i" style="height:38px;font-size:14px" maxlength="300" placeholder="เขียนคอมเมนต์..." onkeydown="if(event.key==='Enter')addComment(${pt.id})"><button class="b" style="min-height:38px;padding:0 12px;font-size:13px" onclick="addComment(${pt.id})">ส่ง</button></div>
@@ -1505,7 +1510,7 @@ async function toggleLike(postId) {
   else await sb.from('post_likes').insert({ post_id: postId, user_id: me.id });
   if (btn) {
     const count = parseInt(btn.textContent.replace(/\D/g, ''), 10) || 0, next = isLiked ? Math.max(0, count - 1) : count + 1;
-    btn.classList.toggle('liked', !isLiked); btn.textContent = `${!isLiked ? '❤️' : '🤍'} ${next}`;
+    btn.classList.toggle('liked', !isLiked); btn.textContent = `♥ ${next}`;
   }
 }
 function toggleComments(postId) { const el = $(`#cmts-${postId}`); if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none'; }
@@ -1549,26 +1554,26 @@ async function createThread() {
   feedView('threads');
 }
 async function openThread(threadId) {
-  app.innerHTML = `<button class="g" onclick="feedView('threads')">‹ กลับหน้ากระทู้</button><p class="mut">กำลังโหลด...</p>`;
+  app.innerHTML = `<button class="g" style="align-self:flex-start" onclick="feedView('threads')">‹ กลับหน้ากระทู้</button><p class="mut">กำลังโหลด...</p>`;
   const [rTh, rRep] = await Promise.all([
     sb.from('threads').select('*, profiles!user_id(display_name, faculty, avatar_url)').eq('id', threadId).maybeSingle(),
     sb.from('thread_replies').select('*, profiles!user_id(display_name, faculty, avatar_url)').eq('thread_id', threadId).order('created_at', { ascending: true })
   ]);
   const th = rTh.data;
-  if (!th) return (app.innerHTML = `<button class="g" onclick="feedView('threads')">‹ กลับ</button><p class="mut">กระทู้หมดอายุ 12 ชม. แล้ว</p>`);
+  if (!th) return (app.innerHTML = `<button class="g" style="align-self:flex-start" onclick="feedView('threads')">‹ กลับ</button><p class="mut">กระทู้หมดอายุ 12 ชม. แล้ว</p>`);
   const u = th.profiles || {}, replies = rRep.data || [], expIso = new Date(new Date(th.last_activity_at).getTime() + 12 * 3600 * 1000).toISOString();
   app.innerHTML = `
   <div class="line"><button class="g" style="min-height:36px;padding:0 12px" onclick="feedView('threads')">‹ กลับ</button>${th.user_id === me.id ? `<button class="g" style="min-height:36px;padding:0 12px;color:#F87171" onclick="delThread(${th.id})">ลบกระทู้</button>` : ''}</div>
   <div class="card"><div class="cb">
     <div class="line"><span class="t blue">${esc(th.category || 'ทั่วไป')}</span><span class="t warn">⏳ ${formatRemaining(expIso)}</span></div>
-    <div style="font-size:19px;font-weight:700;color:#fff;line-height:1.4">${esc(th.title)}</div>
+    <div style="font-size:18px;font-weight:700;color:#fff;line-height:1.4">${esc(th.title)}</div>
     ${th.body ? `<p style="margin:0;white-space:pre-wrap;line-height:1.55;font-size:14px;color:#E5E7EB">${esc(th.body)}</p>` : ''}
-    <div class="clickable" style="display:flex;align-items:center;gap:10px;border-top:1px solid #232931;padding-top:10px;margin-top:4px" onclick="viewUserProfile('${th.user_id}')"><img class="av-sm" style="width:32px;height:32px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-size:13px;font-weight:700;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:11px">${esc(u.faculty || '')}</div></div></div>
+    <div class="clickable" style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding-top:10px;margin-top:4px" onclick="viewUserProfile('${th.user_id}')"><img class="av-sm" style="width:32px;height:32px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><div><div style="font-size:13px;font-weight:700;color:#fff">${esc(u.display_name || 'นิสิต')}</div><div class="mut" style="font-size:11px">${esc(u.faculty || '')}</div></div></div>
   </div></div>
   <div class="line"><h3 style="margin:0">💬 ความคิดเห็น (${replies.length})</h3><span class="mut" style="font-size:11px">ตอบกลับเพื่อต่ออายุอีก 12 ชม.</span></div>
   <div id="rp-list" style="display:flex;flex-direction:column;gap:8px">${replies.map(rp => {
     const ru = rp.profiles || {};
-    return `<div class="reply-item"><div class="line"><div class="clickable" style="display:flex;align-items:center;gap:8px" onclick="viewUserProfile('${rp.user_id}')"><img class="av-sm" style="width:24px;height:24px" src="${esc(ru.avatar_url || '')}" alt="" style="${ru.avatar_url ? '' : 'opacity:0.4'}"><span style="font-size:13px;font-weight:700;color:#fff">${esc(ru.display_name || 'นิสิต')}</span></div>${rp.user_id === me.id ? `<button class="g" style="min-height:24px;padding:0 8px;font-size:11px;color:#F87171" onclick="delReply(${rp.id}, ${th.id})">ลบ</button>` : ''}</div><div style="font-size:14px;color:#E5E7EB;white-space:pre-wrap;padding-left:32px">${esc(rp.body)}</div></div>`;
+    return `<div class="reply-item"><div class="line"><div class="clickable" style="display:flex;align-items:center;gap:8px" onclick="viewUserProfile('${rp.user_id}')"><img class="av-sm" style="width:24px;height:24px;border-radius:8px" src="${esc(ru.avatar_url || '')}" alt="" style="${ru.avatar_url ? '' : 'opacity:0.4'}"><span style="font-size:13px;font-weight:700;color:#fff">${esc(ru.display_name || 'นิสิต')}</span></div>${rp.user_id === me.id ? `<button class="g" style="min-height:24px;padding:0 8px;font-size:11px;color:#F87171" onclick="delReply(${rp.id}, ${th.id})">ลบ</button>` : ''}</div><div style="font-size:14px;color:#E5E7EB;white-space:pre-wrap;padding-left:32px">${esc(rp.body)}</div></div>`;
   }).join('')}</div>
   <div class="send" style="margin-top:6px"><input id="rp-tx" class="i" maxlength="500" placeholder="พิมพ์คำตอบ..." onkeydown="if(event.key==='Enter')sendReply(${th.id})"><button class="b" id="btn-rp" onclick="sendReply(${th.id})">ตอบ</button></div>`;
 }
@@ -1581,7 +1586,7 @@ async function sendReply(threadId) {
   const list = $('#rp-list'), ru = rp.profiles || {};
   if (list) {
     const item = document.createElement('div'); item.className = 'reply-item';
-    item.innerHTML = `<div class="line"><div class="clickable" style="display:flex;align-items:center;gap:8px" onclick="viewUserProfile('${rp.user_id}')"><img class="av-sm" style="width:24px;height:24px" src="${esc(ru.avatar_url || '')}" alt="" style="${ru.avatar_url ? '' : 'opacity:0.4'}"><span style="font-size:13px;font-weight:700;color:#fff">${esc(ru.display_name || 'นิสิต')}</span></div><button class="g" style="min-height:24px;padding:0 8px;font-size:11px;color:#F87171" onclick="delReply(${rp.id}, ${threadId})">ลบ</button></div><div style="font-size:14px;color:#E5E7EB;white-space:pre-wrap;padding-left:32px">${esc(rp.body)}</div>`;
+    item.innerHTML = `<div class="line"><div class="clickable" style="display:flex;align-items:center;gap:8px" onclick="viewUserProfile('${rp.user_id}')"><img class="av-sm" style="width:24px;height:24px;border-radius:8px" src="${esc(ru.avatar_url || '')}" alt="" style="${ru.avatar_url ? '' : 'opacity:0.4'}"><span style="font-size:13px;font-weight:700;color:#fff">${esc(ru.display_name || 'นิสิต')}</span></div><button class="g" style="min-height:24px;padding:0 8px;font-size:11px;color:#F87171" onclick="delReply(${rp.id}, ${threadId})">ลบ</button></div><div style="font-size:14px;color:#E5E7EB;white-space:pre-wrap;padding-left:32px">${esc(rp.body)}</div>`;
     list.appendChild(item);
   }
 }
@@ -1605,7 +1610,6 @@ async function createPost() {
 }
 async function delPost(id, fromProfile = false) { if (confirm('ลบโพสต์นี้ใช่ไหม?')) { closePostModal(); await sb.from('posts').delete().eq('id', id); fromProfile ? profileView(false) : feedView('photos'); } }
 
-/* ---------- โปรไฟล์ของฉัน ---------- */
 async function profileView(editMode = false) {
   app.innerHTML = '<p class="mut">กำลังโหลดโปรไฟล์...</p>';
   const [r1, r2, r3, r4, r5, r6, r7] = await Promise.all([
@@ -1628,40 +1632,60 @@ async function profileView(editMode = false) {
     const myPlaces = pl.filter(x => mine.has(x.id));
     if (myStories.length) storyGroups = [{ user_id: me.id, display_name: p.display_name, avatar_url: p.avatar_url, items: myStories }];
     app.innerHTML = `
-    <div class="ig-head ${p.equipped_effect && p.equipped_effect !== 'effect_none' ? 'has-fx' : ''}">
+    <div class="line">
+      <h2>โปรไฟล์</h2>
+      <button type="button" class="g bell-btn" onclick="openActivityModal()">🔔<span class="bell-dot"></span></button>
+    </div>
+
+    <div class="pf-box ${p.equipped_effect && p.equipped_effect !== 'effect_none' ? 'has-fx' : ''}">
       <div class="pf-fx-layer ${esc(p.equipped_effect || 'effect_none')}"></div>
-      <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
-        <img class="ig-av ${myStories.length ? 'has-st' : ''}" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}" ${myStories.length ? 'onclick="openStoryViewer(0, 0)"' : ''}>
-      </div>
-      <div class="ig-info">
-        <div class="ig-name">
-          <span>${esc(p.display_name)}</span>
-          <span class="coin-pill">🪙 <span id="my-coin-count">${p.points || 0}</span></span>
+      <div class="pf-row">
+        <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
+          <img class="pf-av ${myStories.length ? 'has-st' : ''}" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}" ${myStories.length ? 'onclick="openStoryViewer(0, 0)"' : ''}>
         </div>
-        <div class="ig-stats"><span><b>${myPostsCache.length}</b> โพสต์</span><span><b>${myPlaces.length}</b> สถานที่</span><span><b>${matchCount}</b> แมตช์</span></div>
-        <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
+        <div class="pf-meta">
+          <div class="pf-name-line">
+            <span class="pf-name">${esc(p.display_name)}</span>
+            <span class="coin-pill">🪙 <span id="my-coin-count">${p.points || 0}</span></span>
+          </div>
+          <div class="pf-sub">${esc(p.faculty || '')} ${p.study_year ? '• ชั้นปีที่ ' + p.study_year : ''}</div>
+          <div class="pf-sub" style="font-size:12px">${myPostsCache.length} โพสต์ • ${matchCount} แมตช์</div>
+        </div>
+      </div>
+      ${p.bio ? `<p class="pf-bio">${esc(p.bio)}</p>` : ''}
+      ${renderProfileMusicBar(p)}
+      <div class="pf-btns">
+        <button class="g" onclick="profileView(true)">แก้ไขโปรไฟล์</button>
+        <button class="b" onclick="openAddStoryModal()">+ ลง Story</button>
       </div>
     </div>
-    ${renderProfileMusicBar(p)}
-    <div class="ig-btns"><button class="ig-btn" onclick="profileView(true)">แก้ไขโปรไฟล์</button><button class="ig-btn" onclick="openAddStoryModal()">+ ลง Story (24 ชม.)</button></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="game-banner" onclick="openMiniGameModal()">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:#fff">🎮 มินิเกมเก็บแต้ม</div>
-          <div class="mut" style="font-size:11px">เล่น 15 วิ รับแต้ม</div>
-        </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="q-card" onclick="openMiniGameModal()">
+        <div style="font-size:14px;font-weight:700;color:#fff">🎮 มินิเกมเก็บแต้ม</div>
+        <div class="mut" style="font-size:12px">เล่น 15 วิ รับสูงสุด 50 🪙</div>
       </div>
-      <div class="shop-banner" id="open-shop-btn">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:#fff">🛍️ ร้านค้าพรีวิว</div>
-          <div class="mut" style="font-size:11px">กรอบ & เอฟเฟกต์</div>
-        </div>
+      <div class="q-card" id="open-shop-btn">
+        <div style="font-size:14px;font-weight:700;color:#fff">🛍️ ร้านค้าพรีวิว</div>
+        <div class="mut" style="font-size:12px">แต่งกรอบ & ธีมพื้นหลัง</div>
       </div>
     </div>
-    <div class="hl-row">${myPlaces.map(x => `<div class="hl-item"><div class="hl-ring">${esc(x.icon || '📍')}</div><div class="hl-lbl">${esc(x.name)}</div></div>`).join('')}<div class="hl-item" style="cursor:pointer" onclick="profileView(true)"><div class="hl-ring" style="color:#9CA3AF;font-size:24px">+</div><div class="hl-lbl">เพิ่มสถานที่</div></div></div>
-    <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์</div></div>
-    ${myPostsCache.length ? `<div class="ig-grid">${myPostsCache.map((pt, idx) => `<div class="ig-tile" onclick="openPostModal(${idx}, false)">${pt.image_url ? `<img src="${esc(pt.image_url)}" alt="">` : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}</div>`).join('')}</div>` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์</p>'}
-    <button class="g" style="margin-top:16px;color:#F87171" onclick="sb.auth.signOut()">ออกจากระบบ</button>`;
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="mut" style="font-weight:700">สถานที่ที่ชอบไป</div>
+      <div class="chips">
+        ${myPlaces.map(x => `<span class="c" style="cursor:default">${esc(x.icon || '📍')} ${esc(x.name)}</span>`).join('')}
+        <button type="button" class="c" style="border-style:dashed;color:var(--muted)" onclick="profileView(true)">+ เพิ่ม</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์</div></div>
+      ${myPostsCache.length ? `<div class="ig-grid">${myPostsCache.map((pt, idx) => `<div class="ig-tile" onclick="openPostModal(${idx}, false)">${pt.image_url ? `<img src="${esc(pt.image_url)}" alt="">` : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}</div>`).join('')}</div>` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์</p>'}
+    </div>
+
+    <button class="g" style="margin-top:8px;color:#F87171" onclick="sb.auth.signOut()">ออกจากระบบ</button>`;
+    setActivityBadge(actUnreadCount);
     const shopBtn = $('#open-shop-btn');
     if (shopBtn) shopBtn.onclick = () => openShopModal(p);
     return;
@@ -1674,7 +1698,7 @@ async function profileView(editMode = false) {
   <label>คณะ<select id="fc" class="i"><option value="">-- เลือกคณะ --</option>${NU_FACULTIES.map(f => `<option value="${f}" ${p.faculty === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label>
   <label>ชั้นปี<select id="yr" class="i"><option value="">-- เลือกชั้นปี --</option>${[1,2,3,4,5,6].map(y => `<option value="${y}" ${p.study_year == y ? 'selected' : ''}>ปี ${y}</option>`).join('')}</select></label>
   <label>แนะนำตัวสั้นๆ<input id="bio" class="i" maxlength="140" value="${esc(p.bio)}"></label>
-  <div style="margin-top:4px"><label style="margin-bottom:6px">🎵 เพลงประจำโปรไฟล์ (สไตล์ IG)</label><div id="pf-music-slot"></div></div>
+  <div style="margin-top:4px"><label style="margin-bottom:6px">🎵 เพลงประจำโปรไฟล์</label><div id="pf-music-slot"></div></div>
   <div class="line" style="margin-top:8px"><h3 style="margin:0">สถานที่ที่ชอบไป *</h3><span class="mut" id="pl-count">เลือกแล้ว ${mine.size} ที่</span></div>
   <div class="chips">${pl.map(x => `<button type="button" class="c ${mine.has(x.id) ? 'on' : ''}" data-id="${x.id}" onclick="togglePlace(this)">${esc(x.icon || '📍')} ${esc(x.name)}</button>`).join('')}</div>
   <div class="line" style="margin-top:8px"><h3 style="margin:0">ตารางเรียน (${en.length} วิชา)</h3><button type="button" class="g" style="min-height:34px;padding:0 12px;font-size:13px" onclick="go('schedule')">จัดการตารางเรียน ›</button></div>
@@ -1753,7 +1777,6 @@ async function saveProfile(silent) {
   deck = []; deckRaw = []; if (!silent) profileView(false);
 }
 
-/* ---------- ปัดหาเพื่อน + ช่องค้นหา + ตัวกรอง ---------- */
 async function swipeView(forceReload = false) {
   if (!deckRaw.length || forceReload) app.innerHTML = '<div class="card"><div class="ph sk" style="border-radius:0"></div><div class="cb"><div class="sk" style="height:22px;width:55%"></div><div class="sk" style="height:14px;width:85%"></div><div class="sk" style="height:14px;width:40%"></div></div></div>';
   if (!allPlacesCache.length) {
@@ -1799,7 +1822,7 @@ async function swipeView(forceReload = false) {
     const list = (found || []).filter(p => !blockedSet.has(p.id) && (!fFac || p.faculty === fFac) && (!fYear || String(p.study_year) === String(fYear)));
     app.innerHTML = `${filterHtml}
       <div class="line"><h3 style="margin:0">ผลการค้นหา "${esc(q)}"</h3><span class="mut">${list.length} คน</span></div>
-      <div class="search-res">${list.length ? list.map(p => `<div class="card clickable" onclick="viewUserProfile('${p.id}')"><div class="cb" style="padding:12px"><div style="display:flex;align-items:center;gap:12px"><img class="av-sm" style="width:48px;height:48px" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.4'}"><div style="min-width:0;flex:1"><div style="font-weight:700;color:#fff;font-size:15px">${esc(p.display_name)}</div><div class="mut" style="font-size:12px">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div class="mut" style="font-size:12px;color:#D1D5DB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.bio)}</div>` : ''}</div><span style="color:#FDBA74;font-size:13px;font-weight:600">ดูโปรไฟล์ ›</span></div></div></div>`).join('') : '<p class="mut" style="text-align:center;padding:24px 0">ไม่พบนิสิตที่ตรงกับคำค้นหา</p>'}</div>`;
+      <div class="search-res">${list.length ? list.map(p => `<div class="card clickable" onclick="viewUserProfile('${p.id}')"><div class="cb" style="padding:12px"><div style="display:flex;align-items:center;gap:12px"><img class="av-sm" style="width:48px;height:48px" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.4'}"><div style="min-width:0;flex:1"><div style="font-weight:700;color:#fff;font-size:15px">${esc(p.display_name)}</div><div class="mut" style="font-size:12px">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div class="mut" style="font-size:12px;color:#D1D5DB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.bio)}</div>` : ''}</div><span style="color:var(--accent);font-size:13px;font-weight:600">ดูโปรไฟล์ ›</span></div></div></div>`).join('') : '<p class="mut" style="text-align:center;padding:24px 0">ไม่พบนิสิตที่ตรงกับคำค้นหา</p>'}</div>`;
     return;
   }
 
@@ -1836,7 +1859,6 @@ async function swipe(liked) {
   swipeView(false);
 }
 
-/* ---------- แชท ---------- */
 async function chatsView() {
   const { data } = await sb.from('matches').select('*').order('created_at', { ascending: false });
   const ms = (data || []).filter(m => !blockedSet.has(m.user_a === me.id ? m.user_b : m.user_a));
@@ -1844,7 +1866,7 @@ async function chatsView() {
   const { data: ps } = ids.length ? await sb.from('profiles').select('id,display_name').in('id', ids) : { data: [] };
   const nm = Object.fromEntries((ps || []).map(p => [p.id, p.display_name]));
   mpids = ids; mnames = ids.map(i => nm[i] || 'นิสิต');
-  app.innerHTML = `<div class="line"><h2 style="margin:0">แชท</h2><button class="g" style="min-height:36px;padding:0 12px;font-size:13px" onclick="askNotifyPermission()">🔔 เปิดแจ้งเตือน</button></div>` +
+  app.innerHTML = `<div class="line"><h2>แชท</h2><button class="g" style="min-height:36px;padding:0 12px;font-size:13px" onclick="askNotifyPermission()">🔔 เปิดแจ้งเตือน</button></div>` +
     (ms.length ? ms.map((m, i) => `<button class="row" onclick="openChat(${m.id},${i})">${esc(mnames[i])}</button>`).join('') : '<p class="mut">ยังไม่มีแมตช์</p>');
 }
 async function openChat(id, i) {
@@ -1853,7 +1875,7 @@ async function openChat(id, i) {
   app.innerHTML = `
   <div class="line">
     <button class="g" style="min-height:36px;padding:0 12px" onclick="go('chats')">‹ กลับ</button>
-    <h2 class="clickable" style="margin:0;font-size:18px" onclick="viewUserProfile('${peerId}')">${esc(peerName)}</h2>
+    <h2 class="clickable" style="font-size:18px" onclick="viewUserProfile('${peerId}')">${esc(peerName)}</h2>
     <button class="g" style="min-height:36px;padding:0 10px;font-size:12px;color:#F87171" onclick="blockOrReportUser('${peerId}','${esc(peerName)}')">🚫 บล็อก</button>
   </div>
   <div class="msgs" id="ms"></div>
@@ -1870,7 +1892,6 @@ async function openChat(id, i) {
 async function sendIcebreaker(id, text) { const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body: text }); if (error) alert('ส่งไม่สำเร็จ: ' + error.message); }
 async function sendMsg(id) { const t = $('#tx'), body = t.value.trim(); if (!body) return; t.value = ''; const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body }); if (error) alert('ส่งไม่สำเร็จ: ' + error.message); }
 
-/* ---------- ระบบแต้ม & มินิเกมเก็บแต้ม (NU Reflex Tap) ---------- */
 let mgTimer = null, mgSpawnTimer = null, mgTimeLeft = 15, mgScore = 0, mgActiveIdx = -1, mgIsBomb = false, mgRunning = false;
 
 function closeMiniGameModal() {
@@ -1895,7 +1916,7 @@ function openMiniGameModal() {
       <button type="button" class="g" style="min-height:32px;padding:0 12px" onclick="closeMiniGameModal()">✕ ปิด</button>
     </div>
     <p class="mut">แตะไอคอนสีเขียว (🏀 ☕ 📚 ⚡) ให้ไวที่สุดใน 15 วิ! ระวังอย่าแตะระเบิด 💣</p>
-    <div class="line" style="background:#161B20;padding:10px 14px;border-radius:12px;border:1px solid #232931">
+    <div class="line" style="background:var(--card-soft);padding:10px 14px;border-radius:12px;border:1px solid var(--border)">
       <div>⏳ เวลา: <b id="mg-time" style="color:#FBBF24;font-size:18px">15</b> วิ</div>
       <div>🏆 คะแนน: <b id="mg-score" style="color:#34D399;font-size:18px">0</b></div>
     </div>
@@ -1999,7 +2020,6 @@ async function finishMiniGame() {
   if (btn) { btn.disabled = false; btn.textContent = '🔄 เล่นอีกครั้ง'; }
 }
 
-/* ---------- ร้านค้า & พรีวิวของตกแต่งสไตล์ Discord ---------- */
 const SHOP_ITEMS = [
   { id: 'frame_none', category: 'frame', name: 'ไม่ใส่กรอบ', icon: '⭕', cost: 0 },
   { id: 'frame_neon_mint', category: 'frame', name: 'Neon Mint', icon: '💚', cost: 60 },
@@ -2010,6 +2030,7 @@ const SHOP_ITEMS = [
   { id: 'effect_sparkle', category: 'effect', name: 'Sparkle Dust', icon: '✨', cost: 80 },
   { id: 'effect_aurora', category: 'effect', name: 'Aurora Wave', icon: '🌌', cost: 120 },
   { id: 'effect_sakura', category: 'effect', name: 'Sakura Glow', icon: '🌸', cost: 160 },
+  { id: 'theme_dark', category: 'theme', name: 'Obsidian Dark', icon: '🌑', cost: 0 },
   { id: 'theme_prism', category: 'theme', name: 'Prism Blue', icon: '💎', cost: 0 },
   { id: 'theme_lava', category: 'theme', name: 'Lava Orange', icon: '🌋', cost: 90 },
   { id: 'theme_plasma', category: 'theme', name: 'Plasma Purple', icon: '🔮', cost: 90 },
@@ -2018,10 +2039,10 @@ const SHOP_ITEMS = [
 ];
 
 let shopProfileRef = null, shopActiveCat = 'frame', shopSelectedItem = null;
-let shopPreview = { frame: 'frame_none', effect: 'effect_none', theme: 'theme_prism' };
+let shopPreview = { frame: 'frame_none', effect: 'effect_none', theme: 'theme_dark' };
 
 function setAppTheme(themeName) {
-  document.body.dataset.theme = themeName || 'prism';
+  document.body.dataset.theme = themeName || 'dark';
 }
 
 function closeShopModal() {
@@ -2033,10 +2054,11 @@ function openShopModal(p) {
   closeShopModal();
   shopProfileRef = p;
   shopActiveCat = 'frame';
+  const currentTheme = document.body.dataset.theme ? 'theme_' + document.body.dataset.theme : (p.equipped_theme || 'theme_dark');
   shopPreview = {
     frame: p.equipped_frame || 'frame_none',
     effect: p.equipped_effect || 'effect_none',
-    theme: p.equipped_theme || 'theme_prism'
+    theme: currentTheme
   };
   shopSelectedItem = SHOP_ITEMS.find(x => x.id === shopPreview.frame) || SHOP_ITEMS[0];
 
@@ -2057,9 +2079,9 @@ function openShopModal(p) {
     <div class="dc-preview-card" id="dc-pv-card" data-pv-theme="${shopPreview.theme.replace('theme_', '')}">
       <div class="dc-preview-banner"></div>
       <div class="pf-fx-layer ${shopPreview.effect}" id="dc-pv-fx"></div>
-      <div style="display:flex;align-items:flex-end;gap:12px;margin-top:-26px;position:relative;z-index:2">
+      <div style="display:flex;align-items:flex-end;gap:12px;margin-top:-24px;position:relative;z-index:2">
         <div class="av-wrap ${shopPreview.frame}" id="dc-pv-frame">
-          <img src="${esc(p.avatar_url || '')}" alt="" style="width:68px;height:68px;object-fit:cover;background:#1F2937;border:3px solid #12161E">
+          <img src="${esc(p.avatar_url || '')}" alt="" style="width:66px;height:66px;object-fit:cover;background:#1F2937;border:3px solid #12161E">
         </div>
         <div style="padding-bottom:4px">
           <div style="font-weight:700;font-size:16px;color:#fff">${esc(p.display_name || 'นิสิต มน.')}</div>
@@ -2103,7 +2125,8 @@ function previewShopItem(itemId) {
 function renderShopItems() {
   const grid = $('#dc-shop-grid'), actionArea = $('#shop-action-area');
   if (!grid || !actionArea || !shopProfileRef) return;
-  const unlocked = shopProfileRef.unlocked_items || ['frame_none', 'effect_none', 'theme_prism'];
+  const unlocked = [...(shopProfileRef.unlocked_items || ['frame_none', 'effect_none', 'theme_prism']), 'theme_dark'];
+  const activeThemeId = 'theme_' + (document.body.dataset.theme || 'dark');
   const items = SHOP_ITEMS.filter(x => x.category === shopActiveCat);
 
   grid.innerHTML = items.map(item => {
@@ -2111,7 +2134,7 @@ function renderShopItems() {
     const isEquipped =
       (item.category === 'frame' && shopProfileRef.equipped_frame === item.id) ||
       (item.category === 'effect' && shopProfileRef.equipped_effect === item.id) ||
-      (item.category === 'theme' && shopProfileRef.equipped_theme === item.id);
+      (item.category === 'theme' && activeThemeId === item.id);
     const isSelected = shopSelectedItem && shopSelectedItem.id === item.id;
 
     return `<div class="dc-item ${isSelected ? 'selected' : ''}" onclick="previewShopItem('${item.id}')">
@@ -2126,7 +2149,7 @@ function renderShopItems() {
   const isEquipped =
     (shopSelectedItem.category === 'frame' && shopProfileRef.equipped_frame === shopSelectedItem.id) ||
     (shopSelectedItem.category === 'effect' && shopProfileRef.equipped_effect === shopSelectedItem.id) ||
-    (shopSelectedItem.category === 'theme' && shopProfileRef.equipped_theme === shopSelectedItem.id);
+    (shopSelectedItem.category === 'theme' && activeThemeId === shopSelectedItem.id);
 
   if (isEquipped) {
     actionArea.innerHTML = `<button type="button" class="g" disabled style="width:100%;opacity:0.7">✔ สวมใส่ ${shopSelectedItem.name} อยู่แล้ว</button>`;
@@ -2158,10 +2181,14 @@ async function equipSelectedShopItem() {
   if (!shopSelectedItem || !shopProfileRef) return;
   const msgEl = $('#shop-status-msg');
   const { category, id, name } = shopSelectedItem;
-  const { error } = await sb.rpc('equip_shop_item', { p_category: category, p_item_id: id });
-  if (error) {
-    if (msgEl) { msgEl.style.color = '#F87171'; msgEl.textContent = error.message; }
-    return;
+  if (id === 'theme_dark') {
+    await sb.from('profiles').update({ equipped_theme: 'theme_dark' }).eq('id', me.id);
+  } else {
+    const { error } = await sb.rpc('equip_shop_item', { p_category: category, p_item_id: id });
+    if (error) {
+      if (msgEl) { msgEl.style.color = '#F87171'; msgEl.textContent = error.message; }
+      return;
+    }
   }
   if (category === 'frame') shopProfileRef.equipped_frame = id;
   if (category === 'effect') shopProfileRef.equipped_effect = id;
@@ -2174,7 +2201,6 @@ async function equipSelectedShopItem() {
   profileView(false);
 }
 
-/* ---------- เริ่มต้น ---------- */
 sb.auth.onAuthStateChange((ev, s) => {
   setTimeout(async () => {
     const u = s && s.user || null;
@@ -2184,7 +2210,11 @@ sb.auth.onAuthStateChange((ev, s) => {
     await refreshBlockedSet();
     await startGlobalNotify();
     const { data: myThemeRow } = await sb.from('profiles').select('equipped_theme').eq('id', me.id).maybeSingle();
-    if (myThemeRow?.equipped_theme) setAppTheme(myThemeRow.equipped_theme.replace('theme_', ''));
+    if (myThemeRow?.equipped_theme && myThemeRow.equipped_theme !== 'theme_prism') {
+      setAppTheme(myThemeRow.equipped_theme.replace('theme_', ''));
+    } else {
+      setAppTheme('dark');
+    }
     const { count } = await sb.from('user_places').select('*', { count: 'exact', head: true }).eq('user_id', me.id);
     go(count ? 'swipe' : 'profile');
   }, 0);

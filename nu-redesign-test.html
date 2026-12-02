@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>NU Meet — Clean Minimal + 3-Col Grid</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E11;
+    --card: rgba(20, 24, 31, 0.84);
+    --card-soft: rgba(30, 35, 45, 0.9);
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #E06D3B;
+    --accent-bg: rgba(224, 109, 59, 0.14);
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+  }
+
+  /* ปรับสีปุ่มและแท็กให้เข้ากับแต่ละธีมอัตโนมัติ */
+  body[data-theme="prism"]  { --accent: #3B82F6; --accent-bg: rgba(59, 130, 246, 0.15); }
+  body[data-theme="lava"]   { --accent: #F97316; --accent-bg: rgba(249, 115, 22, 0.16); }
+  body[data-theme="plasma"] { --accent: #A855F7; --accent-bg: rgba(168, 85, 247, 0.16); }
+  body[data-theme="pulse"]  { --accent: #10B981; --accent-bg: rgba(16, 185, 129, 0.16); }
+  body[data-theme="vortex"] { --accent: #EC4899; --accent-bg: rgba(236, 72, 153, 0.16); }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: transparent;
+    color: var(--text);
+    min-height: 100dvh;
+  }
+
+  /* =========================================
+     พื้นหลัง Animated Gradient (ชุดเดียวกับระบบร้านค้า)
+     ========================================= */
+  #theme-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--bg);
+  }
+
+  .light-beam {
+    position: absolute;
+    inset: -45%;
+    filter: blur(70px);
+    opacity: 0.78;
+    animation: beamSlide 12s ease-in-out infinite alternate;
+    will-change: transform;
+    transition: background 0.6s ease;
+  }
+  .light-beam.second {
+    animation-duration: 17s;
+    animation-direction: alternate-reverse;
+    opacity: 0.55;
+  }
+
+  @keyframes beamSlide {
+    0%   { transform: translate3d(-10%, -6%, 0) rotate(-5deg) scale(1.04); }
+    50%  { transform: translate3d(8%, 6%, 0) rotate(5deg) scale(1.1); }
+    100% { transform: translate3d(-5%, 10%, 0) rotate(-3deg) scale(1.05); }
+  }
+
+  body[data-theme="prism"] .light-beam {
+    background: radial-gradient(circle at 80% 15%, rgba(249, 115, 22, 0.28), rgba(59, 130, 246, 0.28) 45%, transparent 72%);
+  }
+  body[data-theme="lava"] .light-beam {
+    background: radial-gradient(circle at 25% 85%, rgba(249, 115, 22, 0.58), rgba(220, 38, 38, 0.42) 45%, transparent 72%);
+  }
+  body[data-theme="plasma"] .light-beam {
+    background: radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.56), rgba(88, 28, 135, 0.45) 45%, transparent 72%);
+  }
+  body[data-theme="pulse"] .light-beam {
+    background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.5), rgba(6, 78, 59, 0.4) 45%, transparent 72%);
+  }
+  body[data-theme="vortex"] .light-beam {
+    background: conic-gradient(from 180deg at 50% 50%, transparent, rgba(236, 72, 153, 0.48), rgba(99, 102, 241, 0.48), transparent);
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* =========================================
+     HEADER
+     ========================================= */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .header-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-soft {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-soft:hover { background: var(--card-soft); }
+
+  .btn-accent {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.3s ease;
+  }
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* =========================================
+     แถบเลือกธีม (Theme Switcher Pills)
+     ========================================= */
+  .theme-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .theme-bar::-webkit-scrollbar { display: none; }
+
+  .theme-pill {
+    flex-shrink: 0;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .theme-pill.active {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .theme-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* =========================================
+     1. หน้าฟีด
+     ========================================= */
+  .live-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .live-bar::-webkit-scrollbar { display: none; }
+
+  .live-pill {
+    flex-shrink: 0;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .live-pill.add {
+    border-style: dashed;
+    border-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .live-pill img {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .tab {
+    flex: 1;
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--card-soft);
+    color: var(--text);
+  }
+
+  .post-card {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .post-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .av-sq {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--card-soft);
+  }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .author-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .place-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent-bg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 4px 10px;
+    border-radius: 8px;
+    align-self: flex-start;
+  }
+
+  .post-text {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #E2E8F0;
+  }
+
+  .post-photo {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .post-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .act {
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--muted);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .act.liked {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* =========================================
+     2. หน้าโปรไฟล์
+     ========================================= */
+  .profile-box {
+    position: relative;
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+  }
+
+  .fx-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .fx-layer.soft-glow {
+    background: radial-gradient(circle at 90% 10%, var(--accent-bg), transparent 60%);
+  }
+
+  .pf-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pf-av-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .pf-av-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    display: block;
+  }
+  .pf-av-wrap.gold-ring::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 22px;
+    border: 2px solid #F59E0B;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+    pointer-events: none;
+  }
+
+  .pf-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pf-name-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pf-name {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .coin-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #FBBF24;
+    background: rgba(251, 191, 36, 0.14);
+    padding: 4px 10px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .pf-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .pf-bio {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #CBD5E1;
+  }
+
+  .music-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-soft);
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .music-strip img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .pf-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .quick-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .q-card {
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .q-card:hover { border-color: rgba(255, 255, 255, 0.22); }
+  .q-title { font-size: 14px; font-weight: 700; }
+  .q-sub { font-size: 12px; color: var(--muted); }
+
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: #CBD5E1;
+  }
+
+  /* =========================================
+     ตารางโพสต์ 3 คอลัมน์แบบรูปตัวอย่าง (▦ โพสต์)
+     ========================================= */
+  .pf-tabbar {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 4px;
+  }
+  .pf-tab {
+    padding: 11px 28px;
+    border-top: 2px solid #fff;
+    margin-top: -1px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .pf-tile {
+    aspect-ratio: 4 / 5;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .pf-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+  .pf-tile:hover img {
+    transform: scale(1.03);
+  }
+  .pf-tile-txt {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #CBD5E1;
+    background: var(--card-soft);
+  }
+
+  /* หน้าต่างเปิดดูโพสต์เต็มเมื่อกดรูปในตาราง */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 420px;
+    background: #14181F;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* =========================================
+     BOTTOM NAV
+     ========================================= */
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(11, 14, 17, 0.88);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+  }
+  .nav-inner {
+    width: 100%;
+    max-width: 480px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 58px;
+  }
+  .nav button {
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .nav button.active {
+    color: var(--accent);
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body data-theme="prism">
+<div id="theme-bg"><div class="light-beam"></div><div class="light-beam second"></div></div>
+
+<div class="container">
+  <!-- =========================================
+       หน้า 1: ฟีดชาว มน.
+       ========================================= -->
+  <div id="view-feed" style="display:flex;flex-direction:column;gap:14px">
+    <div class="header">
+      <h1>ฟีดชาว มน.</h1>
+      <div class="header-btns">
+        <button type="button" class="btn-soft" onclick="cycleTheme()">🎨 <span id="top-theme-lbl">Prism</span></button>
+        <button type="button" class="btn-soft" onclick="alert('เปิดศูนย์แจ้งเตือน')">🔔 <span class="badge-dot"></span></button>
+        <button type="button" class="btn-accent" onclick="alert('เปิดหน้าต่างเขียนโพสต์')">+ โพสต์</button>
+      </div>
+    </div>
+
+    <!-- แถบเช็กอินสด / Story แบบแคปซูล -->
+    <div class="live-bar">
+      <div class="live-pill add" onclick="alert('ลง Story / เช็กอิน')">+ ลง Story</div>
+      <div class="live-pill">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="">
+        <span><b>มุกดา</b> • หอสมุด</span>
+      </div>
+      <div class="live-pill">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="">
+        <span><b>นนท์</b> • โรงอาหารกลาง</span>
+      </div>
+      <div class="live-pill">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="">
+        <span><b>กาย</b> • สนามบาส</span>
+      </div>
+    </div>
+
+    <!-- แถบสลับหมวด -->
+    <div class="tabs">
+      <button type="button" class="tab active">ฟีดทั้งหมด</button>
+      <button type="button" class="tab">กระทู้ถาม-ตอบ</button>
+      <button type="button" class="tab">เช็กอินสด</button>
+    </div>
+
+    <!-- โพสต์ที่ 1 -->
+    <article class="post-card">
+      <div class="post-top">
+        <div class="author">
+          <img class="av-sq" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="">
+          <div>
+            <div class="author-name">มุกดา</div>
+            <div class="author-sub">คณะวิศวกรรมศาสตร์ ปี 2 • 15 นาทีที่แล้ว</div>
+          </div>
+        </div>
+      </div>
+      <span class="place-tag">📚 หอสมุด มน.</span>
+      <p class="post-text">นั่งปั่นโปรเจกต์ Database อยู่ชั้น 3 หอสมุด ใครว่างแวะมานั่งติวด้วยกันได้ครับ</p>
+      <div class="post-footer">
+        <button type="button" class="act liked" onclick="toggleLike(this)">♥ <span>14</span></button>
+        <button type="button" class="act">💬 <span>3</span> คอมเมนต์</button>
+      </div>
+    </article>
+
+    <!-- โพสต์ที่ 2 -->
+    <article class="post-card">
+      <div class="post-top">
+        <div class="author">
+          <img class="av-sq" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="">
+          <div>
+            <div class="author-name">กาย</div>
+            <div class="author-sub">คณะวิทยาศาสตร์ ปี 1 • 1 ชม. ที่แล้ว</div>
+          </div>
+        </div>
+      </div>
+      <span class="place-tag">🍜 ตลาดนัดหน้า มน.</span>
+      <p class="post-text">เลิกคลาสเย็นแล้วแวะหาของกินหน้า ม. ร้านนี้ให้เยอะมาก</p>
+      <img class="post-photo" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="">
+      <div class="post-footer">
+        <button type="button" class="act" onclick="toggleLike(this)">♥ <span>26</span></button>
+        <button type="button" class="act">💬 <span>5</span> คอมเมนต์</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- =========================================
+       หน้า 2: โปรไฟล์ของฉัน
+       ========================================= -->
+  <div id="view-profile" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="header">
+      <h1>โปรไฟล์</h1>
+      <button type="button" class="btn-soft" onclick="toggleSimpleFx()">✨ เปิด/ปิดกรอบ</button>
+    </div>
+
+    <!-- กล่องข้อมูลส่วนตัว -->
+    <div class="profile-box">
+      <div class="fx-layer soft-glow" id="pf-fx"></div>
+
+      <div class="pf-row">
+        <div class="pf-av-wrap gold-ring" id="pf-frame">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80" alt="">
+        </div>
+        <div class="pf-meta">
+          <div class="pf-name-line">
+            <span class="pf-name">ชาคริต</span>
+            <span class="coin-tag">🪙 340</span>
+          </div>
+          <div class="pf-sub">คณะวิทยาศาสตร์ • ชั้นปีที่ 2</div>
+          <div class="pf-sub" style="font-size:12px">6 โพสต์ • 19 แมตช์</div>
+        </div>
+      </div>
+
+      <p class="pf-bio">ชอบเล่นบาส 3x3 🏀 ทำเกม Pixel Art กับแวะนั่งคาเฟ่แถวประตู 4 ทักมาชวนติวหรือตีบาสได้ครับ</p>
+
+      <!-- เพลงประจำโปรไฟล์ -->
+      <div class="music-strip" onclick="toggleMusicText()">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=150&q=80" alt="">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:700">🎵 ลืมไปแล้วว่าลืมยังไง</div>
+          <div style="font-size:11.5px;color:var(--muted)" id="music-sub">Jeff Satur • แตะเพื่อฟังตัวอย่าง</div>
+        </div>
+        <span style="font-size:14px;color:var(--accent);font-weight:700" id="music-btn">▶</span>
+      </div>
+
+      <div class="pf-actions">
+        <button type="button" class="btn-soft" style="justify-content:center">แก้ไขโปรไฟล์</button>
+        <button type="button" class="btn-accent" style="justify-content:center">+ ลง Story</button>
+      </div>
+    </div>
+
+    <!-- เลือกธีมพื้นหลัง -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:700;color:var(--muted)">🎨 เลือกธีมพื้นหลัง</div>
+      <div class="theme-bar" id="theme-pills">
+        <button type="button" class="theme-pill active" data-t="prism" onclick="selectTheme('prism')">
+          <span class="theme-swatch" style="background:#3B82F6"></span>Prism
+        </button>
+        <button type="button" class="theme-pill" data-t="lava" onclick="selectTheme('lava')">
+          <span class="theme-swatch" style="background:#F97316"></span>Lava
+        </button>
+        <button type="button" class="theme-pill" data-t="plasma" onclick="selectTheme('plasma')">
+          <span class="theme-swatch" style="background:#A855F7"></span>Plasma
+        </button>
+        <button type="button" class="theme-pill" data-t="pulse" onclick="selectTheme('pulse')">
+          <span class="theme-swatch" style="background:#10B981"></span>Pulse
+        </button>
+        <button type="button" class="theme-pill" data-t="vortex" onclick="selectTheme('vortex')">
+          <span class="theme-swatch" style="background:#EC4899"></span>Vortex
+        </button>
+      </div>
+    </div>
+
+    <!-- ปุ่มลัดมินิเกม & ร้านค้า -->
+    <div class="quick-cards">
+      <div class="q-card" onclick="alert('เปิดมินิเกมเก็บแต้ม')">
+        <span class="q-title">🎮 มินิเกมเก็บแต้ม</span>
+        <span class="q-sub">เล่น 15 วิ รับสูงสุด 50 🪙</span>
+      </div>
+      <div class="q-card" onclick="cycleTheme()">
+        <span class="q-title">🛍️ ร้านค้าพรีวิว</span>
+        <span class="q-sub">แตะเพื่อลองสลับธีมถัดไป</span>
+      </div>
+    </div>
+
+    <!-- สถานที่ที่ชอบไป -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:700;color:var(--muted)">สถานที่ที่ชอบไป</div>
+      <div class="chips-wrap">
+        <span class="chip">📚 หอสมุด มน.</span>
+        <span class="chip">🏀 สนามบาส NU</span>
+        <span class="chip">🍜 โรงอาหารกลาง</span>
+        <span class="chip">☕ คาเฟ่ประตู 4</span>
+      </div>
+    </div>
+
+    <!-- โพสต์ของฉัน (แบบตาราง 3 คอลัมน์ + แท็บ ▦ โพสต์ ตามรูปตัวอย่าง) -->
+    <div>
+      <div class="pf-tabbar">
+        <div class="pf-tab">▦ โพสต์</div>
+      </div>
+      <div class="pf-grid" id="pf-post-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button type="button" onclick="alert('หน้าค้นหา')">ค้นหา</button>
+    <button type="button" onclick="alert('หน้าตารางเรียน')">ตารางเรียน</button>
+    <button type="button" class="active" id="nav-feed" onclick="showTab('feed')">ฟีด</button>
+    <button type="button" onclick="alert('หน้าแชท')">แชท</button>
+    <button type="button" id="nav-profile" onclick="showTab('profile')">โปรไฟล์</button>
+  </div>
+</nav>
+
+<script>
+  const DEMO_POSTS = [
+    {
+      img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=500&q=80',
+      place: '📚 อาคารเรียนรวม มน.',
+      caption: 'เดินขึ้นตึกเรียนช่วงเช้า บรรยากาศเงียบสงบดีมาก',
+      date: 'วันนี้ 08:45 น.'
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80',
+      place: '💻 หอพักนิสิต',
+      caption: 'ปั่นโค้ดโปรเจกต์ยาวๆ ถึงตีสอง',
+      date: 'เมื่อวาน 02:10 น.'
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=80',
+      place: '🌄 ภูทับเบิก',
+      caption: 'ทริปขับรถขึ้นเขาดูพระอาทิตย์ขึ้นหลังสอบเสร็จ',
+      date: '28 พ.ย.'
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=500&q=80',
+      place: '🏀 สนามบาส NU',
+      caption: 'ซ้อมบาส 3x3 เตรียมแข่งรายการประจำปี',
+      date: '24 พ.ย.'
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80',
+      place: '🍜 ประตู 4 มน.',
+      caption: 'ของอร่อยหลังเลิกคลาส',
+      date: '20 พ.ย.'
+    },
+    {
+      img: '',
+      place: '📌 บันทึกสั้น',
+      caption: 'เทอมนี้ตั้งใจเก็บเกรดให้ดีกว่าเดิม ✌️',
+      date: '15 พ.ย.'
+    }
+  ];
+
+  function renderProfileGrid() {
+    const grid = document.getElementById('pf-post-grid');
+    if (!grid) return;
+    grid.innerHTML = DEMO_POSTS.map((pt, idx) => `
+      <div class="pf-tile" onclick="openPostPreview(${idx})">
+        ${pt.img
+          ? `<img src="${pt.img}" alt="">`
+          : `<div class="pf-tile-txt">${pt.caption}</div>`}
+      </div>
+    `).join('');
+  }
+
+  function openPostPreview(idx) {
+    const pt = DEMO_POSTS[idx];
+    if (!pt) return;
+    const old = document.getElementById('pv-modal');
+    if (old) old.remove();
+
+    const m = document.createElement('div');
+    m.id = 'pv-modal';
+    m.className = 'modal-bg';
+    m.onclick = (e) => { if (e.target === m) m.remove(); };
+    m.innerHTML = `
+      <div class="modal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12px;color:var(--muted)">${pt.date}</span>
+          <button type="button" class="btn-soft" style="height:30px;padding:0 10px" onclick="document.getElementById('pv-modal').remove()">✕ ปิด</button>
+        </div>
+        ${pt.place ? `<span class="place-tag">${pt.place}</span>` : ''}
+        ${pt.img ? `<img src="${pt.img}" alt="" style="width:100%;max-height:55vh;object-fit:cover;border-radius:12px">` : ''}
+        <p style="font-size:14px;line-height:1.5;color:#E2E8F0">${pt.caption}</p>
+      </div>
+    `;
+    document.body.appendChild(m);
+  }
+
+  const THEMES = [
+    { id: 'prism', label: 'Prism' },
+    { id: 'lava', label: 'Lava' },
+    { id: 'plasma', label: 'Plasma' },
+    { id: 'pulse', label: 'Pulse' },
+    { id: 'vortex', label: 'Vortex' }
+  ];
+
+  function selectTheme(name) {
+    document.body.dataset.theme = name;
+    document.querySelectorAll('.theme-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.t === name);
+    });
+    const found = THEMES.find(t => t.id === name);
+    const lbl = document.getElementById('top-theme-lbl');
+    if (lbl && found) lbl.textContent = found.label;
+  }
+
+  function cycleTheme() {
+    const cur = document.body.dataset.theme || 'prism';
+    const idx = THEMES.findIndex(t => t.id === cur);
+    const next = THEMES[(idx + 1) % THEMES.length];
+    selectTheme(next.id);
+  }
+
+  function showTab(name) {
+    const isFeed = name === 'feed';
+    document.getElementById('view-feed').classList.toggle('hidden', !isFeed);
+    document.getElementById('view-profile').classList.toggle('hidden', isFeed);
+    document.getElementById('nav-feed').classList.toggle('active', isFeed);
+    document.getElementById('nav-profile').classList.toggle('active', !isFeed);
+    window.scrollTo(0, 0);
+  }
+
+  function toggleLike(btn) {
+    btn.classList.toggle('liked');
+    const sp = btn.querySelector('span');
+    let n = parseInt(sp.textContent, 10);
+    sp.textContent = btn.classList.contains('liked') ? n + 1 : n - 1;
+  }
+
+  let isPlaying = false;
+  function toggleMusicText() {
+    isPlaying = !isPlaying;
+    document.getElementById('music-btn').textContent = isPlaying ? '⏸' : '▶';
+    document.getElementById('music-sub').textContent = isPlaying ? 'กำลังเล่นตัวอย่างเพลง...' : 'Jeff Satur • แตะเพื่อฟังตัวอย่าง';
+  }
+
+  let fx = true;
+  function toggleSimpleFx() {
+    fx = !fx;
+    document.getElementById('pf-frame').classList.toggle('gold-ring', fx);
+    document.getElementById('pf-fx').classList.toggle('soft-glow', fx);
+  }
+
+  renderProfileGrid();
+</script>
+</body>
+</html>
