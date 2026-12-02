@@ -161,6 +161,15 @@ nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;heig
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shim{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ระบบแต้ม & มินิเกม */
+.coin-pill{display:inline-flex;align-items:center;gap:6px;background:#2D2215;border:1px solid #F59E0B;color:#FBBF24;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700}
+.game-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#172536,#1B2B25);border:1px solid #2A3038;border-radius:14px;padding:12px 14px;cursor:pointer}
+.game-banner:hover{border-color:#34D399}
+.mg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.mg-tile{aspect-ratio:1/1;border-radius:14px;border:1.5px solid #2A3038;background:#1A2027;font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .08s,background .1s}
+.mg-tile:active{transform:scale(0.92)}
+.mg-tile.good{background:#1B2B25;border-color:#34D399;box-shadow:0 0 12px rgba(52,211,153,0.35)}
+.mg-tile.bomb{background:#2F1A24;border-color:#F87171;box-shadow:0 0 12px rgba(248,113,113,0.35)}
 </style>
 </head>
 <body>
@@ -1147,13 +1156,23 @@ async function profileView(editMode = false) {
     <div class="ig-head">
       <img class="ig-av ${myStories.length ? 'has-st' : ''}" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}" ${myStories.length ? 'onclick="openStoryViewer(0, 0)"' : ''}>
       <div class="ig-info">
-        <div class="ig-name"><span>${esc(p.display_name)}</span></div>
+        <div class="ig-name">
+          <span>${esc(p.display_name)}</span>
+          <span class="coin-pill">🪙 <span id="my-coin-count">${p.points || 0}</span></span>
+        </div>
         <div class="ig-stats"><span><b>${myPostsCache.length}</b> โพสต์</span><span><b>${myPlaces.length}</b> สถานที่</span><span><b>${matchCount}</b> แมตช์</span></div>
         <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
       </div>
     </div>
     ${renderProfileMusicBar(p)}
     <div class="ig-btns"><button class="ig-btn" onclick="profileView(true)">แก้ไขโปรไฟล์</button><button class="ig-btn" onclick="openAddStoryModal()">+ ลง Story (24 ชม.)</button></div>
+    <div class="game-banner" onclick="openMiniGameModal()">
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#fff">🎮 มินิเกมเก็บแต้ม (NU Reflex Tap)</div>
+        <div class="mut" style="font-size:12px">เล่น 15 วิ รับสูงสุด 50 แต้ม ไว้แลกกรอบโปรไฟล์!</div>
+      </div>
+      <span class="badge" style="flex-shrink:0">เล่นเลย ›</span>
+    </div>
     <div class="hl-row">${myPlaces.map(x => `<div class="hl-item"><div class="hl-ring">${esc(x.icon || '📍')}</div><div class="hl-lbl">${esc(x.name)}</div></div>`).join('')}<div class="hl-item" style="cursor:pointer" onclick="profileView(true)"><div class="hl-ring" style="color:#9CA3AF;font-size:24px">+</div><div class="hl-lbl">เพิ่มสถานที่</div></div></div>
     <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์</div></div>
     ${myPostsCache.length ? `<div class="ig-grid">${myPostsCache.map((pt, idx) => `<div class="ig-tile" onclick="openPostModal(${idx}, false)">${pt.image_url ? `<img src="${esc(pt.image_url)}" alt="">` : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}</div>`).join('')}</div>` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์</p>'}
@@ -1364,6 +1383,137 @@ async function openChat(id, i) {
 async function sendIcebreaker(id, text) { const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body: text }); if (error) alert('ส่งไม่สำเร็จ: ' + error.message); }
 async function sendMsg(id) { const t = $('#tx'), body = t.value.trim(); if (!body) return; t.value = ''; const { error } = await sb.from('messages').insert({ match_id: id, sender_id: me.id, body }); if (error) alert('ส่งไม่สำเร็จ: ' + error.message); }
 
+/* ---------- ระบบแต้ม & มินิเกมเก็บแต้ม (NU Reflex Tap) ---------- */
+let mgTimer = null, mgSpawnTimer = null, mgTimeLeft = 15, mgScore = 0, mgActiveIdx = -1, mgIsBomb = false, mgRunning = false;
+
+function closeMiniGameModal() {
+  clearInterval(mgTimer);
+  clearTimeout(mgSpawnTimer);
+  mgRunning = false;
+  const m = $('#minigame-modal');
+  if (m) m.remove();
+}
+
+function openMiniGameModal() {
+  closeMiniGameModal();
+  const m = document.createElement('div');
+  m.id = 'minigame-modal';
+  m.className = 'modal-bg';
+  m.style.zIndex = '200';
+  m.onclick = e => { if (e.target === m && !mgRunning) closeMiniGameModal(); };
+
+  m.innerHTML = `<div class="modal-box">
+    <div class="line">
+      <h3 style="margin:0">🎮 NU Reflex Tap</h3>
+      <button type="button" class="g" style="min-height:32px;padding:0 12px" onclick="closeMiniGameModal()">✕ ปิด</button>
+    </div>
+    <p class="mut">แตะไอคอนสีเขียว (🏀 ☕ 📚 ⚡) ให้ไวที่สุดใน 15 วิ! ระวังอย่าแตะระเบิด 💣</p>
+    <div class="line" style="background:#161B20;padding:10px 14px;border-radius:12px;border:1px solid #232931">
+      <div>⏳ เวลา: <b id="mg-time" style="color:#FBBF24;font-size:18px">15</b> วิ</div>
+      <div>🏆 คะแนน: <b id="mg-score" style="color:#34D399;font-size:18px">0</b></div>
+    </div>
+    <div class="mg-grid" id="mg-grid">
+      ${Array.from({ length: 9 }, (_, i) => `<button type="button" class="mg-tile" data-idx="${i}"></button>`).join('')}
+    </div>
+    <p class="mut" id="mg-msg" style="text-align:center;min-height:18px;color:#6EE7B7;font-weight:600"></p>
+    <button type="button" class="b" id="mg-start-btn" onclick="startMiniGame()">▶ เริ่มเกมเก็บแต้ม</button>
+  </div>`;
+  document.body.appendChild(m);
+
+  // ผูก pointerdown เพื่อให้กดบนมือถือติดทันทีไม่มีดีเลย์
+  m.querySelectorAll('.mg-tile').forEach(btn => {
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      hitMiniGameTile(+btn.dataset.idx);
+    });
+  });
+}
+
+function spawnMiniGameTarget() {
+  if (!mgRunning) return;
+  const tiles = document.querySelectorAll('#mg-grid .mg-tile');
+  tiles.forEach(t => { t.textContent = ''; t.className = 'mg-tile'; });
+
+  const icons = ['🏀', '☕', '📚', '⚡', '🎵'];
+  let nextIdx = Math.floor(Math.random() * 9);
+  if (nextIdx === mgActiveIdx) nextIdx = (nextIdx + 1) % 9;
+  mgActiveIdx = nextIdx;
+  mgIsBomb = Math.random() < 0.22; // โอกาสออกระเบิด 22%
+
+  const tile = tiles[mgActiveIdx];
+  if (tile) {
+    tile.textContent = mgIsBomb ? '💣' : icons[Math.floor(Math.random() * icons.length)];
+    tile.classList.add(mgIsBomb ? 'bomb' : 'good');
+  }
+
+  // ถ้านานเกิน 950ms ไม่กด จะย้ายช่องเอง
+  clearTimeout(mgSpawnTimer);
+  mgSpawnTimer = setTimeout(spawnMiniGameTarget, 950);
+}
+
+function hitMiniGameTile(idx) {
+  if (!mgRunning || idx !== mgActiveIdx) return;
+  if (mgIsBomb) {
+    mgScore = Math.max(0, mgScore - 15);
+    if (navigator.vibrate) navigator.vibrate(120);
+  } else {
+    mgScore += 10;
+  }
+  const scEl = $('#mg-score');
+  if (scEl) scEl.textContent = mgScore;
+  spawnMiniGameTarget();
+}
+
+function startMiniGame() {
+  mgScore = 0;
+  mgTimeLeft = 15;
+  mgRunning = true;
+  $('#mg-score').textContent = '0';
+  $('#mg-time').textContent = '15';
+  $('#mg-msg').textContent = '';
+  const btn = $('#mg-start-btn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังเล่น...';
+
+  spawnMiniGameTarget();
+  clearInterval(mgTimer);
+  mgTimer = setInterval(() => {
+    mgTimeLeft--;
+    const tEl = $('#mg-time');
+    if (tEl) tEl.textContent = mgTimeLeft;
+    if (mgTimeLeft <= 0) finishMiniGame();
+  }, 1000);
+}
+
+async function finishMiniGame() {
+  clearInterval(mgTimer);
+  clearTimeout(mgSpawnTimer);
+  mgRunning = false;
+  mgActiveIdx = -1;
+  document.querySelectorAll('#mg-grid .mg-tile').forEach(t => { t.textContent = ''; t.className = 'mg-tile'; });
+
+  // แปลงคะแนนเป็นแต้ม (10 คะแนน = 2 แต้ม, สูงสุด 50 แต้ม/รอบ)
+  const earned = Math.min(50, Math.floor(mgScore / 5));
+  const msgEl = $('#mg-msg');
+  const btn = $('#mg-start-btn');
+
+  if (earned <= 0) {
+    if (msgEl) msgEl.textContent = 'รอบนี้ยังไม่ได้แต้ม ลองกดใหม่อีกรอบนะ!';
+    if (btn) { btn.disabled = false; btn.textContent = '🔄 เล่นอีกครั้ง'; }
+    return;
+  }
+
+  if (msgEl) msgEl.textContent = `กำลังบันทึก +${earned} แต้ม...`;
+  const { data: newTotal, error } = await sb.rpc('claim_minigame_points', { earned });
+  if (error) {
+    if (msgEl) { msgEl.style.color = '#F87171'; msgEl.textContent = error.message; }
+  } else {
+    if (msgEl) { msgEl.style.color = '#6EE7B7'; msgEl.textContent = `🎉 ได้รับ +${earned} แต้ม! (รวมทั้งหมด ${newTotal} แต้ม)`; }
+    const badge = $('#my-coin-count');
+    if (badge) badge.textContent = newTotal;
+  }
+  if (btn) { btn.disabled = false; btn.textContent = '🔄 เล่นอีกครั้ง'; }
+}
 /* ---------- เริ่มต้น ---------- */
 sb.auth.onAuthStateChange((ev, s) => {
   setTimeout(async () => {
