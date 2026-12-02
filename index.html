@@ -170,10 +170,65 @@ nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;heig
 .mg-tile:active{transform:scale(0.92)}
 .mg-tile.good{background:#1B2B25;border-color:#34D399;box-shadow:0 0 12px rgba(52,211,153,0.35)}
 .mg-tile.bomb{background:#2F1A24;border-color:#F87171;box-shadow:0 0 12px rgba(248,113,113,0.35)}
+/* พื้นหลัง Animated Gradient ตามธีมที่สวมใส่ */
+#theme-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0B0E11}
+.light-beam{position:absolute;inset:-45%;filter:blur(65px);opacity:.7;animation:beamSlide 12s ease-in-out infinite alternate;will-change:transform;transition:background .7s ease}
+.light-beam.second{animation-duration:17s;animation-direction:alternate-reverse;opacity:.5}
+@keyframes beamSlide{0%{transform:translate3d(-10%,-6%,0) rotate(-5deg) scale(1.04)}50%{transform:translate3d(8%,6%,0) rotate(5deg) scale(1.1)}100%{transform:translate3d(-5%,10%,0) rotate(-3deg) scale(1.05)}}
+body[data-theme="prism"] .light-beam{background:radial-gradient(circle at 80% 15%,rgba(249,115,22,.28),rgba(59,130,246,.22) 45%,transparent 72%)}
+body[data-theme="lava"] .light-beam{background:radial-gradient(circle at 25% 85%,rgba(249,115,22,.55),rgba(220,38,38,.4) 45%,transparent 72%)}
+body[data-theme="plasma"] .light-beam{background:radial-gradient(circle at 80% 20%,rgba(168,85,247,.55),rgba(88,28,135,.45) 45%,transparent 72%)}
+body[data-theme="pulse"] .light-beam{background:radial-gradient(circle at 50% 50%,rgba(16,185,129,.48),rgba(6,78,59,.4) 45%,transparent 72%)}
+body[data-theme="vortex"] .light-beam{background:conic-gradient(from 180deg at 50% 50%,transparent,rgba(236,72,153,.45),rgba(99,102,241,.45),transparent)}
+
+/* กรอบอวตาร (Avatar Frames) */
+.av-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0}
+.av-wrap img{position:relative;z-index:1;border-radius:50%;display:block}
+.av-wrap::before{content:"";position:absolute;inset:-4px;border-radius:50%;z-index:2;pointer-events:none}
+.frame_neon_mint::before{border:3px solid #34D399;box-shadow:0 0 12px #34D399,inset 0 0 8px #34D399;animation:pulseRing 2.2s ease-in-out infinite}
+.frame_solar_gold::before{inset:-5px;padding:3px;background:conic-gradient(from 0deg,#F59E0B,#FEF08A,#D97706,#FBBF24,#F59E0B);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinFrame 4s linear infinite;filter:drop-shadow(0 0 8px rgba(245,158,11,.75))}
+.frame_cyber_prism::before{inset:-5px;padding:3.5px;background:conic-gradient(from 0deg,#3B82F6,#EC4899,#8B5CF6,#10B981,#3B82F6);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinFrame 2.8s linear infinite;filter:drop-shadow(0 0 10px rgba(139,92,246,.8))}
+.frame_inferno::before{inset:-5px;border:3px dashed #F97316;box-shadow:0 0 14px #EF4444,inset 0 0 10px #F97316;animation:spinFrame 8s linear infinite,pulseRing 1.6s ease-in-out infinite}
+@keyframes spinFrame{to{transform:rotate(360deg)}}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.04);opacity:1}}
+
+/* เอฟเฟกต์โปรไฟล์ (Profile Header Effects) */
+.ig-head.has-fx{position:relative;overflow:hidden;border-radius:18px;padding:14px;background:rgba(20,25,33,.72);border:1px solid rgba(255,255,255,.1)}
+.pf-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ig-head.has-fx>*:not(.pf-fx-layer){position:relative;z-index:1}
+.effect_sparkle{background-image:radial-gradient(2px 2px at 18% 28%,#FEF08A,transparent),radial-gradient(2.5px 2.5px at 72% 22%,#6EE7B7,transparent),radial-gradient(2px 2px at 45% 75%,#93C5FD,transparent),radial-gradient(3px 3px at 85% 68%,#FDE047,transparent),radial-gradient(2px 2px at 28% 82%,#F9A8D4,transparent);animation:fxTwinkle 2.6s ease-in-out infinite alternate}
+@keyframes fxTwinkle{0%{opacity:.35;transform:translateY(2px) scale(.98)}100%{opacity:1;transform:translateY(-4px) scale(1.03)}}
+.effect_aurora{background:linear-gradient(120deg,rgba(16,185,129,.28),rgba(59,130,246,.28),rgba(168,85,247,.28));background-size:200% 200%;animation:fxAurora 5s ease infinite}
+@keyframes fxAurora{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.effect_sakura{background:radial-gradient(circle at 85% 15%,rgba(244,114,182,.35),transparent 50%),radial-gradient(circle at 15% 85%,rgba(251,113,133,.25),transparent 50%);animation:fxSakura 4s ease-in-out infinite alternate}
+@keyframes fxSakura{0%{opacity:.55;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
+
+/* หน้าต่างร้านค้า & พรีวิวสไตล์ Discord */
+.shop-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#251B38,#1A2436);border:1px solid #3B2D5E;border-radius:14px;padding:12px 14px;cursor:pointer}
+.shop-banner:hover{border-color:#A78BFA}
+.dc-preview-card{position:relative;overflow:hidden;border-radius:18px;padding:16px;background:linear-gradient(160deg,#161B24,#0F1319);border:1px solid rgba(255,255,255,.14);margin:4px 0}
+.dc-preview-banner{height:54px;margin:-16px -16px 0;background:linear-gradient(90deg,#1E3A8A,#581C87,#065F46);transition:background .4s ease}
+.dc-preview-card[data-pv-theme="lava"] .dc-preview-banner{background:linear-gradient(90deg,#991B1B,#EA580C)}
+.dc-preview-card[data-pv-theme="plasma"] .dc-preview-banner{background:linear-gradient(90deg,#4C1D95,#9333EA)}
+.dc-preview-card[data-pv-theme="pulse"] .dc-preview-banner{background:linear-gradient(90deg,#064E3B,#10B981)}
+.dc-preview-card[data-pv-theme="vortex"] .dc-preview-banner{background:linear-gradient(90deg,#831843,#4338CA)}
+.dc-tabs{display:flex;gap:6px}
+.dc-tab{flex:1;padding:8px 6px;border-radius:10px;border:1px solid #2A3038;background:#161B20;color:#9CA3AF;font-size:12px;font-weight:700;cursor:pointer}
+.dc-tab.active{background:#27223B;border-color:#A78BFA;color:#F3E8FF}
+.dc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:220px;overflow-y:auto;padding-right:2px}
+.dc-item{background:#161B20;border:1.5px solid #262C35;border-radius:14px;padding:10px;text-align:center;cursor:pointer;transition:border-color .15s,transform .1s}
+.dc-item:active{transform:scale(.97)}
+.dc-item.selected{border-color:#A78BFA;background:#1E1B2E}
+.dc-item-icon{font-size:26px;margin-bottom:4px}
+.dc-item-name{font-size:13px;font-weight:700;color:#F9FAFB}
+.dc-item-price{font-size:11px;color:#FBBF24;margin-top:3px;font-weight:600}
+.dc-item-owned{font-size:11px;color:#34D399;margin-top:3px;font-weight:600}
 </style>
 </head>
 <body>
-<main id="app"></main>
+<body data-theme="prism">
+<div id="theme-bg"><div class="light-beam"></div><div class="light-beam second"></div></div>
+  <main id="app"></main>
 <nav id="nav" hidden>
   <button data-v="swipe" onclick="go('swipe')">ค้นหา</button>
   <button data-v="schedule" onclick="go('schedule')">ตารางเรียน</button>
@@ -1153,21 +1208,17 @@ async function profileView(editMode = false) {
     const myPlaces = pl.filter(x => mine.has(x.id));
     if (myStories.length) storyGroups = [{ user_id: me.id, display_name: p.display_name, avatar_url: p.avatar_url, items: myStories }];
     app.innerHTML = `
-    <div class="ig-head">
-      <img class="ig-av ${myStories.length ? 'has-st' : ''}" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}" ${myStories.length ? 'onclick="openStoryViewer(0, 0)"' : ''}>
-      <div class="ig-info">
-        <div class="ig-name">
-          <span>${esc(p.display_name)}</span>
-          <span class="coin-pill">🪙 <span id="my-coin-count">${p.points || 0}</span></span>
-        </div>
-        <div class="ig-stats"><span><b>${myPostsCache.length}</b> โพสต์</span><span><b>${myPlaces.length}</b> สถานที่</span><span><b>${matchCount}</b> แมตช์</span></div>
-        <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
-      </div>
+    <div class="ig-head ${p.equipped_effect && p.equipped_effect !== 'effect_none' ? 'has-fx' : ''}">
+    <div class="pf-fx-layer ${esc(p.equipped_effect || 'effect_none')}"></div>
+    <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
+      <img class="ig-av" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}">
     </div>
-    ${renderProfileMusicBar(p)}
-    <div class="ig-btns"><button class="ig-btn" onclick="profileView(true)">แก้ไขโปรไฟล์</button><button class="ig-btn" onclick="openAddStoryModal()">+ ลง Story (24 ชม.)</button></div>
-    <div class="game-banner" onclick="openMiniGameModal()">
-      <div>
+    <div class="ig-info">
+      <div class="ig-name"><span>${esc(p.display_name)}</span><span class="coin-pill">🪙 ${p.points || 0}</span></div>
+      <div class="ig-stats"><span><b>${viewPostsCache.length}</b> โพสต์</span><span><b>${theirPlaces.length}</b> สถานที่</span></div>
+      <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
+    </div>
+  </div>
         <div style="font-size:14px;font-weight:700;color:#fff">🎮 มินิเกมเก็บแต้ม (NU Reflex Tap)</div>
         <div class="mut" style="font-size:12px">เล่น 15 วิ รับสูงสุด 50 แต้ม ไว้แลกกรอบโปรไฟล์!</div>
       </div>
@@ -1177,6 +1228,8 @@ async function profileView(editMode = false) {
     <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์</div></div>
     ${myPostsCache.length ? `<div class="ig-grid">${myPostsCache.map((pt, idx) => `<div class="ig-tile" onclick="openPostModal(${idx}, false)">${pt.image_url ? `<img src="${esc(pt.image_url)}" alt="">` : `<div class="ig-tile-txt">${esc((pt.caption || '').slice(0, 60))}</div>`}</div>`).join('')}</div>` : '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีโพสต์</p>'}
     <button class="g" style="margin-top:16px;color:#F87171" onclick="sb.auth.signOut()">ออกจากระบบ</button>`;
+    const shopBtn = $('#open-shop-btn');
+    if (shopBtn) shopBtn.onclick = () => openShopModal(p);
     return;
   }
 
@@ -1513,6 +1566,180 @@ async function finishMiniGame() {
     if (badge) badge.textContent = newTotal;
   }
   if (btn) { btn.disabled = false; btn.textContent = '🔄 เล่นอีกครั้ง'; }
+}
+/* ---------- ร้านค้า & พรีวิวของตกแต่งสไตล์ Discord ---------- */
+const SHOP_ITEMS = [
+  { id: 'frame_none', category: 'frame', name: 'ไม่ใส่กรอบ', icon: '⭕', cost: 0 },
+  { id: 'frame_neon_mint', category: 'frame', name: 'Neon Mint', icon: '💚', cost: 60 },
+  { id: 'frame_solar_gold', category: 'frame', name: 'Solar Gold', icon: '👑', cost: 100 },
+  { id: 'frame_cyber_prism', category: 'frame', name: 'Cyber Prism', icon: '🌈', cost: 150 },
+  { id: 'frame_inferno', category: 'frame', name: 'Inferno Ring', icon: '🔥', cost: 200 },
+  { id: 'effect_none', category: 'effect', name: 'ไม่มีเอฟเฟกต์', icon: '🚫', cost: 0 },
+  { id: 'effect_sparkle', category: 'effect', name: 'Sparkle Dust', icon: '✨', cost: 80 },
+  { id: 'effect_aurora', category: 'effect', name: 'Aurora Wave', icon: '🌌', cost: 120 },
+  { id: 'effect_sakura', category: 'effect', name: 'Sakura Glow', icon: '🌸', cost: 160 },
+  { id: 'theme_prism', category: 'theme', name: 'Prism Blue', icon: '💎', cost: 0 },
+  { id: 'theme_lava', category: 'theme', name: 'Lava Orange', icon: '🌋', cost: 90 },
+  { id: 'theme_plasma', category: 'theme', name: 'Plasma Purple', icon: '🔮', cost: 90 },
+  { id: 'theme_pulse', category: 'theme', name: 'Pulse Emerald', icon: '🌿', cost: 90 },
+  { id: 'theme_vortex', category: 'theme', name: 'Vortex Pink', icon: '🌀', cost: 140 }
+];
+
+let shopProfileRef = null, shopActiveCat = 'frame', shopSelectedItem = null;
+let shopPreview = { frame: 'frame_none', effect: 'effect_none', theme: 'theme_prism' };
+
+function setAppTheme(themeName) {
+  document.body.dataset.theme = themeName || 'prism';
+}
+
+function closeShopModal() {
+  const m = $('#shop-modal');
+  if (m) m.remove();
+}
+
+function openShopModal(p) {
+  closeShopModal();
+  shopProfileRef = p;
+  shopActiveCat = 'frame';
+  shopPreview = {
+    frame: p.equipped_frame || 'frame_none',
+    effect: p.equipped_effect || 'effect_none',
+    theme: p.equipped_theme || 'theme_prism'
+  };
+  shopSelectedItem = SHOP_ITEMS.find(x => x.id === shopPreview.frame) || SHOP_ITEMS[0];
+
+  const m = document.createElement('div');
+  m.id = 'shop-modal';
+  m.className = 'modal-bg';
+  m.style.zIndex = '210';
+  m.onclick = e => { if (e.target === m) closeShopModal(); };
+
+  m.innerHTML = `<div class="modal-box">
+    <div class="line">
+      <h3 style="margin:0">🛍️ ร้านค้า & พรีวิวโปรไฟล์</h3>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="coin-pill">🪙 <span id="shop-coin-val">${p.points || 0}</span></span>
+        <button type="button" class="g" style="min-height:32px;padding:0 10px" onclick="closeShopModal()">✕</button>
+      </div>
+    </div>
+    <div class="dc-preview-card" id="dc-pv-card" data-pv-theme="${shopPreview.theme.replace('theme_', '')}">
+      <div class="dc-preview-banner"></div>
+      <div class="pf-fx-layer ${shopPreview.effect}" id="dc-pv-fx"></div>
+      <div style="display:flex;align-items:flex-end;gap:12px;margin-top:-26px;position:relative;z-index:2">
+        <div class="av-wrap ${shopPreview.frame}" id="dc-pv-frame">
+          <img src="${esc(p.avatar_url || '')}" alt="" style="width:68px;height:68px;object-fit:cover;background:#1F2937;border:3px solid #12161E">
+        </div>
+        <div style="padding-bottom:4px">
+          <div style="font-weight:700;font-size:16px;color:#fff">${esc(p.display_name || 'นิสิต มน.')}</div>
+          <div class="mut" style="font-size:12px">${esc(p.faculty || 'มหาวิทยาลัยนเรศวร')} • พรีวิวตัวอย่าง</div>
+        </div>
+      </div>
+    </div>
+    <div class="dc-tabs">
+      <button type="button" class="dc-tab active" data-cat="frame" onclick="switchShopCat('frame')">⭕ กรอบอวตาร</button>
+      <button type="button" class="dc-tab" data-cat="effect" onclick="switchShopCat('effect')">✨ เอฟเฟกต์</button>
+      <button type="button" class="dc-tab" data-cat="theme" onclick="switchShopCat('theme')">🎨 ธีมพื้นหลัง</button>
+    </div>
+    <div class="dc-grid" id="dc-shop-grid"></div>
+    <p class="mut" id="shop-status-msg" style="text-align:center;min-height:18px;font-weight:600"></p>
+    <div id="shop-action-area"></div>
+  </div>`;
+
+  document.body.appendChild(m);
+  renderShopItems();
+}
+
+function switchShopCat(cat) {
+  shopActiveCat = cat;
+  document.querySelectorAll('#shop-modal .dc-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  const currentId = shopPreview[cat];
+  shopSelectedItem = SHOP_ITEMS.find(x => x.id === currentId) || SHOP_ITEMS.find(x => x.category === cat);
+  renderShopItems();
+}
+
+function previewShopItem(itemId) {
+  const item = SHOP_ITEMS.find(x => x.id === itemId);
+  if (!item) return;
+  shopSelectedItem = item;
+  shopPreview[item.category] = item.id;
+  const frameEl = $('#dc-pv-frame'); if (frameEl) frameEl.className = `av-wrap ${shopPreview.frame}`;
+  const fxEl = $('#dc-pv-fx'); if (fxEl) fxEl.className = `pf-fx-layer ${shopPreview.effect}`;
+  const cardEl = $('#dc-pv-card'); if (cardEl) cardEl.dataset.pvTheme = shopPreview.theme.replace('theme_', '');
+  renderShopItems();
+}
+
+function renderShopItems() {
+  const grid = $('#dc-shop-grid'), actionArea = $('#shop-action-area');
+  if (!grid || !actionArea || !shopProfileRef) return;
+  const unlocked = shopProfileRef.unlocked_items || ['frame_none', 'effect_none', 'theme_prism'];
+  const items = SHOP_ITEMS.filter(x => x.category === shopActiveCat);
+
+  grid.innerHTML = items.map(item => {
+    const isOwned = unlocked.includes(item.id);
+    const isEquipped =
+      (item.category === 'frame' && shopProfileRef.equipped_frame === item.id) ||
+      (item.category === 'effect' && shopProfileRef.equipped_effect === item.id) ||
+      (item.category === 'theme' && shopProfileRef.equipped_theme === item.id);
+    const isSelected = shopSelectedItem && shopSelectedItem.id === item.id;
+
+    return `<div class="dc-item ${isSelected ? 'selected' : ''}" onclick="previewShopItem('${item.id}')">
+      <div class="dc-item-icon">${item.icon}</div>
+      <div class="dc-item-name">${item.name}</div>
+      ${isEquipped ? `<div class="dc-item-owned">✔ กำลังสวมใส่</div>` : isOwned ? `<div class="dc-item-owned">ปลดล็อกแล้ว</div>` : `<div class="dc-item-price">🪙 ${item.cost} แต้ม</div>`}
+    </div>`;
+  }).join('');
+
+  if (!shopSelectedItem) return;
+  const isOwned = unlocked.includes(shopSelectedItem.id);
+  const isEquipped =
+    (shopSelectedItem.category === 'frame' && shopProfileRef.equipped_frame === shopSelectedItem.id) ||
+    (shopSelectedItem.category === 'effect' && shopProfileRef.equipped_effect === shopSelectedItem.id) ||
+    (shopSelectedItem.category === 'theme' && shopProfileRef.equipped_theme === shopSelectedItem.id);
+
+  if (isEquipped) {
+    actionArea.innerHTML = `<button type="button" class="g" disabled style="width:100%;opacity:0.7">✔ สวมใส่ ${shopSelectedItem.name} อยู่แล้ว</button>`;
+  } else if (isOwned) {
+    actionArea.innerHTML = `<button type="button" class="b" style="width:100%" onclick="equipSelectedShopItem()">✨ สวมใส่ "${shopSelectedItem.name}"</button>`;
+  } else {
+    actionArea.innerHTML = `<button type="button" class="b" style="width:100%;background:linear-gradient(135deg,#F59E0B,#D97706);color:#000" onclick="buySelectedShopItem()">🪙 แลกซื้อ "${shopSelectedItem.name}" (${shopSelectedItem.cost} แต้ม)</button>`;
+  }
+}
+
+async function buySelectedShopItem() {
+  if (!shopSelectedItem || !shopProfileRef) return;
+  const msgEl = $('#shop-status-msg');
+  if (msgEl) { msgEl.style.color = '#FBBF24'; msgEl.textContent = 'กำลังแลกไอเทม...'; }
+  const { data, error } = await sb.rpc('buy_shop_item', { p_item_id: shopSelectedItem.id });
+  if (error) {
+    if (msgEl) { msgEl.style.color = '#F87171'; msgEl.textContent = error.message; }
+    return;
+  }
+  shopProfileRef.points = data.points;
+  shopProfileRef.unlocked_items = data.unlocked_items;
+  if ($('#shop-coin-val')) $('#shop-coin-val').textContent = data.points;
+  if ($('#my-coin-count')) $('#my-coin-count').textContent = data.points;
+  if (msgEl) { msgEl.style.color = '#34D399'; msgEl.textContent = `🎉 ปลดล็อก "${shopSelectedItem.name}" สำเร็จ!`; }
+  await equipSelectedShopItem();
+}
+
+async function equipSelectedShopItem() {
+  if (!shopSelectedItem || !shopProfileRef) return;
+  const msgEl = $('#shop-status-msg');
+  const { category, id, name } = shopSelectedItem;
+  const { error } = await sb.rpc('equip_shop_item', { p_category: category, p_item_id: id });
+  if (error) {
+    if (msgEl) { msgEl.style.color = '#F87171'; msgEl.textContent = error.message; }
+    return;
+  }
+  if (category === 'frame') shopProfileRef.equipped_frame = id;
+  if (category === 'effect') shopProfileRef.equipped_effect = id;
+  if (category === 'theme') {
+    shopProfileRef.equipped_theme = id;
+    setAppTheme(id.replace('theme_', ''));
+  }
+  if (msgEl) { msgEl.style.color = '#34D399'; msgEl.textContent = `✔ สวมใส่ "${name}" เรียบร้อย!`; }
+  renderShopItems();
+  profileView(false);
 }
 /* ---------- เริ่มต้น ---------- */
 sb.auth.onAuthStateChange((ev, s) => {

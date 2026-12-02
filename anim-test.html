@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NU Meet — Smooth Slide, Themes & Discord Shop Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #F9FAFB;
+      background: #05070A;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: 60px;
+    }
+
+    /* =========================================
+       1. พื้นหลังเคลื่อนไหวต่อเนื่อง (Animated Wave)
+       ========================================= */
+    #theme-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: #05070A;
+    }
+
+    .light-beam {
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(29, 78, 216, 0.55) 38%,
+        rgba(96, 165, 250, 0.85) 46%,
+        rgba(15, 23, 42, 0.9) 54%,
+        rgba(59, 130, 246, 0.45) 68%,
+        transparent 82%
+      );
+      filter: blur(36px);
+      animation: beamSlide 9s ease-in-out infinite alternate;
+      will-change: transform;
+      transition: background 0.7s ease;
+    }
+
+    .light-beam.second {
+      animation-duration: 13s;
+      animation-direction: alternate-reverse;
+      opacity: 0.65;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes beamSlide {
+      0%   { transform: translate3d(-14%, -8%, 0) rotate(-6deg) scale(1.05); }
+      50%  { transform: translate3d(10%, 6%, 0) rotate(4deg) scale(1.12); }
+      100% { transform: translate3d(-6%, 12%, 0) rotate(-3deg) scale(1.06); }
+    }
+
+    /* เปลี่ยนสีคลื่นแสงตามธีม */
+    body[data-theme="lava"] .light-beam {
+      background: linear-gradient(115deg, transparent 20%, rgba(220, 38, 38, 0.65) 40%, rgba(249, 115, 22, 0.9) 48%, rgba(0,0,0,0.9) 58%, transparent 80%);
+    }
+    body[data-theme="plasma"] .light-beam {
+      background: linear-gradient(115deg, transparent 20%, rgba(126, 34, 206, 0.65) 40%, rgba(192, 132, 252, 0.85) 48%, rgba(0,0,0,0.9) 58%, transparent 80%);
+    }
+    body[data-theme="pulse"] .light-beam {
+      background: linear-gradient(115deg, transparent 20%, rgba(5, 150, 105, 0.65) 40%, rgba(52, 211, 153, 0.85) 48%, rgba(0,0,0,0.9) 58%, transparent 80%);
+    }
+    body[data-theme="vortex"] .light-beam {
+      background: linear-gradient(115deg, transparent 20%, rgba(236, 72, 153, 0.65) 40%, rgba(99, 102, 241, 0.85) 48%, rgba(0,0,0,0.9) 58%, transparent 80%);
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .mut { font-size: 13px; color: rgba(255, 255, 255, 0.65); }
+
+    /* =========================================
+       ปุ่ม & ป้ายแต้มพื้นฐาน
+       ========================================= */
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #2D2215;
+      border: 1px solid #F59E0B;
+      color: #FBBF24;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .b {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #34D399;
+      color: #06281E;
+      cursor: pointer;
+    }
+    .g {
+      border: 1px solid #2A3038;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #1A2027;
+      color: #E5E7EB;
+      cursor: pointer;
+    }
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =========================================
+       2. แถบเลื่อนการ์ดรูปภาพแนวนอน (Scroll Snap)
+       ========================================= */
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 8px 4px 16px;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .slide-card {
+      flex: 0 0 82%;
+      scroll-snap-align: center;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(18, 22, 29, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s;
+      transform: scale(0.94);
+    }
+
+    .slide-card.is-center {
+      transform: scale(1);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide-img {
+      height: 170px;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-body {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill-tag {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: -8px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .dot.active {
+      width: 22px;
+      background: #fff;
+    }
+
+    /* =========================================
+       3. อนิเมชั่นเลื่อนขึ้นเมื่อไถหน้าจอ (Scroll Reveal)
+       ========================================= */
+    .reveal-card {
+      background: rgba(18, 22, 29, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       4. กรอบอวตาร (Avatar Frames) สไตล์ Discord
+       ========================================= */
+    .av-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .av-wrap img {
+      position: relative;
+      z-index: 1;
+      border-radius: 50%;
+      display: block;
+    }
+    .av-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .frame_neon_mint::before {
+      border: 3px solid #34D399;
+      box-shadow: 0 0 12px #34D399, inset 0 0 8px #34D399;
+      animation: pulseRing 2.2s ease-in-out infinite;
+    }
+    .frame_solar_gold::before {
+      inset: -5px;
+      padding: 3px;
+      background: conic-gradient(from 0deg, #F59E0B, #FEF08A, #D97706, #FBBF24, #F59E0B);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinFrame 4s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.75));
+    }
+    .frame_cyber_prism::before {
+      inset: -5px;
+      padding: 3.5px;
+      background: conic-gradient(from 0deg, #3B82F6, #EC4899, #8B5CF6, #10B981, #3B82F6);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinFrame 2.8s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.8));
+    }
+    .frame_inferno::before {
+      inset: -5px;
+      border: 3px dashed #F97316;
+      box-shadow: 0 0 14px #EF4444, inset 0 0 10px #F97316;
+      animation: spinFrame 8s linear infinite, pulseRing 1.6s ease-in-out infinite;
+    }
+
+    @keyframes spinFrame { to { transform: rotate(360deg); } }
+    @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(1.04); opacity: 1; } }
+
+    /* =========================================
+       5. เอฟเฟกต์โปรไฟล์ (Profile Header Effects)
+       ========================================= */
+    .ig-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(20, 25, 33, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+    }
+    .pf-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ig-head > *:not(.pf-fx-layer) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .effect_sparkle {
+      background-image:
+        radial-gradient(2px 2px at 18% 28%, #FEF08A, transparent),
+        radial-gradient(2.5px 2.5px at 72% 22%, #6EE7B7, transparent),
+        radial-gradient(2px 2px at 45% 75%, #93C5FD, transparent),
+        radial-gradient(3px 3px at 85% 68%, #FDE047, transparent),
+        radial-gradient(2px 2px at 28% 82%, #F9A8D4, transparent);
+      animation: fxTwinkle 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes fxTwinkle {
+      0%   { opacity: 0.35; transform: translateY(2px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+    }
+
+    .effect_aurora {
+      background: linear-gradient(120deg, rgba(16,185,129,0.28), rgba(59,130,246,0.28), rgba(168,85,247,0.28));
+      background-size: 200% 200%;
+      animation: fxAurora 5s ease infinite;
+    }
+    @keyframes fxAurora {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .effect_sakura {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(244, 114, 182, 0.35), transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(251, 113, 133, 0.25), transparent 50%);
+      animation: fxSakura 4s ease-in-out infinite alternate;
+    }
+    @keyframes fxSakura {
+      0%   { opacity: 0.55; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* =========================================
+       6. หน้าต่างร้านค้า & พรีวิวสไตล์ Discord
+       ========================================= */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 210;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #12161D;
+      border: 1px solid #2A3038;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .shop-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #251B38, #1A2436);
+      border: 1px solid #3B2D5E;
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+    }
+    .shop-banner:hover { border-color: #A78BFA; }
+
+    .dc-preview-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 16px;
+      background: linear-gradient(160deg, #161B24, #0F1319);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 10px 0;
+    }
+    .dc-preview-banner {
+      height: 54px;
+      margin: -16px -16px 0;
+      background: linear-gradient(90deg, #1E3A8A, #581C87, #065F46);
+      transition: background 0.4s ease;
+    }
+    .dc-preview-card[data-pv-theme="lava"] .dc-preview-banner   { background: linear-gradient(90deg, #991B1B, #EA580C); }
+    .dc-preview-card[data-pv-theme="plasma"] .dc-preview-banner { background: linear-gradient(90deg, #4C1D95, #9333EA); }
+    .dc-preview-card[data-pv-theme="pulse"] .dc-preview-banner  { background: linear-gradient(90deg, #064E3B, #10B981); }
+    .dc-preview-card[data-pv-theme="vortex"] .dc-preview-banner { background: linear-gradient(90deg, #831843, #4338CA); }
+
+    .dc-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .dc-tab {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid #2A3038;
+      background: #161B20;
+      color: #9CA3AF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dc-tab.active {
+      background: #27223B;
+      border-color: #A78BFA;
+      color: #F3E8FF;
+    }
+
+    .dc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .dc-item {
+      background: #161B20;
+      border: 1.5px solid #262C35;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .dc-item:active { transform: scale(0.97); }
+    .dc-item.selected { border-color: #A78BFA; background: #1E1B2E; }
+    .dc-item-icon { font-size: 26px; margin-bottom: 4px; }
+    .dc-item-name { font-size: 13px; font-weight: 700; color: #F9FAFB; }
+    .dc-item-price { font-size: 11px; color: #FBBF24; margin-top: 3px; font-weight: 600; }
+    .dc-item-owned { font-size: 11px; color: #34D399; margin-top: 3px; font-weight: 600; }
+  </style>
+</head>
+<body data-theme="prism">
+
+  <!-- พื้นหลังคลื่นแสงเคลื่อนไหว -->
+  <div id="theme-bg">
+    <div class="light-beam"></div>
+    <div class="light-beam second"></div>
+  </div>
+
+  <div class="container">
+    <!-- ส่วนที่ 0: การ์ดโปรไฟล์ตัวอย่าง + ปุ่มเปิดร้านค้าพรีวิว -->
+    <div>
+      <h2>0. เทสโปรไฟล์ & ร้านค้าสไตล์ Discord</h2>
+      <p class="mut">กดเปิดร้านค้าเพื่อลองสวมกรอบอวตาร เอฟเฟกต์ และธีมพื้นหลัง</p>
+    </div>
+
+    <div id="live-profile-box"></div>
+
+    <div class="shop-banner" onclick="openShopModal()">
+      <div>
+        <div style="font-size:15px;font-weight:700;color:#fff">🛍️ เปิดร้านค้า & พรีวิวกรอบโปรไฟล์</div>
+        <div class="mut" style="font-size:12px">ทดลองสวมกรอบอวตาร เอฟเฟกต์ และธีมพื้นหลัง</div>
+      </div>
+      <span class="pill-tag" style="background:#7C3AED;color:#fff">ลองเลย ›</span>
+    </div>
+
+    <!-- ส่วนที่ 1: แถบเลื่อนรูปภาพแนวนอน -->
+    <div>
+      <h2>1. ปัดเลื่อนการ์ดรูปภาพ (เปลี่ยนธีมตามสไลด์)</h2>
+      <p class="mut">ลองปัดซ้าย-ขวาบนการ์ด พื้นหลังจะเปลี่ยนโทนสีตามการ์ดตรงกลาง</p>
+    </div>
+
+    <div class="carousel-track" id="carousel">
+      <div class="slide-card is-center" data-theme="prism">
+        <img class="slide-img" src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="Campus" />
+        <div class="slide-body">
+          <div>
+            <div style="font-weight:700">โซนตึกเรียน & หอสมุด</div>
+            <div class="mut">ธีม Prism Blue</div>
+          </div>
+          <span class="pill-tag">กำลังฮิต</span>
+        </div>
+      </div>
+
+      <div class="slide-card" data-theme="lava">
+        <img class="slide-img" src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="Basketball" />
+        <div class="slide-body">
+          <div>
+            <div style="font-weight:700">สนามบาส & กีฬาเย็นนี้</div>
+            <div class="mut">ธีม Lava Orange</div>
+          </div>
+          <span class="pill-tag">หาตี้ 3x3</span>
+        </div>
+      </div>
+
+      <div class="slide-card" data-theme="plasma">
+        <img class="slide-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Music" />
+        <div class="slide-body">
+          <div>
+            <div style="font-weight:700">แชร์เพลง & นั่งชิลหน้ามอ</div>
+            <div class="mut">ธีม Plasma Purple</div>
+          </div>
+          <span class="pill-tag">คืนนี้</span>
+        </div>
+      </div>
+
+      <div class="slide-card" data-theme="pulse">
+        <img class="slide-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Cafe" />
+        <div class="slide-body">
+          <div>
+            <div style="font-weight:700">คาเฟ่ & ติวสอบไฟนอล</div>
+            <div class="mut">ธีม Pulse Emerald</div>
+          </div>
+          <span class="pill-tag">พร้อมติว</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dots" id="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- ส่วนที่ 2: รายการการ์ดสำหรับเทส Scroll Reveal -->
+    <div style="margin-top:8px">
+      <h2>2. ไถหน้าจอลงเพื่อดูอนิเมชั่นเด้งขึ้น</h2>
+      <p class="mut">การ์ดด้านล่างจะเลื่อนลอยขึ้นมาอัตโนมัติเมื่อเลื่อนมาถึง</p>
+    </div>
+
+    <div class="reveal-card"><div class="icon-box">🏀</div><div><b>ตี้บาสเย็นนี้ 17:30</b><div class="mut">ขาดอีก 2 คน ที่สนามกลาง มน.</div></div></div>
+    <div class="reveal-card"><div class="icon-box">💻</div><div><b>ติวเขียนโค้ด & Database</b><div class="mut">ชั้น 2 หอสมุด โต๊ะริมหน้าต่าง</div></div></div>
+    <div class="reveal-card"><div class="icon-box">🍜</div><div><b>หาเพื่อนกินก๋วยเตี๋ยวหลังมอ</b><div class="mut">ออกเดินทางในอีก 15 นาที</div></div></div>
+    <div class="reveal-card"><div class="icon-box">🎵</div><div><b>แชร์เพลย์ลิสต์อ่านหนังสือ</b><div class="mut">Lo-Fi & Chill Beats</div></div></div>
+    <div class="reveal-card"><div class="icon-box">🎮</div><div><b>เล่นมินิเกมเก็บแต้ม NU Coins</b><div class="mut">สะสมครบ 100 แต้มแลกกรอบโปรไฟล์</div></div></div>
+    <div class="reveal-card"><div class="icon-box">✨</div><div><b>อัปเดตโปรไฟล์สไตล์ใหม่</b><div class="mut">รองรับทั้งบนเว็บและแอปมือถือ</div></div></div>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+
+    /* ---------- ข้อมูลจำลองสำหรับหน้าเทส ---------- */
+    const mockProfile = {
+      display_name: 'นิสิต มน. (Demo)',
+      faculty: 'คณะวิทยาศาสตร์ • ปี 2',
+      avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+      points: 500,
+      unlocked_items: ['frame_none', 'effect_none', 'theme_prism'],
+      equipped_frame: 'frame_cyber_prism',
+      equipped_effect: 'effect_sparkle',
+      equipped_theme: 'theme_prism'
+    };
+
+    function renderLiveProfile() {
+      const box = $('#live-profile-box');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="ig-head">
+          <div class="pf-fx-layer ${mockProfile.equipped_effect}"></div>
+          <div class="av-wrap ${mockProfile.equipped_frame}">
+            <img src="${mockProfile.avatar_url}" alt="" style="width:68px;height:68px;object-fit:cover;border:2px solid #1F2937">
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px">
+              <span>${mockProfile.display_name}</span>
+              <span class="coin-pill">🪙 <span id="my-coin-count">${mockProfile.points}</span></span>
+            </div>
+            <div class="mut" style="margin-top:4px">${mockProfile.faculty}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- ร้านค้า & พรีวิวของตกแต่งสไตล์ Discord ---------- */
+    const SHOP_ITEMS = [
+      { id: 'frame_none', category: 'frame', name: 'ไม่ใส่กรอบ', icon: '⭕', cost: 0 },
+      { id: 'frame_neon_mint', category: 'frame', name: 'Neon Mint', icon: '💚', cost: 60 },
+      { id: 'frame_solar_gold', category: 'frame', name: 'Solar Gold', icon: '👑', cost: 100 },
+      { id: 'frame_cyber_prism', category: 'frame', name: 'Cyber Prism', icon: '🌈', cost: 150 },
+      { id: 'frame_inferno', category: 'frame', name: 'Inferno Ring', icon: '🔥', cost: 200 },
+
+      { id: 'effect_none', category: 'effect', name: 'ไม่มีเอฟเฟกต์', icon: '🚫', cost: 0 },
+      { id: 'effect_sparkle', category: 'effect', name: 'Sparkle Dust', icon: '✨', cost: 80 },
+      { id: 'effect_aurora', category: 'effect', name: 'Aurora Wave', icon: '🌌', cost: 120 },
+      { id: 'effect_sakura', category: 'effect', name: 'Sakura Glow', icon: '🌸', cost: 160 },
+
+      { id: 'theme_prism', category: 'theme', name: 'Prism Blue', icon: '💎', cost: 0 },
+      { id: 'theme_lava', category: 'theme', name: 'Lava Orange', icon: '🌋', cost: 90 },
+      { id: 'theme_plasma', category: 'theme', name: 'Plasma Purple', icon: '🔮', cost: 90 },
+      { id: 'theme_pulse', category: 'theme', name: 'Pulse Emerald', icon: '🌿', cost: 90 },
+      { id: 'theme_vortex', category: 'theme', name: 'Vortex Pink', icon: '🌀', cost: 140 }
+    ];
+
+    let shopActiveCat = 'frame';
+    let shopPreview = { frame: 'frame_none', effect: 'effect_none', theme: 'theme_prism' };
+    let shopSelectedItem = null;
+
+    function closeShopModal() {
+      const m = $('#shop-modal');
+      if (m) m.remove();
+    }
+
+    function openShopModal() {
+      closeShopModal();
+      shopActiveCat = 'frame';
+      shopPreview = {
+        frame: mockProfile.equipped_frame,
+        effect: mockProfile.equipped_effect,
+        theme: mockProfile.equipped_theme
+      };
+      shopSelectedItem = SHOP_ITEMS.find(x => x.id === shopPreview.frame) || SHOP_ITEMS[0];
+
+      const m = document.createElement('div');
+      m.id = 'shop-modal';
+      m.className = 'modal-bg';
+      m.onclick = e => { if (e.target === m) closeShopModal(); };
+
+      m.innerHTML = `<div class="modal-box">
+        <div class="line">
+          <h3 style="margin:0;font-size:17px">🛍️ ร้านค้า & พรีวิวโปรไฟล์</h3>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="coin-pill">🪙 <span id="shop-coin-val">${mockProfile.points}</span></span>
+            <button type="button" class="g" style="padding:4px 10px" onclick="closeShopModal()">✕</button>
+          </div>
+        </div>
+
+        <div class="dc-preview-card" id="dc-pv-card" data-pv-theme="${shopPreview.theme.replace('theme_', '')}">
+          <div class="dc-preview-banner"></div>
+          <div class="pf-fx-layer ${shopPreview.effect}" id="dc-pv-fx"></div>
+          <div style="display:flex;align-items:flex-end;gap:12px;margin-top:-26px;position:relative;z-index:2">
+            <div class="av-wrap ${shopPreview.frame}" id="dc-pv-frame">
+              <img src="${mockProfile.avatar_url}" alt="" style="width:68px;height:68px;object-fit:cover;background:#1F2937;border:3px solid #12161E">
+            </div>
+            <div style="padding-bottom:4px">
+              <div style="font-weight:700;font-size:16px;color:#fff">${mockProfile.display_name}</div>
+              <div class="mut" style="font-size:12px">${mockProfile.faculty} • พรีวิวตัวอย่าง</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dc-tabs">
+          <button type="button" class="dc-tab active" data-cat="frame" onclick="switchShopCat('frame')">⭕ กรอบอวตาร</button>
+          <button type="button" class="dc-tab" data-cat="effect" onclick="switchShopCat('effect')">✨ เอฟเฟกต์</button>
+          <button type="button" class="dc-tab" data-cat="theme" onclick="switchShopCat('theme')">🎨 ธีมพื้นหลัง</button>
+        </div>
+
+        <div class="dc-grid" id="dc-shop-grid"></div>
+        <p class="mut" id="shop-status-msg" style="text-align:center;min-height:18px;margin:8px 0;font-weight:600"></p>
+        <div id="shop-action-area"></div>
+      </div>`;
+
+      document.body.appendChild(m);
+      renderShopItems();
+    }
+
+    function switchShopCat(cat) {
+      shopActiveCat = cat;
+      document.querySelectorAll('#shop-modal .dc-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+      });
+      const currentId = shopPreview[cat];
+      shopSelectedItem = SHOP_ITEMS.find(x => x.id === currentId) || SHOP_ITEMS.find(x => x.category === cat);
+      renderShopItems();
+    }
+
+    function previewShopItem(itemId) {
+      const item = SHOP_ITEMS.find(x => x.id === itemId);
+      if (!item) return;
+      shopSelectedItem = item;
+      shopPreview[item.category] = item.id;
+
+      const frameEl = $('#dc-pv-frame');
+      if (frameEl) frameEl.className = `av-wrap ${shopPreview.frame}`;
+
+      const fxEl = $('#dc-pv-fx');
+      if (fxEl) fxEl.className = `pf-fx-layer ${shopPreview.effect}`;
+
+      const cardEl = $('#dc-pv-card');
+      if (cardEl) cardEl.dataset.pvTheme = shopPreview.theme.replace('theme_', '');
+
+      renderShopItems();
+    }
+
+    function renderShopItems() {
+      const grid = $('#dc-shop-grid');
+      const actionArea = $('#shop-action-area');
+      if (!grid || !actionArea) return;
+
+      const items = SHOP_ITEMS.filter(x => x.category === shopActiveCat);
+      grid.innerHTML = items.map(item => {
+        const isOwned = mockProfile.unlocked_items.includes(item.id);
+        const isEquipped =
+          (item.category === 'frame' && mockProfile.equipped_frame === item.id) ||
+          (item.category === 'effect' && mockProfile.equipped_effect === item.id) ||
+          (item.category === 'theme' && mockProfile.equipped_theme === item.id);
+        const isSelected = shopSelectedItem && shopSelectedItem.id === item.id;
+
+        return `<div class="dc-item ${isSelected ? 'selected' : ''}" onclick="previewShopItem('${item.id}')">
+          <div class="dc-item-icon">${item.icon}</div>
+          <div class="dc-item-name">${item.name}</div>
+          ${isEquipped
+            ? `<div class="dc-item-owned">✔ กำลังสวมใส่</div>`
+            : isOwned
+              ? `<div class="dc-item-owned">ปลดล็อกแล้ว</div>`
+              : `<div class="dc-item-price">🪙 ${item.cost} แต้ม</div>`
+          }
+        </div>`;
+      }).join('');
+
+      if (!shopSelectedItem) return;
+      const isOwned = mockProfile.unlocked_items.includes(shopSelectedItem.id);
+      const isEquipped =
+        (shopSelectedItem.category === 'frame' && mockProfile.equipped_frame === shopSelectedItem.id) ||
+        (shopSelectedItem.category === 'effect' && mockProfile.equipped_effect === shopSelectedItem.id) ||
+        (shopSelectedItem.category === 'theme' && mockProfile.equipped_theme === shopSelectedItem.id);
+
+      if (isEquipped) {
+        actionArea.innerHTML = `<button type="button" class="g" disabled style="width:100%;opacity:0.7">✔ สวมใส่ ${shopSelectedItem.name} อยู่แล้ว</button>`;
+      } else if (isOwned) {
+        actionArea.innerHTML = `<button type="button" class="b" style="width:100%" onclick="equipSelectedShopItem()">✨ สวมใส่ "${shopSelectedItem.name}"</button>`;
+      } else {
+        actionArea.innerHTML = `<button type="button" class="b" style="width:100%;background:linear-gradient(135deg,#F59E0B,#D97706);color:#000" onclick="buySelectedShopItem()">🪙 แลกซื้อ "${shopSelectedItem.name}" (${shopSelectedItem.cost} แต้ม)</button>`;
+      }
+    }
+
+    function buySelectedShopItem() {
+      if (!shopSelectedItem) return;
+      const msgEl = $('#shop-status-msg');
+      if (mockProfile.points < shopSelectedItem.cost) {
+        if (msgEl) { msgEl.style.color = '#F87171'; msgEl.textContent = 'แต้มไม่พอ!'; }
+        return;
+      }
+      mockProfile.points -= shopSelectedItem.cost;
+      mockProfile.unlocked_items.push(shopSelectedItem.id);
+      if ($('#shop-coin-val')) $('#shop-coin-val').textContent = mockProfile.points;
+      equipSelectedShopItem();
+    }
+
+    function equipSelectedShopItem() {
+      if (!shopSelectedItem) return;
+      const msgEl = $('#shop-status-msg');
+      const { category, id, name } = shopSelectedItem;
+
+      if (category === 'frame') mockProfile.equipped_frame = id;
+      if (category === 'effect') mockProfile.equipped_effect = id;
+      if (category === 'theme') {
+        mockProfile.equipped_theme = id;
+        document.body.dataset.theme = id.replace('theme_', '');
+      }
+
+      if (msgEl) { msgEl.style.color = '#34D399'; msgEl.textContent = `✔ สวมใส่ "${name}" เรียบร้อย!`; }
+      renderShopItems();
+      renderLiveProfile();
+    }
+
+    /* ---------- ระบบ Carousel & Scroll Reveal ---------- */
+    const carousel = document.getElementById('carousel');
+    const cards = Array.from(carousel.querySelectorAll('.slide-card'));
+    const dots = Array.from(document.querySelectorAll('#dots .dot'));
+
+    carousel.addEventListener('scroll', () => {
+      const center = carousel.scrollLeft + carousel.offsetWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(center - cardCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      cards.forEach((c, i) => c.classList.toggle('is-center', i === closestIdx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === closestIdx));
+      document.body.dataset.theme = cards[closestIdx].dataset.theme;
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-card').forEach(el => observer.observe(el));
+    renderLiveProfile();
+  </script>
+</body>
+</html>

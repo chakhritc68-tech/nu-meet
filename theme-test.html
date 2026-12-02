@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NU Meet — Animated Gradient Theme Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #F9FAFB;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: #05070A;
+      overflow-x: hidden;
+    }
+
+    /* พื้นหลัง Animated Gradient */
+    #theme-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #05070A;
+      overflow: hidden;
+    }
+
+    #theme-bg::before,
+    #theme-bg::after {
+      content: "";
+      position: absolute;
+      inset: -45%;
+      filter: blur(75px);
+      opacity: 0.85;
+      transition: background 0.8s ease, opacity 0.6s ease;
+      animation: themeDrift 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    #theme-bg::after {
+      animation-duration: 20s;
+      animation-direction: alternate-reverse;
+      opacity: 0.6;
+    }
+
+    @keyframes themeDrift {
+      0%   { transform: translate(-8%, -6%) rotate(0deg) scale(1); }
+      50%  { transform: translate(6%, 8%) rotate(14deg) scale(1.1); }
+      100% { transform: translate(-4%, 10%) rotate(-10deg) scale(1.04); }
+    }
+
+    /* 6 โทนสีตามตัวอย่าง */
+    body[data-theme="prism"] #theme-bg::before  { background: linear-gradient(125deg, #000 22%, #1D4ED8 50%, #60A5FA 68%, #000 88%); }
+    body[data-theme="prism"] #theme-bg::after   { background: radial-gradient(circle at 78% 22%, rgba(96, 165, 250, 0.7), transparent 55%); }
+
+    body[data-theme="lava"] #theme-bg::before   { background: radial-gradient(circle at 22% 85%, #F97316, #DC2626 36%, #000 72%); }
+    body[data-theme="lava"] #theme-bg::after    { background: radial-gradient(circle at 75% 90%, rgba(251, 146, 60, 0.75), transparent 55%); }
+
+    body[data-theme="plasma"] #theme-bg::before { background: radial-gradient(circle at 80% 20%, #9333EA, #581C87 40%, #000 75%); }
+    body[data-theme="plasma"] #theme-bg::after  { background: radial-gradient(circle at 18% 82%, rgba(168, 85, 247, 0.65), transparent 55%); }
+
+    body[data-theme="pulse"] #theme-bg::before  { background: radial-gradient(circle at 50% 50%, #10B981, #064E3B 42%, #000 76%); }
+    body[data-theme="pulse"] #theme-bg::after   { background: radial-gradient(circle at 20% 25%, rgba(52, 211, 153, 0.5), transparent 52%); }
+
+    body[data-theme="vortex"] #theme-bg::before { background: conic-gradient(from 180deg at 50% 50%, #000, #EC4899, #6366F1, #000); }
+    body[data-theme="vortex"] #theme-bg::after  { background: radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.45), transparent 60%); }
+
+    body[data-theme="mist"] #theme-bg::before   { background: radial-gradient(circle at 30% 30%, #475569, #1E293B 45%, #090D16 80%); }
+    body[data-theme="mist"] #theme-bg::after    { background: radial-gradient(circle at 80% 75%, rgba(148, 163, 184, 0.4), transparent 55%); }
+
+    /* คอนเทนเนอร์จำลองหน้าจอแอป */
+    .stage {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hero-title {
+      text-align: center;
+      font-size: clamp(32px, 8vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* แถบปุ่มสลับธีมแบบ Glass Pill */
+    .theme-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(20, 24, 30, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .theme-dock::-webkit-scrollbar { display: none; }
+
+    .theme-pill {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .theme-pill:hover { color: #fff; }
+    .theme-pill.active {
+      background: #F3F4F6;
+      color: #0B0E11;
+      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.28);
+    }
+
+    /* การ์ดจำลอง UI แบบ Glassmorphism */
+    .preview-card {
+      width: 100%;
+      background: rgba(16, 20, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34D399, #3B82F6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      color: #FBBF24;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 3px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .glass-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .glass-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  </style>
+</head>
+<body data-theme="prism">
+  <div id="theme-bg"></div>
+
+  <div class="stage">
+    <h1 class="hero-title">NU Meet<br>Themes</h1>
+
+    <div class="theme-dock" id="theme-dock">
+      <button type="button" class="theme-pill" data-t="prism" onclick="setAppTheme('prism')">Prism</button>
+      <button type="button" class="theme-pill" data-t="lava" onclick="setAppTheme('lava')">Lava</button>
+      <button type="button" class="theme-pill" data-t="plasma" onclick="setAppTheme('plasma')">Plasma</button>
+      <button type="button" class="theme-pill" data-t="pulse" onclick="setAppTheme('pulse')">Pulse</button>
+      <button type="button" class="theme-pill" data-t="vortex" onclick="setAppTheme('vortex')">Vortex</button>
+      <button type="button" class="theme-pill" data-t="mist" onclick="setAppTheme('mist')">Mist</button>
+    </div>
+
+    <div class="preview-card">
+      <div class="card-top">
+        <div class="avatar">🏀</div>
+        <div>
+          <div class="name-row">
+            <span>ตัวอย่างโปรไฟล์</span>
+            <span class="coin-pill">🪙 250</span>
+          </div>
+          <div class="sub">วิทยาการคอมพิวเตอร์ ปี 2 • โหมดปัจจุบัน: <b id="theme-label">Prism</b></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="glass-btn">🎮 มินิเกมเก็บแต้ม</button>
+        <button type="button" class="glass-btn">🛍️ ร้านค้าตกแต่ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setAppTheme(themeName) {
+      document.body.dataset.theme = themeName;
+      localStorage.setItem('nu_meet_theme', themeName);
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.t === themeName);
+      });
+      const lbl = document.getElementById('theme-label');
+      if (lbl) lbl.textContent = themeName.charAt(0).toUpperCase() + themeName.slice(1);
+    }
+
+    setAppTheme(localStorage.getItem('nu_meet_theme') || 'prism');
+  </script>
+</body>
+</html>
