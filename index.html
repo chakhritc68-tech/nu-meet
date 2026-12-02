@@ -226,6 +226,21 @@ body[data-theme="vortex"] .light-beam{background:conic-gradient(from 180deg at 5
 .dc-item-name{font-size:13px;font-weight:700;color:#F9FAFB}
 .dc-item-price{font-size:11px;color:#FBBF24;margin-top:3px;font-weight:600}
 .dc-item-owned{font-size:11px;color:#34D399;margin-top:3px;font-weight:600}
+
+/* ศูนย์แจ้งเตือนสไตล์ IG (Activity Center) */
+.bell-btn{position:relative;min-height:38px;padding:0 12px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.bell-dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#EF4444;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid #0B0E11}
+.bell-dot.show{display:flex}
+.act-sec{font-size:14px;font-weight:700;color:#fff;margin:8px 0 2px}
+.act-row{display:flex;align-items:center;gap:12px;padding:8px 6px;border-radius:12px;cursor:pointer;transition:background .15s}
+.act-row:hover{background:#1A2027}
+.act-row.unread{background:rgba(251,146,60,.08)}
+.act-av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#1E242B;border:1.5px solid #2A3038;flex-shrink:0}
+.act-txt{flex:1;min-width:0;font-size:13px;line-height:1.4;color:#E5E7EB;overflow-wrap:anywhere}
+.act-txt b{color:#fff;font-weight:700}
+.act-time{color:#9CA3AF;font-size:12px;margin-left:4px;white-space:nowrap}
+.act-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#1E242B;border:1px solid #2A3038;flex-shrink:0}
+.act-thumb-txt{width:44px;height:44px;border-radius:8px;background:#1A2027;border:1px solid #2A3038;padding:4px;font-size:9px;color:#9CA3AF;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;flex-shrink:0}
 </style>
 </head>
 <body data-theme="prism">
@@ -293,7 +308,7 @@ const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let me = null, email = '', deck = [], deckRaw = [], chan = null, mnames = [], mpids = [], uid = null, myPostsCache = [], viewPostsCache = [], feedTab = 'photos';
 let storyGroups = [], svTimer = null, blockedSet = new Set();
-let globalChan = null, activeChatId = null, unreadCount = 0, myMatchMap = new Map(), myPostIds = new Set();
+let globalChan = null, activeChatId = null, unreadCount = 0, myMatchMap = new Map(), myPostIds = new Set(), myThreadIds = new Set();
 let fSearch = '', fFac = '', fYear = '', fPlace = '', allPlacesCache = [], candPlacesMap = new Map();
 let camStream = null, camFacing = 'user', stImgEl = null, stScale = 1, stPosX = 0, stPosY = 0, stDrag = null;
 let bgAudio = null, playingUrl = '', stMusic = null, pfMusic = null, musicPickerCb = null;
@@ -621,7 +636,12 @@ function showToast(title, body, onClick) {
   showBrowserNotify(title, body);
   setTimeout(() => item.remove(), 4500);
 }
-let lastNotifyAt = localStorage.getItem('nu_last_notify_at') || new Date().toISOString();
+
+/* ---------- ระบบแจ้งเตือนรวม (Activity Center + Missed Alerts) ---------- */
+let lastNotifyAt = localStorage.getItem('nu_last_notify_at') || new Date(Date.now() - 60000).toISOString();
+let lastActSeenAt = localStorage.getItem('nu_act_seen_at') || new Date(0).toISOString();
+let actUnreadCount = 0;
+
 function markNotified(iso) {
   if (iso && iso > lastNotifyAt) {
     lastNotifyAt = iso;
@@ -629,13 +649,33 @@ function markNotified(iso) {
   }
 }
 
+function setActivityBadge(n) {
+  actUnreadCount = Math.max(0, n);
+  document.querySelectorAll('.bell-dot').forEach(el => {
+    el.textContent = actUnreadCount > 9 ? '9+' : actUnreadCount;
+    el.classList.toggle('show', actUnreadCount > 0);
+  });
+}
+
+function formatActTime(iso) {
+  if (!iso) return '';
+  const diff = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (diff < 60) return 'เมื่อกี้';
+  if (diff < 3600) return Math.floor(diff / 60) + ' น.';
+  if (diff < 86400) return Math.floor(diff / 3600) + ' ชม.';
+  if (diff < 604800) return Math.floor(diff / 86400) + ' วัน';
+  return new Date(iso).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
+}
+
 async function syncMatchAndPostIds() {
   if (!me) return;
-  const [{ data: ms }, { data: pts }] = await Promise.all([
+  const [{ data: ms }, { data: pts }, { data: ths }] = await Promise.all([
     sb.from('matches').select('id, user_a, user_b'),
-    sb.from('posts').select('id').eq('user_id', me.id)
+    sb.from('posts').select('id').eq('user_id', me.id),
+    sb.from('threads').select('id').eq('user_id', me.id)
   ]);
   myPostIds = new Set((pts || []).map(p => p.id));
+  myThreadIds = new Set((ths || []).map(t => t.id));
   const peerIds = (ms || []).map(m => m.user_a === me.id ? m.user_b : m.user_a);
   const { data: ps } = peerIds.length ? await sb.from('profiles').select('id, display_name').in('id', peerIds) : { data: [] };
   const nameMap = Object.fromEntries((ps || []).map(p => [p.id, p.display_name]));
@@ -645,11 +685,211 @@ async function syncMatchAndPostIds() {
   }));
 }
 
+async function fetchActivityItems() {
+  if (!me) return [];
+  const [{ data: myPosts }, { data: myThreads }, { data: myMatches }] = await Promise.all([
+    sb.from('posts').select('id, caption, image_url, created_at').eq('user_id', me.id),
+    sb.from('threads').select('id, title, created_at').eq('user_id', me.id),
+    sb.from('matches').select('id, user_a, user_b, created_at')
+  ]);
+
+  const postMap = new Map((myPosts || []).map(p => [p.id, p]));
+  const threadMap = new Map((myThreads || []).map(t => [t.id, t]));
+  const postIds = [...postMap.keys()];
+  const threadIds = [...threadMap.keys()];
+  const items = [];
+
+  if (postIds.length) {
+    let likesRes = await sb.from('post_likes')
+      .select('post_id, user_id, created_at, profiles!user_id(display_name, avatar_url)')
+      .in('post_id', postIds)
+      .neq('user_id', me.id);
+    if (likesRes.error) {
+      likesRes = await sb.from('post_likes')
+        .select('post_id, user_id, profiles!user_id(display_name, avatar_url)')
+        .in('post_id', postIds)
+        .neq('user_id', me.id);
+    }
+
+    const { data: cmts } = await sb.from('post_comments')
+      .select('id, post_id, user_id, body, created_at, profiles!user_id(display_name, avatar_url)')
+      .in('post_id', postIds)
+      .neq('user_id', me.id);
+
+    for (const l of (likesRes.data || [])) {
+      const pt = postMap.get(l.post_id);
+      items.push({
+        type: 'like',
+        actorId: l.user_id,
+        actorName: l.profiles?.display_name || 'นิสิต',
+        actorAvatar: l.profiles?.avatar_url || '',
+        text: 'ถูกใจโพสต์ของคุณ',
+        createdAt: l.created_at || pt?.created_at || new Date().toISOString(),
+        postId: l.post_id,
+        thumbUrl: pt?.image_url || '',
+        thumbText: pt?.caption || 'โพสต์'
+      });
+    }
+
+    for (const c of (cmts || [])) {
+      const pt = postMap.get(c.post_id);
+      items.push({
+        type: 'comment',
+        actorId: c.user_id,
+        actorName: c.profiles?.display_name || 'นิสิต',
+        actorAvatar: c.profiles?.avatar_url || '',
+        text: `คอมเมนต์ในโพสต์ของคุณ: ${c.body}`,
+        createdAt: c.created_at,
+        postId: c.post_id,
+        thumbUrl: pt?.image_url || '',
+        thumbText: pt?.caption || 'โพสต์'
+      });
+    }
+  }
+
+  if (threadIds.length) {
+    const { data: reps } = await sb.from('thread_replies')
+      .select('id, thread_id, user_id, body, created_at, profiles!user_id(display_name, avatar_url)')
+      .in('thread_id', threadIds)
+      .neq('user_id', me.id);
+
+    for (const r of (reps || [])) {
+      const th = threadMap.get(r.thread_id);
+      items.push({
+        type: 'reply',
+        actorId: r.user_id,
+        actorName: r.profiles?.display_name || 'นิสิต',
+        actorAvatar: r.profiles?.avatar_url || '',
+        text: `ตอบกลับกระทู้ "${th?.title || ''}": ${r.body}`,
+        createdAt: r.created_at,
+        threadId: r.thread_id,
+        thumbText: '💬 กระทู้'
+      });
+    }
+  }
+
+  const peerIds = (myMatches || []).map(m => m.user_a === me.id ? m.user_b : m.user_a);
+  if (peerIds.length) {
+    const { data: peers } = await sb.from('profiles').select('id, display_name, avatar_url').in('id', peerIds);
+    const pMap = new Map((peers || []).map(p => [p.id, p]));
+    for (const m of (myMatches || [])) {
+      const pid = m.user_a === me.id ? m.user_b : m.user_a;
+      const u = pMap.get(pid);
+      if (u) {
+        items.push({
+          type: 'match',
+          actorId: pid,
+          actorName: u.display_name || 'นิสิต',
+          actorAvatar: u.avatar_url || '',
+          text: 'แมตช์กับคุณแล้ว 🎉 แตะเพื่อเริ่มแชท',
+          createdAt: m.created_at,
+          peerId: pid,
+          thumbText: '💬 แชท'
+        });
+      }
+    }
+  }
+
+  items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  return items.slice(0, 40);
+}
+
+async function openSinglePostById(postId) {
+  const { data: pt } = await sb.from('posts').select('*').eq('id', postId).maybeSingle();
+  if (!pt) return alert('ไม่พบโพสต์นี้แล้ว');
+  const m = document.createElement('div');
+  m.id = 'single-post-modal';
+  m.className = 'modal-bg';
+  m.style.zIndex = '230';
+  m.onclick = e => { if (e.target === m) m.remove(); };
+  m.innerHTML = `<div class="modal-box">
+    <div class="line">
+      <span class="mut">${new Date(pt.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}</span>
+      <button type="button" class="g" style="min-height:32px;padding:0 12px" onclick="document.getElementById('single-post-modal').remove()">✕ ปิด</button>
+    </div>
+    ${pt.place_name ? `<div><span class="t">${esc(pt.place_name)}</span></div>` : ''}
+    ${pt.image_url ? `<img class="post-img" style="max-height:55vh" src="${esc(pt.image_url)}" alt="">` : ''}
+    ${pt.caption ? `<p style="margin:0;white-space:pre-wrap;line-height:1.5;font-size:14px">${esc(pt.caption)}</p>` : ''}
+    <button type="button" class="b" style="min-height:40px" onclick="document.getElementById('single-post-modal').remove();go('feed')">ไปดูคอมเมนต์ในฟีด ›</button>
+  </div>`;
+  document.body.appendChild(m);
+}
+
+async function openActivityModal() {
+  const old = $('#act-modal');
+  if (old) old.remove();
+
+  const m = document.createElement('div');
+  m.id = 'act-modal';
+  m.className = 'modal-bg';
+  m.style.zIndex = '220';
+  m.onclick = e => { if (e.target === m) m.remove(); };
+  m.innerHTML = `<div class="modal-box" style="max-height:86vh">
+    <div class="line">
+      <h3 style="margin:0">🔔 การแจ้งเตือน</h3>
+      <button type="button" class="g" style="min-height:32px;padding:0 12px" onclick="document.getElementById('act-modal').remove()">✕ ปิด</button>
+    </div>
+    <div id="act-list" style="display:flex;flex-direction:column;gap:4px">
+      <p class="mut" style="text-align:center;padding:24px 0">กำลังโหลดการแจ้งเตือน...</p>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+
+  const prevSeen = lastActSeenAt;
+  const items = await fetchActivityItems();
+  lastActSeenAt = new Date().toISOString();
+  localStorage.setItem('nu_act_seen_at', lastActSeenAt);
+  setActivityBadge(0);
+
+  const listEl = $('#act-list');
+  if (!listEl) return;
+  if (!items.length) {
+    listEl.innerHTML = '<p class="mut" style="text-align:center;padding:30px 0">ยังไม่มีการแจ้งเตือนใหม่</p>';
+    return;
+  }
+
+  const now = Date.now();
+  const groups = { 'วันนี้': [], 'สัปดาห์นี้': [], 'เดือนนี้': [] };
+  for (const it of items) {
+    const age = now - new Date(it.createdAt).getTime();
+    if (age < 86400 * 1000) groups['วันนี้'].push(it);
+    else if (age < 7 * 86400 * 1000) groups['สัปดาห์นี้'].push(it);
+    else groups['เดือนนี้'].push(it);
+  }
+
+  listEl.innerHTML = Object.entries(groups).filter(([, arr]) => arr.length).map(([label, arr]) => `
+    <div class="act-sec">${label}</div>
+    ${arr.map((it, i) => {
+      const isUnread = it.createdAt > prevSeen;
+      const thumbHtml = it.thumbUrl
+        ? `<img class="act-thumb" src="${esc(it.thumbUrl)}" alt="">`
+        : `<div class="act-thumb-txt">${esc((it.thumbText || '').slice(0, 18))}</div>`;
+      return `<div class="act-row ${isUnread ? 'unread' : ''}" data-act-idx="${label}-${i}">
+        <img class="act-av" src="${esc(it.actorAvatar)}" alt="" style="${it.actorAvatar ? '' : 'opacity:0.4'}" onclick="event.stopPropagation();document.getElementById('act-modal').remove();viewUserProfile('${it.actorId}')">
+        <div class="act-txt"><b>${esc(it.actorName)}</b> ${esc(it.text)}<span class="act-time">${formatActTime(it.createdAt)}</span></div>
+        ${thumbHtml}
+      </div>`;
+    }).join('')}
+  `).join('');
+
+  Object.entries(groups).filter(([, arr]) => arr.length).forEach(([label, arr]) => {
+    arr.forEach((it, i) => {
+      const row = listEl.querySelector(`[data-act-idx="${label}-${i}"]`);
+      if (!row) return;
+      row.onclick = () => {
+        m.remove();
+        if (it.postId) openSinglePostById(it.postId);
+        else if (it.threadId) openThread(it.threadId);
+        else if (it.peerId) openChatWithPeer(it.peerId, it.actorName);
+      };
+    });
+  });
+}
+
 async function checkMissedNotifications() {
   if (!me) return;
   await syncMatchAndPostIds();
   const matchIds = [...myMatchMap.keys()];
-  const postIds = [...myPostIds];
 
   if (matchIds.length) {
     const { data: newMsgs } = await sb.from('messages')
@@ -670,18 +910,15 @@ async function checkMissedNotifications() {
     }
   }
 
-  if (postIds.length) {
-    const { data: newCmts } = await sb.from('post_comments')
-      .select('id, post_id, user_id, body, created_at')
-      .in('post_id', postIds)
-      .neq('user_id', me.id)
-      .gt('created_at', lastNotifyAt)
-      .order('created_at', { ascending: true });
+  const acts = await fetchActivityItems();
+  const unreadActs = acts.filter(it => it.createdAt > lastActSeenAt);
+  setActivityBadge(unreadActs.length);
 
-    for (const c of (newCmts || [])) {
-      markNotified(c.created_at);
-      showToast('💬 มีคอมเมนต์ใหม่ในโพสต์ของคุณ', c.body, () => go('feed'));
-    }
+  const brandNew = acts.filter(it => it.createdAt > lastNotifyAt).reverse();
+  for (const it of brandNew) {
+    markNotified(it.createdAt);
+    const prefix = it.type === 'like' ? '❤️ ' : it.type === 'comment' ? '💬 ' : '🔔 ';
+    showToast(prefix + it.actorName, it.text, () => openActivityModal());
   }
 }
 
@@ -693,6 +930,7 @@ async function startGlobalNotify() {
   if (!me) return;
   if (globalChan) { sb.removeChannel(globalChan); globalChan = null; }
   await syncMatchAndPostIds();
+  checkMissedNotifications();
 
   globalChan = sb.channel('global-notify-' + me.id)
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'matches' }, async p => {
@@ -700,7 +938,8 @@ async function startGlobalNotify() {
       if (m.user_a === me.id || m.user_b === me.id) {
         await syncMatchAndPostIds();
         const info = myMatchMap.get(m.id);
-        showToast('🎉 แมตช์ใหม่!', `คุณแมตช์กับ ${info?.peerName || 'เพื่อนใหม่'} แล้ว`, () => go('chats'));
+        setActivityBadge(actUnreadCount + 1);
+        showToast('🎉 แมตช์ใหม่!', `คุณแมตช์กับ ${info?.peerName || 'เพื่อนใหม่'} แล้ว`, () => openActivityModal());
       }
     })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async p => {
@@ -714,16 +953,32 @@ async function startGlobalNotify() {
       setChatBadge(unreadCount + 1);
       showToast('💬 ' + info.peerName, m.body, () => openChatWithPeer(info.peerId, info.peerName));
     })
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_likes' }, p => {
-      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) {
-        showToast('❤️ มีคนถูกใจโพสต์ของคุณ', 'แตะเพื่อดูฟีด', () => go('feed'));
-      }
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_likes' }, async p => {
+      if (p.new.user_id === me.id) return;
+      if (!myPostIds.has(p.new.post_id)) await syncMatchAndPostIds();
+      if (!myPostIds.has(p.new.post_id)) return;
+      markNotified(p.new.created_at || new Date().toISOString());
+      setActivityBadge(actUnreadCount + 1);
+      const { data: u } = await sb.from('profiles').select('display_name').eq('id', p.new.user_id).maybeSingle();
+      showToast('❤️ ' + (u?.display_name || 'มีคน'), 'ถูกใจโพสต์ของคุณ', () => openActivityModal());
     })
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_comments' }, p => {
-      if (p.new.user_id !== me.id && myPostIds.has(p.new.post_id)) {
-        markNotified(p.new.created_at || new Date().toISOString());
-        showToast('💬 มีคอมเมนต์ใหม่ในโพสต์ของคุณ', p.new.body, () => go('feed'));
-      }
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'post_comments' }, async p => {
+      if (p.new.user_id === me.id) return;
+      if (!myPostIds.has(p.new.post_id)) await syncMatchAndPostIds();
+      if (!myPostIds.has(p.new.post_id)) return;
+      markNotified(p.new.created_at || new Date().toISOString());
+      setActivityBadge(actUnreadCount + 1);
+      const { data: u } = await sb.from('profiles').select('display_name').eq('id', p.new.user_id).maybeSingle();
+      showToast('💬 ' + (u?.display_name || 'มีคน'), `คอมเมนต์: ${p.new.body}`, () => openActivityModal());
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'thread_replies' }, async p => {
+      if (p.new.user_id === me.id) return;
+      if (!myThreadIds.has(p.new.thread_id)) await syncMatchAndPostIds();
+      if (!myThreadIds.has(p.new.thread_id)) return;
+      markNotified(p.new.created_at || new Date().toISOString());
+      setActivityBadge(actUnreadCount + 1);
+      const { data: u } = await sb.from('profiles').select('display_name').eq('id', p.new.user_id).maybeSingle();
+      showToast('💬 ' + (u?.display_name || 'มีคน'), `ตอบกระทู้: ${p.new.body}`, () => openActivityModal());
     })
     .subscribe();
 }
@@ -1149,7 +1404,9 @@ async function loadStoryBarHtml() {
 }
 async function feedView(tab = 'photos') {
   feedTab = tab;
-  app.innerHTML = `<h2>ฟีดชาว มน.</h2><p class="mut">กำลังโหลด...</p>`;
+  const feedHeadHtml = `<div class="line"><h2 style="margin:0">ฟีดชาว มน.</h2><button type="button" class="g bell-btn" onclick="openActivityModal()">🔔<span class="bell-dot"></span></button></div>`;
+  app.innerHTML = `${feedHeadHtml}<p class="mut">กำลังโหลด...</p>`;
+  setActivityBadge(actUnreadCount);
   const storyBarHtml = await loadStoryBarHtml();
   const segHtml = `<div class="seg"><button class="${tab === 'photos' ? 'on' : ''}" onclick="feedView('photos')">🖼️ ฟีด</button><button class="${tab === 'threads' ? 'on' : ''}" onclick="feedView('threads')">💬 กระทู้</button><button class="${tab === 'checkins' ? 'on' : ''}" onclick="feedView('checkins')">📍 เช็กอิน</button></div>`;
 
@@ -1161,7 +1418,7 @@ async function feedView(tab = 'photos') {
     ]);
     const filtered = (list || []).filter(c => !blockedSet.has(c.user_id));
     const placeOpts = (pl || []).map(x => `<option value="${esc(x.icon + ' ' + x.name)}">${esc(x.icon)} ${esc(x.name)}</option>`).join('');
-    app.innerHTML = `<h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
+    app.innerHTML = `${feedHeadHtml}${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
     <div class="card"><div class="cb">
       <div class="line"><h3 style="margin:0">📍 เช็กอิน / ตั้งตี้สด</h3><span class="t warn">⏳ อยู่ได้ 3 ชม.</span></div>
       <select id="ck-place" class="i" style="height:42px;font-size:14px"><option value="">-- เลือกสถานที่ใน มน. * --</option>${placeOpts}<option value="📍 รอบๆ ม.นเรศวร">📍 รอบๆ ม.นเรศวร</option></select>
@@ -1177,6 +1434,7 @@ async function feedView(tab = 'photos') {
         <div style="font-size:15px;color:#fff;font-weight:600">${esc(ck.activity)}</div>
       </div></div>`;
     }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีใครเช็กอินตอนนี้</p>'}`;
+    setActivityBadge(actUnreadCount);
     return;
   }
 
@@ -1185,7 +1443,7 @@ async function feedView(tab = 'photos') {
     const cutoff = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
     const { data: threads, error } = await sb.from('threads').select('*, profiles!user_id(display_name, faculty, avatar_url), thread_replies(id)').gt('last_activity_at', cutoff).order('last_activity_at', { ascending: false }).limit(40);
     const filtered = (threads || []).filter(t => !blockedSet.has(t.user_id));
-    app.innerHTML = `<h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
+    app.innerHTML = `${feedHeadHtml}${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
     <div class="card"><div class="cb">
       <div class="line"><h3 style="margin:0">ตั้งกระทู้สอบถาม</h3><span class="t warn">⏳ ลบใน 12 ชม. หากไร้การตอบ</span></div>
       <select id="th-cat" class="i" style="height:40px;font-size:14px"><option value="ทั่วไป">📌 หมวด: ทั่วไป</option><option value="การเรียน">📚 หมวด: การเรียน</option><option value="ของกิน">🍜 หมวด: ของกินรอบ ม.</option><option value="หาเพื่อน">🤝 หมวด: ชวนทำกิจกรรม / หาตี้</option><option value="ของหาย">🔍 หมวด: ของหาย / แจ้งข่าว</option></select>
@@ -1203,6 +1461,7 @@ async function feedView(tab = 'photos') {
         <div class="line" style="border-top:1px solid #232931;padding-top:8px;margin-top:2px"><div style="display:flex;align-items:center;gap:8px"><img class="av-sm" style="width:26px;height:26px" src="${esc(u.avatar_url || '')}" alt="" style="${u.avatar_url ? '' : 'opacity:0.4'}"><span class="mut" style="font-size:12px">${esc(u.display_name || 'นิสิต')}</span></div><span style="font-size:13px;font-weight:600;color:#FDBA74">💬 ${replyCount} ความคิดเห็น ›</span></div>
       </div></div>`;
     }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีกระทู้สอบถาม</p>'}`;
+    setActivityBadge(actUnreadCount);
     return;
   }
 
@@ -1213,7 +1472,7 @@ async function feedView(tab = 'photos') {
   const filtered = (posts || []).filter(p => !blockedSet.has(p.user_id));
   const placeOpts = (pl || []).map(x => `<option value="${esc(x.icon + ' ' + x.name)}">${esc(x.icon)} ${esc(x.name)}</option>`).join('');
 
-  app.innerHTML = `<h2>ฟีดชาว มน.</h2>${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
+  app.innerHTML = `${feedHeadHtml}${storyBarHtml}${segHtml}${error ? `<p class="mut" style="color:#F87171">${esc(error.message)}</p>` : ''}
   <div class="card"><div class="cb">
     <textarea id="post-cap" class="i" maxlength="500" placeholder="แชร์บรรยากาศใน มน. หรือชวนเพื่อนทำกิจกรรม..."></textarea>
     <img id="post-prev" class="post-img" style="display:none;max-height:220px" alt="">
@@ -1237,6 +1496,7 @@ async function feedView(tab = 'photos') {
       </div>
     </div></div>`;
   }).join('') : '<p class="mut" style="text-align:center;margin-top:20px">ยังไม่มีโพสต์</p>'}`;
+  setActivityBadge(actUnreadCount);
 }
 
 async function toggleLike(postId) {
@@ -1283,8 +1543,9 @@ async function delCheckin(id) { await sb.from('checkins').delete().eq('id', id);
 async function createThread() {
   const title = $('#th-title').value.trim(); if (!title) return ($('#th-msg').textContent = 'กรุณากรอกหัวข้อกระทู้');
   $('#btn-th').disabled = true;
-  const { error } = await sb.from('threads').insert({ user_id: me.id, category: $('#th-cat').value, title, body: $('#th-body').value.trim() });
+  const { data: newTh, error } = await sb.from('threads').insert({ user_id: me.id, category: $('#th-cat').value, title, body: $('#th-body').value.trim() }).select('id').single();
   if (error) { $('#th-msg').textContent = error.message; $('#btn-th').disabled = false; return; }
+  if (newTh) myThreadIds.add(newTh.id);
   feedView('threads');
 }
 async function openThread(threadId) {
