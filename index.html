@@ -93,7 +93,7 @@ nav button.on{color:#FB923C}
 .ig-av{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#1E242B;border:2px solid #2A3038;flex-shrink:0}
 .ig-av.has-st{padding:3px;border:0;background:linear-gradient(135deg,#FB923C,#EA580C);cursor:pointer}
 .ig-info{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
-.ig-name{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.ig-name{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ig-stats{display:flex;gap:16px;font-size:14px;color:#D1D5DB}.ig-stats b{color:#fff;font-weight:700}
 .ig-bio{font-size:13px;color:#E5E7EB;line-height:1.45;margin:2px 0 0}
 .ig-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
@@ -132,8 +132,7 @@ nav button.on{color:#FB923C}
 .sv-music{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,0.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:4px 10px 4px 5px;margin:4px 14px 6px;max-width:calc(100% - 28px)}
 .sv-music img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 
-/* --- theme: black/orange + effects --- */
-body{background:radial-gradient(900px 420px at 85% -10%,rgba(249,115,22,.15),transparent 60%),#0B0E11;background-attachment:fixed}
+/* --- effects & transitions --- */
 .b,.g,.c,.r,.act-btn,.ice-chip,.row,.t,nav button{transition:transform .15s,background .15s,border-color .15s,box-shadow .15s,color .15s}
 .i:focus{box-shadow:0 0 0 3px rgba(249,115,22,.22)}
 .b:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(234,88,12,.35)}
@@ -161,6 +160,7 @@ nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;heig
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shim{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 /* ระบบแต้ม & มินิเกม */
 .coin-pill{display:inline-flex;align-items:center;gap:6px;background:#2D2215;border:1px solid #F59E0B;color:#FBBF24;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700}
 .game-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#172536,#1B2B25);border:1px solid #2A3038;border-radius:14px;padding:12px 14px;cursor:pointer}
@@ -170,12 +170,14 @@ nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;heig
 .mg-tile:active{transform:scale(0.92)}
 .mg-tile.good{background:#1B2B25;border-color:#34D399;box-shadow:0 0 12px rgba(52,211,153,0.35)}
 .mg-tile.bomb{background:#2F1A24;border-color:#F87171;box-shadow:0 0 12px rgba(248,113,113,0.35)}
+
 /* พื้นหลัง Animated Gradient ตามธีมที่สวมใส่ */
+body{background:transparent!important;min-height:100dvh}
 #theme-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0B0E11}
-.light-beam{position:absolute;inset:-45%;filter:blur(65px);opacity:.7;animation:beamSlide 12s ease-in-out infinite alternate;will-change:transform;transition:background .7s ease}
-.light-beam.second{animation-duration:17s;animation-direction:alternate-reverse;opacity:.5}
+.light-beam{position:absolute;inset:-45%;filter:blur(65px);opacity:.75;animation:beamSlide 12s ease-in-out infinite alternate;will-change:transform;transition:background .7s ease}
+.light-beam.second{animation-duration:17s;animation-direction:alternate-reverse;opacity:.55}
 @keyframes beamSlide{0%{transform:translate3d(-10%,-6%,0) rotate(-5deg) scale(1.04)}50%{transform:translate3d(8%,6%,0) rotate(5deg) scale(1.1)}100%{transform:translate3d(-5%,10%,0) rotate(-3deg) scale(1.05)}}
-body[data-theme="prism"] .light-beam{background:radial-gradient(circle at 80% 15%,rgba(249,115,22,.28),rgba(59,130,246,.22) 45%,transparent 72%)}
+body[data-theme="prism"] .light-beam{background:radial-gradient(circle at 80% 15%,rgba(249,115,22,.28),rgba(59,130,246,.24) 45%,transparent 72%)}
 body[data-theme="lava"] .light-beam{background:radial-gradient(circle at 25% 85%,rgba(249,115,22,.55),rgba(220,38,38,.4) 45%,transparent 72%)}
 body[data-theme="plasma"] .light-beam{background:radial-gradient(circle at 80% 20%,rgba(168,85,247,.55),rgba(88,28,135,.45) 45%,transparent 72%)}
 body[data-theme="pulse"] .light-beam{background:radial-gradient(circle at 50% 50%,rgba(16,185,129,.48),rgba(6,78,59,.4) 45%,transparent 72%)}
@@ -225,10 +227,9 @@ body[data-theme="vortex"] .light-beam{background:conic-gradient(from 180deg at 5
 .dc-item-owned{font-size:11px;color:#34D399;margin-top:3px;font-weight:600}
 </style>
 </head>
-<body>
 <body data-theme="prism">
 <div id="theme-bg"><div class="light-beam"></div><div class="light-beam second"></div></div>
-  <main id="app"></main>
+<main id="app"></main>
 <nav id="nav" hidden>
   <button data-v="swipe" onclick="go('swipe')">ค้นหา</button>
   <button data-v="schedule" onclick="go('schedule')">ตารางเรียน</button>
@@ -630,7 +631,7 @@ async function blockOrReportUser(targetId, targetName) {
   go('chats');
 }
 
-/* ---------- ส่องโปรไฟล์เพื่อนสไตล์ IG ---------- */
+/* ---------- ส่องโปรไฟล์เพื่อน ---------- */
 async function viewUserProfile(targetId) {
   if (!targetId) return;
   if (targetId === me.id) return go('profile');
@@ -658,10 +659,13 @@ async function viewUserProfile(targetId) {
     <button class="g" style="min-height:36px;padding:0 12px" onclick="go('feed')">‹ กลับ</button>
     <button class="g" style="min-height:36px;padding:0 12px;font-size:12px;color:#F87171" onclick="blockOrReportUser('${p.id}','${esc(p.display_name)}')">🚫 บล็อก/รายงาน</button>
   </div>
-  <div class="ig-head">
-    <img class="ig-av" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}">
+  <div class="ig-head ${p.equipped_effect && p.equipped_effect !== 'effect_none' ? 'has-fx' : ''}">
+    <div class="pf-fx-layer ${esc(p.equipped_effect || 'effect_none')}"></div>
+    <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
+      <img class="ig-av" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}">
+    </div>
     <div class="ig-info">
-      <div class="ig-name"><span>${esc(p.display_name)}</span></div>
+      <div class="ig-name"><span>${esc(p.display_name)}</span><span class="coin-pill">🪙 ${p.points || 0}</span></div>
       <div class="ig-stats"><span><b>${viewPostsCache.length}</b> โพสต์</span><span><b>${theirPlaces.length}</b> สถานที่</span></div>
       <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
     </div>
@@ -1185,7 +1189,7 @@ async function createPost() {
 }
 async function delPost(id, fromProfile = false) { if (confirm('ลบโพสต์นี้ใช่ไหม?')) { closePostModal(); await sb.from('posts').delete().eq('id', id); fromProfile ? profileView(false) : feedView('photos'); } }
 
-/* ---------- โปรไฟล์ของฉันสไตล์ IG ---------- */
+/* ---------- โปรไฟล์ของฉัน ---------- */
 async function profileView(editMode = false) {
   app.innerHTML = '<p class="mut">กำลังโหลดโปรไฟล์...</p>';
   const [r1, r2, r3, r4, r5, r6, r7] = await Promise.all([
@@ -1209,20 +1213,34 @@ async function profileView(editMode = false) {
     if (myStories.length) storyGroups = [{ user_id: me.id, display_name: p.display_name, avatar_url: p.avatar_url, items: myStories }];
     app.innerHTML = `
     <div class="ig-head ${p.equipped_effect && p.equipped_effect !== 'effect_none' ? 'has-fx' : ''}">
-    <div class="pf-fx-layer ${esc(p.equipped_effect || 'effect_none')}"></div>
-    <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
-      <img class="ig-av" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}">
-    </div>
-    <div class="ig-info">
-      <div class="ig-name"><span>${esc(p.display_name)}</span><span class="coin-pill">🪙 ${p.points || 0}</span></div>
-      <div class="ig-stats"><span><b>${viewPostsCache.length}</b> โพสต์</span><span><b>${theirPlaces.length}</b> สถานที่</span></div>
-      <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
-    </div>
-  </div>
-        <div style="font-size:14px;font-weight:700;color:#fff">🎮 มินิเกมเก็บแต้ม (NU Reflex Tap)</div>
-        <div class="mut" style="font-size:12px">เล่น 15 วิ รับสูงสุด 50 แต้ม ไว้แลกกรอบโปรไฟล์!</div>
+      <div class="pf-fx-layer ${esc(p.equipped_effect || 'effect_none')}"></div>
+      <div class="av-wrap ${esc(p.equipped_frame || 'frame_none')}">
+        <img class="ig-av ${myStories.length ? 'has-st' : ''}" src="${esc(p.avatar_url || '')}" alt="" style="${p.avatar_url ? '' : 'opacity:0.35'}" ${myStories.length ? 'onclick="openStoryViewer(0, 0)"' : ''}>
       </div>
-      <span class="badge" style="flex-shrink:0">เล่นเลย ›</span>
+      <div class="ig-info">
+        <div class="ig-name">
+          <span>${esc(p.display_name)}</span>
+          <span class="coin-pill">🪙 <span id="my-coin-count">${p.points || 0}</span></span>
+        </div>
+        <div class="ig-stats"><span><b>${myPostsCache.length}</b> โพสต์</span><span><b>${myPlaces.length}</b> สถานที่</span><span><b>${matchCount}</b> แมตช์</span></div>
+        <div class="ig-bio"><div style="color:#9CA3AF">${esc(p.faculty || '')} ${p.study_year ? 'ปี ' + p.study_year : ''}</div>${p.bio ? `<div>${esc(p.bio)}</div>` : ''}</div>
+      </div>
+    </div>
+    ${renderProfileMusicBar(p)}
+    <div class="ig-btns"><button class="ig-btn" onclick="profileView(true)">แก้ไขโปรไฟล์</button><button class="ig-btn" onclick="openAddStoryModal()">+ ลง Story (24 ชม.)</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="game-banner" onclick="openMiniGameModal()">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#fff">🎮 มินิเกมเก็บแต้ม</div>
+          <div class="mut" style="font-size:11px">เล่น 15 วิ รับแต้ม</div>
+        </div>
+      </div>
+      <div class="shop-banner" id="open-shop-btn">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#fff">🛍️ ร้านค้าพรีวิว</div>
+          <div class="mut" style="font-size:11px">กรอบ & เอฟเฟกต์</div>
+        </div>
+      </div>
     </div>
     <div class="hl-row">${myPlaces.map(x => `<div class="hl-item"><div class="hl-ring">${esc(x.icon || '📍')}</div><div class="hl-lbl">${esc(x.name)}</div></div>`).join('')}<div class="hl-item" style="cursor:pointer" onclick="profileView(true)"><div class="hl-ring" style="color:#9CA3AF;font-size:24px">+</div><div class="hl-lbl">เพิ่มสถานที่</div></div></div>
     <div class="ig-tabbar"><div class="ig-tab">▦ โพสต์</div></div>
@@ -1473,7 +1491,6 @@ function openMiniGameModal() {
   </div>`;
   document.body.appendChild(m);
 
-  // ผูก pointerdown เพื่อให้กดบนมือถือติดทันทีไม่มีดีเลย์
   m.querySelectorAll('.mg-tile').forEach(btn => {
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -1491,7 +1508,7 @@ function spawnMiniGameTarget() {
   let nextIdx = Math.floor(Math.random() * 9);
   if (nextIdx === mgActiveIdx) nextIdx = (nextIdx + 1) % 9;
   mgActiveIdx = nextIdx;
-  mgIsBomb = Math.random() < 0.22; // โอกาสออกระเบิด 22%
+  mgIsBomb = Math.random() < 0.22;
 
   const tile = tiles[mgActiveIdx];
   if (tile) {
@@ -1499,7 +1516,6 @@ function spawnMiniGameTarget() {
     tile.classList.add(mgIsBomb ? 'bomb' : 'good');
   }
 
-  // ถ้านานเกิน 950ms ไม่กด จะย้ายช่องเอง
   clearTimeout(mgSpawnTimer);
   mgSpawnTimer = setTimeout(spawnMiniGameTarget, 950);
 }
@@ -1545,7 +1561,6 @@ async function finishMiniGame() {
   mgActiveIdx = -1;
   document.querySelectorAll('#mg-grid .mg-tile').forEach(t => { t.textContent = ''; t.className = 'mg-tile'; });
 
-  // แปลงคะแนนเป็นแต้ม (10 คะแนน = 2 แต้ม, สูงสุด 50 แต้ม/รอบ)
   const earned = Math.min(50, Math.floor(mgScore / 5));
   const msgEl = $('#mg-msg');
   const btn = $('#mg-start-btn');
@@ -1567,6 +1582,7 @@ async function finishMiniGame() {
   }
   if (btn) { btn.disabled = false; btn.textContent = '🔄 เล่นอีกครั้ง'; }
 }
+
 /* ---------- ร้านค้า & พรีวิวของตกแต่งสไตล์ Discord ---------- */
 const SHOP_ITEMS = [
   { id: 'frame_none', category: 'frame', name: 'ไม่ใส่กรอบ', icon: '⭕', cost: 0 },
@@ -1741,6 +1757,7 @@ async function equipSelectedShopItem() {
   renderShopItems();
   profileView(false);
 }
+
 /* ---------- เริ่มต้น ---------- */
 sb.auth.onAuthStateChange((ev, s) => {
   setTimeout(async () => {
@@ -1750,6 +1767,8 @@ sb.auth.onAuthStateChange((ev, s) => {
     if (!me) return go('auth');
     await refreshBlockedSet();
     await startGlobalNotify();
+    const { data: myThemeRow } = await sb.from('profiles').select('equipped_theme').eq('id', me.id).maybeSingle();
+    if (myThemeRow?.equipped_theme) setAppTheme(myThemeRow.equipped_theme.replace('theme_', ''));
     const { count } = await sb.from('user_places').select('*', { count: 'exact', head: true }).eq('user_id', me.id);
     go(count ? 'swipe' : 'profile');
   }, 0);
