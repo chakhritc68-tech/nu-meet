@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NU Meet">
 <link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/logo.png">
 <title>NU Meet</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -246,13 +247,46 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
 });
 
-async function askNotifyPermission() {
-  if (!('Notification' in window)) return alert('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน');
-  if (Notification.permission === 'default') await Notification.requestPermission();
-  alert(Notification.permission === 'granted' ? 'เปิดการแจ้งเตือนเรียบร้อยแล้วครับ' : 'ยังไม่ได้รับอนุญาตแจ้งเตือน ลองเช็กการตั้งค่าเบราว์เซอร์หรือกด Add to Home Screen บนมือถือครับ');
+/* ---------- ระบบแจ้งเตือนขึ้นหน้า Lock Screen (Service Worker) ---------- */
+let swReg = null;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then((reg) => {
+    swReg = reg;
+  }).catch(() => {});
 }
+
+async function sendLockScreenNotify(title, body) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  try {
+    const reg = swReg || (await navigator.serviceWorker?.ready);
+    if (reg && reg.showNotification) {
+      await reg.showNotification(title, {
+        body,
+        icon: '/logo.png',
+        badge: '/logo.png',
+        tag: 'nu-meet-' + Date.now(),
+        renotify: true,
+        vibrate: [200, 100, 200],
+        data: { url: '/' }
+      });
+      return;
+    }
+  } catch {}
+  try { new Notification(title, { body, icon: '/logo.png' }); } catch {}
+}
+
+async function askNotifyPermission() {
+  if (!('Notification' in window)) return alert('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน (หากใช้ iPhone กรุณากด แชร์ > เพิ่มไปยังหน้าจอโฮม ก่อนครับ)');
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    await sendLockScreenNotify('🔔 เปิดแจ้งเตือน NU Meet สำเร็จ', 'ข้อความแชทและแมตช์ใหม่จะเด้งขึ้นหน้า Lock Screen ทันที');
+  } else {
+    alert('ยังไม่ได้รับอนุญาตแจ้งเตือน กรุณาเปิดสิทธิ์แจ้งเตือนในการตั้งค่าเบราว์เซอร์ หรือกด Add to Home Screen บนมือถือครับ');
+  }
+}
+
 function showBrowserNotify(title, body) {
-  if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(title, { body });
+  if (document.hidden) sendLockScreenNotify(title, body);
 }
 
 const $ = s => document.querySelector(s), app = $('#app');
@@ -420,15 +454,58 @@ const FALLBACK_SONGS = [
   { trackId: 90008, trackName: 'ลืมไปแล้วว่าลืมยังไง', artistName: 'Jeff Satur', artworkUrl100: '', previewUrl: '' }
 ];
 
+/* ---------- ดึงเพลง iTunes แบบ JSONP (ไม่ติด CORS บนมือถือ) ---------- */
+function fetchItunesJsonp(url) {
+  return new Promise((resolve, reject) => {
+    const cbName = '_itunesCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    const script = document.createElement('script');
+    const sep = url.includes('?') ? '&' : '?';
+    let done = false;
+
+    const cleanup = () => {
+      done = true;
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    };
+
+    const timer = setTimeout(() => {
+      if (done) return;
+      cleanup();
+      reject(new Error('JSONP timeout'));
+    }, 10000);
+
+    window[cbName] = (data) => {
+      if (done) return;
+      clearTimeout(timer);
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      if (done) return;
+      clearTimeout(timer);
+      cleanup();
+      reject(new Error('JSONP error'));
+    };
+
+    script.src = `${url}${sep}callback=${cbName}`;
+    document.head.appendChild(script);
+  });
+}
+
 async function fetchItunesSafe(url) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 5000);
   try {
-    const res = await fetch(url, { signal: ctrl.signal, mode: 'cors' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
+    return await fetchItunesJsonp(url);
+  } catch {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, mode: 'cors' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
   }
 }
 
@@ -454,15 +531,16 @@ async function loadRandomMusic() {
 
     if (!tracks.length) {
       const localPick = [...FALLBACK_SONGS].sort(() => Math.random() - 0.5);
-      renderMusicResults(localPick, '⚠️ เครือข่ายมือถือจำกัดการโหลดตัวอย่างเสียง แสดงรายชื่อเพลงแนะนำแทน');
+      renderMusicResults(localPick, '⚠️ เครือข่ายจำกัดการโหลดตัวอย่างเสียง แสดงรายชื่อเพลงแนะนำแทน');
       return;
     }
     renderMusicResults(tracks, '✨ เพลงแนะนำสำหรับคุณ — กด ▶ ลองฟัง หรือกด "เลือก"');
-  } catch (err) {
+  } catch {
     const localPick = [...FALLBACK_SONGS].sort(() => Math.random() - 0.5);
-    renderMusicResults(localPick, '⚠️ โหลดจาก iTunes บนมือถือไม่สำเร็จ ใช้รายชื่อเพลงสำรองแทน');
+    renderMusicResults(localPick, '⚠️ โหลดจาก iTunes ไม่สำเร็จ ใช้รายชื่อเพลงสำรองแทน');
   }
 }
+
 async function searchItunesMusic() {
   const q = $('#mp-q')?.value.trim();
   if (!q) return loadRandomMusic();
@@ -471,15 +549,17 @@ async function searchItunesMusic() {
   if (st) st.textContent = 'กำลังค้นหาเพลง...';
   if (list) list.innerHTML = '';
   try {
-    const json = await fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=12`);
+    const json = await fetchItunesSafe(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=TH&limit=15`);
     const tracks = (json.results || []).filter(t => t.previewUrl);
     if (!tracks.length) {
-      if (st) st.textContent = 'ไม่พบเพลงที่ค้นหา ลองพิมพ์ชื่ออื่นดูครับ';
+      if (st) st.textContent = 'ไม่พบเพลงที่ค้นหา ลองพิมพ์ชื่อเพลงหรือชื่อศิลปินอื่นดูครับ';
       return;
     }
     renderMusicResults(tracks, `พบ ${tracks.length} เพลง — กด ▶ ลองฟัง หรือกด "เลือก"`);
-  } catch (err) {
-    if (st) st.textContent = 'ค้นหาบนมือถือไม่สำเร็จ ลองสลับ Wi-Fi / 4G-5G หรือกด "สุ่มใหม่" ครับ';
+  } catch {
+    const low = q.toLowerCase();
+    const matched = FALLBACK_SONGS.filter(s => s.trackName.toLowerCase().includes(low) || s.artistName.toLowerCase().includes(low));
+    renderMusicResults(matched.length ? matched : FALLBACK_SONGS, '⚠️ การเชื่อมต่อช้า แสดงรายชื่อเพลงแนะนำแทน');
   }
 }
 

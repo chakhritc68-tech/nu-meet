@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord Animated Frame & Profile Effect Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: #090A0D;
+      color: #F3F4F6;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px 16px;
+    }
+
+    /* แถบปุ่มควบคุมด้านบนสำหรับกดลองสลับเอฟเฟกต์ */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .ctrl-btn {
+      border: 1px solid #2B2D31;
+      background: #1E1F22;
+      color: #DBDEE1;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { border-color: #5865F2; color: #fff; }
+    .ctrl-btn.on { background: #5865F2; border-color: #5865F2; color: #fff; }
+
+    /* =========================================
+       การ์ดโปรไฟล์สไตล์ Discord
+       ========================================= */
+    .dc-card {
+      position: relative;
+      width: 320px;
+      border-radius: 18px;
+      background: #111214;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    /* แบนเนอร์สีดำด้านบน */
+    .dc-banner {
+      height: 108px;
+      background: radial-gradient(circle at 75% 35%, #1A1B20 0%, #050507 75%);
+    }
+
+    .dc-body {
+      position: relative;
+      padding: 0 18px 18px;
+      z-index: 2;
+    }
+
+    /* =========================================
+       1. อวตาร + กรอบหมุนวน (Avatar Decoration)
+       ========================================= */
+    .av-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin-top: -44px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+    }
+
+    .av-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #111214;
+      background: #1E1F22;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* จุดสถานะ DND สีแดง */
+    .status-dot {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F23F43;
+      border: 4px solid #111214;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .status-dot::after {
+      content: "";
+      width: 8px;
+      height: 2.5px;
+      background: #111214;
+      border-radius: 2px;
+    }
+
+    /* กรอบ Golden Vortex (วงพลังงานสีทองหมุนซ้อน 2 ชั้น) */
+    .frame-golden::before,
+    .frame-golden::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .frame-golden::before {
+      padding: 5px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 5%,
+        #FDE047 22%,
+        #F59E0B 42%,
+        #FEF9C3 55%,
+        transparent 70%,
+        #FBBF24 88%,
+        transparent 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinVortex 2s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95));
+    }
+    .frame-golden::after {
+      inset: -3px;
+      border: 2.5px solid rgba(254, 240, 138, 0.8);
+      border-top-color: transparent;
+      border-left-color: transparent;
+      animation: spinVortex 1.4s linear infinite reverse;
+      filter: drop-shadow(0 0 6px #F59E0B);
+    }
+
+    /* กรอบ Cyber Prism (เผื่อกดสลับเทียบ) */
+    .frame-cyber::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      padding: 4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #3B82F6, #EC4899, #8B5CF6, #10B981, #3B82F6);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinVortex 2.5s linear infinite;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    @keyframes spinVortex {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ข้อมูลชื่อและป้ายยศ */
+    .disp-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #F2F3F5;
+      line-height: 1.25;
+    }
+
+    .sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 13px;
+      color: #B5BAC1;
+    }
+
+    .clan-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1E1F22;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #DBDEE1;
+    }
+
+    .badges-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1E1F22;
+      padding: 5px 9px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .dc-btn {
+      width: 100%;
+      margin-top: 16px;
+      height: 38px;
+      border: none;
+      border-radius: 8px;
+      background: #5865F2;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .dc-btn:hover { background: #4752C4; }
+    .dc-btn:active { transform: scale(0.98); }
+
+    /* =========================================
+       2. เลเยอร์เอฟเฟกต์คลุมทั้งการ์ด (z-index สูงสุด + คลิกทะลุได้)
+       ========================================= */
+    .fx-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none; /* สำคัญมาก: ทำให้กดปุ่มด้านล่างทะลุเอฟเฟกต์ได้ */
+      overflow: hidden;
+    }
+
+    /* ดวงตาสีขาวเรืองแสงด้านบน */
+    .shadow-eyes {
+      position: absolute;
+      top: 46px;
+      right: 16px;
+      width: 145px;
+      height: 55px;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
+      animation: eyesFloat 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes eyesFloat {
+      0%   { opacity: 0.55; transform: translateY(2px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(-3px) scale(1.03); }
+    }
+
+    /* ขนนกร่วงพาดผ่านชื่อและปุ่ม */
+    .feather {
+      position: absolute;
+      filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.5));
+      opacity: 0;
+      animation: featherFall linear infinite;
+    }
+
+    .f1 { right: 24px; width: 46px; animation-duration: 4.8s; animation-delay: 0s; }
+    .f2 { left: 48%;  width: 34px; animation-duration: 5.6s; animation-delay: -1.8s; }
+    .f3 { right: 64px; width: 28px; animation-duration: 4.2s; animation-delay: -3.1s; }
+    .f4 { left: 26%;  width: 24px; animation-duration: 6.2s; animation-delay: -2.4s; }
+
+    @keyframes featherFall {
+      0% {
+        top: -40px;
+        opacity: 0;
+        transform: translateX(0px) rotate(-15deg);
+      }
+      15% { opacity: 0.95; }
+      50% {
+        transform: translateX(16px) rotate(12deg);
+      }
+      85% { opacity: 0.9; }
+      100% {
+        top: 105%;
+        opacity: 0;
+        transform: translateX(-10px) rotate(-20deg);
+      }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <button type="button" class="ctrl-btn on" id="btn-frame" onclick="toggleFrame()">🌀 กรอบแสงทอง: เปิด</button>
+    <button type="button" class="ctrl-btn on" id="btn-fx" onclick="toggleFx()">🪶 ดวงตา & ขนนก: เปิด</button>
+  </div>
+
+  <!-- การ์ดโปรไฟล์ตัวอย่าง -->
+  <div class="dc-card">
+    <div class="dc-banner"></div>
+
+    <div class="dc-body">
+      <div class="av-box frame-golden" id="av-box">
+        <img class="av-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80" alt="Avatar" />
+        <div class="status-dot"></div>
+      </div>
+
+      <div class="disp-name">จะขึ้น เรเดียน</div>
+      <div class="sub-row">
+        <span>chakritcha</span>
+        <span class="clan-tag">⚔️ SLYR</span>
+      </div>
+
+      <div class="badges-pill">
+        <span>🗡️</span><span>🖥️</span><span>🎮</span><span>5️⃣</span><span>🛡️</span><span>🌿</span>
+        <span style="font-size:11px;color:#B5BAC1">+1</span>
+      </div>
+
+      <button type="button" class="dc-btn" id="sample-btn" onclick="testClick()">ปุ่มตัวอย่าง</button>
+    </div>
+
+    <!-- เลเยอร์ภาพเคลื่อนไหวซ้อนทับบนสุด -->
+    <div class="fx-overlay" id="fx-overlay">
+      <!-- ดวงตาคู่ด้านบน -->
+      <svg class="shadow-eyes" viewBox="0 0 160 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 30 Q36 10 64 28 Q38 42 10 30 Z" fill="#F8FAFC"/>
+        <circle cx="38" cy="27" r="5.5" fill="#090A0D"/>
+        <path d="M96 28 Q124 10 150 30 Q122 42 96 28 Z" fill="#F8FAFC"/>
+        <circle cx="122" cy="27" r="5.5" fill="#090A0D"/>
+      </svg>
+
+      <!-- ขนนกร่วง 4 ชิ้น -->
+      <svg class="feather f1" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 6 C48 26, 52 62, 34 96 C20 68, 18 32, 32 6 Z" fill="#F8FAFC"/>
+        <path d="M32 6 L34 114" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M24 38 L32 46 M42 48 L33 56 M23 64 L33 72" stroke="#090A0D" stroke-width="2"/>
+      </svg>
+
+      <svg class="feather f2" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 8 C45 28, 48 60, 32 92 C18 66, 17 34, 30 8 Z" fill="#E2E8F0"/>
+        <path d="M30 8 L32 110" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="feather f3" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 10 C42 26, 44 56, 30 86 C18 62, 18 32, 30 10 Z" fill="#F8FAFC"/>
+        <path d="M30 10 L30 104" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="feather f4" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 12 C40 28, 42 54, 30 80 C20 58, 20 34, 30 12 Z" fill="#CBD5E1"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    let frameOn = true;
+    let fxOn = true;
+    let clickCount = 0;
+
+    function toggleFrame() {
+      frameOn = !frameOn;
+      const box = document.getElementById('av-box');
+      const btn = document.getElementById('btn-frame');
+      box.classList.toggle('frame-golden', frameOn);
+      btn.classList.toggle('on', frameOn);
+      btn.textContent = frameOn ? '🌀 กรอบแสงทอง: เปิด' : '🌀 กรอบแสงทอง: ปิด';
+    }
+
+    function toggleFx() {
+      fxOn = !fxOn;
+      const fx = document.getElementById('fx-overlay');
+      const btn = document.getElementById('btn-fx');
+      fx.classList.toggle('hidden', !fxOn);
+      btn.classList.toggle('on', fxOn);
+      btn.textContent = fxOn ? '🪶 ดวงตา & ขนนก: เปิด' : '🪶 ดวงตา & ขนนก: ปิด';
+    }
+
+    function testClick() {
+      clickCount++;
+      const btn = document.getElementById('sample-btn');
+      btn.textContent = `กดปุ่มทะลุเอฟเฟกต์ได้! (${clickCount})`;
+    }
+  </script>
+</body>
+</html>
